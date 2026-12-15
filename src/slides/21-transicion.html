@@ -1,0 +1,88 @@
+      <!-- 19 · FASE 4 · TRANSICIÓN -->
+      <section class="slide" data-title="Fase 4 · Transición">
+        <p class="kicker">04 · Desarrollo · Fase 4 de RAD</p>
+        <h2>Transición: despliegue y puesta en marcha</h2>
+        <div class="body row" style="gap:24px">
+          <div class="col" style="flex:1.25;gap:14px">
+            <div class="card a">
+              <div class="label" style="margin-bottom:10px">Servidor virtual · Docker Compose</div>
+              <div class="chips">
+                <span class="chip"><svg class="ico">
+                    <use href="#i-lock" />
+                  </svg>Caddy · HTTPS</span>
+                <span class="chip"><svg class="ico">
+                    <use href="#i-layers" />
+                  </svg>Aplicación web</span>
+                <span class="chip"><svg class="ico">
+                    <use href="#i-server" />
+                  </svg>API</span>
+                <span class="chip"><svg class="ico">
+                    <use href="#i-flow" />
+                  </svg>Agente</span>
+                <span class="chip"><svg class="ico">
+                    <use href="#i-db" />
+                  </svg>PostgreSQL</span>
+                <span class="chip"><svg class="ico">
+                    <use href="#i-shield" />
+                  </svg>Respaldo cifrado</span>
+              </div>
+              <p class="small" style="margin-top:10px">Solo Caddy recibe tráfico de internet; la base de datos, la API y
+                el agente no publican puertos.</p>
+            </div>
+            <div class="card a" style="--i:1">
+              <div class="label" style="margin-bottom:12px">Integración y entrega continuas</div>
+              <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+                <span class="chip">Cambio en la rama principal</span><svg class="ico" style="color:var(--gold-t)">
+                  <use href="#i-arrow" />
+                </svg>
+                <span class="chip">Pruebas</span><svg class="ico" style="color:var(--gold-t)">
+                  <use href="#i-arrow" />
+                </svg>
+                <span class="chip">Imagen</span><svg class="ico" style="color:var(--gold-t)">
+                  <use href="#i-arrow" />
+                </svg>
+                <span class="chip">Despliegue por SSH</span><svg class="ico" style="color:var(--gold-t)">
+                  <use href="#i-arrow" />
+                </svg>
+                <span class="chip">Contenedor sano</span>
+              </div>
+              <p class="small" style="margin-top:10px">Si una prueba falla, no se despliega. Respaldo diario a las
+                20:30, copia cifrada en Google Drive.</p>
+            </div>
+            <div class="row a" style="--i:2;gap:12px">
+              <div class="card burg" style="flex:1;text-align:center">
+                <div class="big" style="font-size:44px">3</div>
+                <p class="small">días de capacitación</p>
+              </div>
+              <div class="card burg" style="flex:1;text-align:center">
+                <div class="big" style="font-size:44px">2</div>
+                <p class="small">días de uso antes del postest</p>
+              </div>
+            </div>
+          </div>
+          <figure class="a" style="--i:2;flex:1;margin:0;display:flex;flex-direction:column;gap:8px">
+            <img class="shot"
+              src="assets/old/img_13_44b3707b.jpg"
+              alt="Puesta en marcha del sistema en la clínica" style="height:330px;object-fit:cover">
+            <figcaption class="src">Puesta en marcha con el personal de la clínica</figcaption>
+            <button class="zoom-hint"
+              data-zoom="assets/old/img_14_82a18515.png"
+              style="background:none;border:0;padding:0;align-self:flex-start"><svg class="ico">
+                <use href="#i-zoom" />
+              </svg>Ver el diagrama de despliegue (UML)</button>
+          </figure>
+        </div>
+        <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
+        <div class="notes" data-time="0:35">
+          <p>La cuarta fase es la transición. El sistema se desplegó en un servidor virtual con Docker Compose: un proxy
+            Caddy con HTTPS, la aplicación web, la API, el agente, PostgreSQL y el respaldo. Solo el proxy recibe
+            tráfico de internet.</p>
+          <p>Cada cambio pasa por integración y entrega continuas: si una prueba falla, no se despliega. Después hubo
+            tres días de capacitación y dos de uso antes de la medición postest.</p>
+          <ul>
+            <li>Antes de actualizar la API se respalda la base; para volver atrás se despliega la etiqueta anterior.
+            </li>
+            <li>El director descarga una exportación abierta (ZIP con un CSV por tabla).</li>
+          </ul>
+        </div>
+      </section>

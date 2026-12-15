@@ -1,0 +1,78 @@
+      <!-- 15 · FASE 2 · MODELO PROPUESTO -->
+      <section class="slide alt" data-title="Fase 2 · Modelo del agente">
+        <p class="kicker">04 · Desarrollo · Fase 2 de RAD · Modelo propuesto</p>
+        <h2>Agente híbrido: el modelo interpreta, el código decide</h2>
+        <div class="body col" style="gap:16px">
+          <div class="pipe a">
+            <div class="st"><span class="badge"><svg class="ico">
+                  <use href="#i-chat" />
+                </svg></span><b>Mensaje</b><span class="small">texto, botón o lista</span></div>
+            <div class="sep"><svg class="ico">
+                <use href="#i-arrow" />
+              </svg></div>
+            <div class="st"><span class="badge"><svg class="ico">
+                  <use href="#i-shield" />
+                </svg></span><b>Filtros fijos</b><span class="small">aviso de privacidad, derivación</span></div>
+            <div class="sep"><svg class="ico">
+                <use href="#i-arrow" />
+              </svg></div>
+            <div class="st llm"><span class="badge"><svg class="ico">
+                  <use href="#i-cpu" />
+                </svg></span><b>Modelo de lenguaje</b><span class="small">intención y datos</span></div>
+            <div class="sep"><svg class="ico">
+                <use href="#i-arrow" />
+              </svg></div>
+            <div class="st"><span class="badge"><svg class="ico">
+                  <use href="#i-check" />
+                </svg></span><b>Validación</b><span class="small">formato y valores permitidos</span></div>
+            <div class="sep"><svg class="ico">
+                <use href="#i-arrow" />
+              </svg></div>
+            <div class="st dec"><span class="badge" style="background:rgba(255,255,255,.14);color:#fff"><svg
+                  class="ico">
+                  <use href="#i-flow" />
+                </svg></span><b>Máquina de estados</b><span class="small">decide el paso y redacta</span></div>
+          </div>
+          <div class="row" style="gap:18px">
+            <div class="col a" style="--i:2;flex:1;gap:8px">
+              <div class="label">El paciente escribe</div>
+              <div class="say">«quisiera una limpieza el jueves en la tarde»</div>
+              <div class="label" style="margin-top:8px">El modelo entiende</div>
+              <div class="chips">
+                <span class="chip"><svg class="ico"><use href="#i-cal" /></svg>Agendar</span>
+                <span class="chip"><svg class="ico"><use href="#i-tooth" /></svg>Odontología general</span>
+                <span class="chip"><svg class="ico"><use href="#i-cal" /></svg>Jueves</span>
+                <span class="chip"><svg class="ico"><use href="#i-clock" /></svg>Tarde</span>
+              </div>
+              <p class="small" style="margin-top:6px">El código busca las horas libres y responde; el modelo no escribe
+                precios, horarios ni fechas.</p>
+            </div>
+            <div class="col a" style="--i:3;flex:1.25;gap:8px">
+              <div class="label">Estados de la conversación</div>
+              <img class="shot"
+                src="assets/old/img_07_6f43f3fc.png"
+                alt="Diagrama de estados de la conversación" style="max-height:236px;object-fit:contain">
+              <p class="small">Si el modelo falla, tarda o responde fuera del formato, el agente muestra el <b>menú</b>.
+              </p>
+            </div>
+          </div>
+        </div>
+        <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
+        <div class="notes" data-time="0:50">
+          <p>Este es el modelo propuesto para el agente. Es híbrido: un modelo de lenguaje y una máquina de estados.
+            Cada mensaje pasa primero por filtros fijos; si es texto libre, el modelo lo convierte en una intención con
+            sus datos, por ejemplo «quisiera una limpieza el jueves en la tarde» se convierte en agendar, odontología
+            general, jueves, tarde.</p>
+          <p>Esa salida se valida contra un esquema y recién entonces la máquina de estados decide el siguiente paso y
+            redacta la respuesta con datos de la API. Los botones y las listas no pasan por el modelo. Si el modelo
+            falla, el agente muestra el menú, así que nunca se queda sin responder.</p>
+          <ul>
+            <li>Precios, horarios y fechas los escribe el código, nunca el modelo.</li>
+            <li>El modelo no tiene herramientas que escriban ni ve datos de otros pacientes: limita el efecto de
+              instrucciones maliciosas en el mensaje.</li>
+            <li>9 componentes funcionales: aviso, intérprete, menú, identificación, información, agendamiento,
+              reprogramación, recordatorios y derivación.</li>
+            <li>El diagrama de estados se amplía con un clic.</li>
+          </ul>
+        </div>
+      </section>

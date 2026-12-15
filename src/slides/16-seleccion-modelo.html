@@ -1,0 +1,70 @@
+      <!-- 14 · FASE 2 · SELECCIÓN DEL MODELO -->
+      <section class="slide" data-title="Fase 2 · Selección del modelo de IA">
+        <p class="kicker">04 · Desarrollo · Fase 2 de RAD · Evaluación de modelos de IA</p>
+        <h2>Selección del modelo de lenguaje</h2>
+        <div class="body row" style="gap:26px">
+          <div class="card a col" style="flex:1.25;gap:14px">
+            <div class="label">Total ponderado (1–3)</div>
+            <div class="hbars" style="grid-template-columns:200px 1fr;gap:14px">
+              <span class="lab"><b>Claude Haiku 5.5</b></span>
+              <div class="track" style="height:36px">
+                <div class="bar r gx" style="width:calc(2.90/3*100%);--i:0">2,90</div>
+              </div>
+              <span class="lab">GPT-6 Luna</span>
+              <div class="track" style="height:36px">
+                <div class="bar n gx" style="width:calc(2.80/3*100%);--i:1">2,80</div>
+              </div>
+              <span class="lab">GPT-OSS 120B (Groq)</span>
+              <div class="track" style="height:36px">
+                <div class="bar n gx" style="width:calc(2.20/3*100%);--i:2">2,20</div>
+              </div>
+              <span class="lab">Qwen 3.8 Flash</span>
+              <div class="track" style="height:36px">
+                <div class="bar n gx" style="width:calc(1.80/3*100%);--i:3">1,80</div>
+              </div>
+            </div>
+            <div class="chips" style="margin-top:6px"><span class="chip"><svg class="ico">
+                  <use href="#i-check" />
+                </svg>Filtro 1: salida JSON y pago por uso</span><span class="chip"><svg class="ico">
+                  <use href="#i-bar" />
+                </svg>≈ 15 USD al mes</span></div>
+          </div>
+          <div class="col" style="flex:1;gap:14px">
+            <div class="card a" style="--i:2">
+              <div class="label" style="margin-bottom:10px">Criterios del segundo filtro</div>
+              <div class="crit">
+                <span>Comprensión del español informal</span><span class="w">30 %</span>
+                <span>Validación contra un esquema JSON</span><span class="w">20 %</span>
+                <span>Datos fuera de jurisdicciones sin garantías</span><span class="w">20 %</span>
+                <span>Costo mensual</span><span class="w">10 %</span>
+                <span>Latencia</span><span class="w">10 %</span>
+                <span>Experiencia del desarrollador</span><span class="w">10 %</span>
+              </div>
+            </div>
+            <div class="card burg a row" style="--i:4;gap:14px;align-items:center"><span class="badge"><svg class="ico">
+                  <use href="#i-shield" />
+                </svg></span>
+              <p class="p" style="color:#fff">Solo recibe el texto del mensaje: <b>nunca</b> nombre, cédula ni
+                historial.</p>
+            </div>
+          </div>
+        </div>
+        <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
+        <div class="notes" data-time="0:45">
+          <p>Para entender el texto libre del paciente evalué cuatro modelos de lenguaje de bajo costo con el mismo
+            método de dos filtros. El primer filtro exige respuesta en formato JSON y pago por uso; los cuatro cumplen.
+          </p>
+          <p>En el segundo filtro el mayor peso lo tiene la comprensión del español informal. Claude Haiku 5.5 obtuvo
+            2,90 y fue el seleccionado. Cuesta unos 15 dólares al mes y solo recibe el texto del mensaje, nunca datos
+            que identifiquen al paciente.</p>
+          <ul>
+            <li>Empate con GPT-6 Luna en calidad y tratamiento de datos; lo decidió la experiencia del desarrollador.
+            </li>
+            <li>GPT-OSS gana en latencia; Qwen procesa los mensajes en servidores en China.</li>
+            <li>¿Por qué no un modelo local? Uno de ~7 000 millones de parámetros ocupa ~4 GB de memoria, la mayor parte
+              del servidor.</li>
+            <li>¿Por qué no Rasa? Requiere entrenar con frases etiquetadas; el LLM reconoce intenciones a partir de
+              instrucciones.</li>
+          </ul>
+        </div>
+      </section>

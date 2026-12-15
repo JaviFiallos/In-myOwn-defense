@@ -1,0 +1,70 @@
+      <!-- 16 · FASE 3 · CONSTRUCCIÓN -->
+      <section class="slide" data-title="Fase 3 · Construcción">
+        <p class="kicker">04 · Desarrollo · Fase 3 de RAD</p>
+        <h2>Construcción</h2>
+        <div class="body row" style="gap:24px">
+          <div class="col" style="flex:1.2;gap:14px">
+            <div class="label a">16 tareas planificadas + 4 añadidas, por dependencia</div>
+            <div class="lane a" style="--i:1">
+              <span class="t">0</span><span class="t">1</span><span class="t">2</span><span class="t">3</span><span
+                class="t">4</span><span class="t">5</span><span class="t">6</span><span class="t">7</span><span
+                class="t">8</span><span class="t">9</span><span class="t">10</span><span class="t ag">11</span><span
+                class="t ag">12</span><span class="t ag">13</span><span class="t ag">14</span><span
+                class="t rs">15</span>
+            </div>
+            <div class="lane a" style="--i:2;grid-template-columns:repeat(4,1fr)"><span class="t add">Formulario
+                033</span><span class="t add">Director</span><span class="t add">Ajustes con el usuario</span><span
+                class="t add">CI/CD</span></div>
+            <div class="legend a" style="--i:2"><span><i style="background:var(--gold-bar)"></i>Sistema
+                (0–10)</span><span><i style="background:var(--burg)"></i>Agente (11–14)</span><span><i
+                  style="background:var(--grey)"></i>Respaldos (15)</span><span><i
+                  style="border:1.5px dashed var(--burg)"></i>Añadidas</span></div>
+            <img class="shot a" style="--i:3;max-height:230px;object-fit:cover;object-position:left top"
+              src="assets/old/img_08_5ae66338.jpg"
+              alt="Tablero de tareas de la construcción">
+            <p class="src a" style="--i:3">Tablero de tareas (Kanban) usado como herramienta de seguimiento dentro de la
+              fase</p>
+          </div>
+          <div class="col" style="flex:1;gap:14px">
+            <div class="card a row" style="--i:3;gap:14px;align-items:center"><span class="badge"><svg class="ico">
+                  <use href="#i-tool" />
+                </svg></span>
+              <p class="p"><b>Una tarea en curso</b> a la vez</p>
+            </div>
+            <div class="card a row" style="--i:4;gap:14px;align-items:center"><span class="badge"><svg class="ico">
+                  <use href="#i-check" />
+                </svg></span>
+              <p class="p">Una tarea pasa a «Hecho» solo si <b>supera sus pruebas</b></p>
+            </div>
+            <div class="label a" style="--i:5">Pruebas automatizadas</div>
+            <div class="row a" style="--i:6;gap:12px">
+              <div class="card" style="flex:1;text-align:center">
+                <div class="big" style="font-size:44px" data-count="52">52</div>
+                <p class="small">clases de prueba en la API</p>
+              </div>
+              <div class="card" style="flex:1;text-align:center">
+                <div class="big" style="font-size:44px" data-count="18">18</div>
+                <p class="small">en la interfaz web</p>
+              </div>
+              <div class="card" style="flex:1;text-align:center">
+                <div class="big" style="font-size:44px" data-count="6">6</div>
+                <p class="small">módulos del agente</p>
+              </div>
+            </div>
+            <p class="small a" style="--i:7">JUnit 5 y Testcontainers contra PostgreSQL; el agente se prueba con dobles
+              de WhatsApp, de la API y del modelo.</p>
+          </div>
+        </div>
+        <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
+        <div class="notes" data-time="0:40">
+          <p>La tercera fase es la construcción. Los requerimientos se convirtieron en 16 tareas ordenadas por
+            dependencia: primero el sistema, luego el agente y al final los respaldos; durante la fase se añadieron
+            cuatro más, como la impresión del Formulario 033.</p>
+          <p>El tablero tenía una regla: una sola tarea en curso, y solo pasa a «Hecho» si supera sus pruebas. Al final
+            hay 52 clases de prueba en la API, 18 en la interfaz web y 6 módulos en el agente.</p>
+          <ul>
+            <li>El tablero (Kanban) es una herramienta dentro de la fase de construcción de RAD, no una metodología
+              aparte.</li>
+          </ul>
+        </div>
+      </section>

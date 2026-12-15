@@ -1,5 +1,8 @@
 """Arma la presentación de la defensa.
 
+Base: la presentación de la predefensa (src/head.html, src/slides/*.html, src/tail.html)
+con los estilos añadidos en src/extra.css.
+
 Genera dos archivos:
   dev.html                    referencia las imágenes en assets/ (para editar y revisar)
   Presentacion_Defensa.html   un solo archivo con todo incrustado (el que se lleva a la defensa)
@@ -14,34 +17,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 
-css = (SRC / "deck.css").read_text(encoding="utf-8")
-slides = (SRC / "slides.html").read_text(encoding="utf-8")
-js = (SRC / "deck.js").read_text(encoding="utf-8")
+head = (SRC / "head.html").read_text(encoding="utf-8")
+head = head.replace("__EXTRA__", (SRC / "extra.css").read_text(encoding="utf-8"))
+slides = "".join(p.read_text(encoding="utf-8") for p in sorted((SRC / "slides").glob("*.html")))
+tail = (SRC / "tail.html").read_text(encoding="utf-8")
+page = head + slides + tail
 
-page = f"""<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Defensa · Sistema centralizado con agente conversacional · Bellidental</title>
-<style>
-{css}
-</style>
-</head>
-<body>
-<div id="deck">
-{slides}
-</div>
-<div id="zoom"><img alt=""></div>
-<div id="menu"></div>
-<div id="notesbox"></div>
-<div id="black" style="position:fixed;inset:0;background:#000;z-index:60;display:none"></div>
-<script>
-{js}
-</script>
-</body>
-</html>
-"""
+# Comprobaciones: enlaces internos y suma de tiempos
+titles = re.findall(r'<section class="slide[^"]*" data-title="([^"]*)"', slides)
+times = re.findall(r'class="notes" data-time="([^"]*)"', slides)
+assert len(titles) == len(times), (len(titles), len(times))
+for go in re.findall(r'data-go="(\d+)"', slides):
+    assert 1 <= int(go) <= len(titles), go
+total = 0
+for t in times:
+    m = re.match(r"(\d+):(\d\d)$", t)
+    total += int(m.group(1)) * 60 + int(m.group(2)) if m else 0
+for i, (ti, tm) in enumerate(zip(titles, times), 1):
+    print(f"{i:2d}  {tm:>5}  {ti}")
+print(f"Diapositivas: {len(titles)} · tiempo planificado {total // 60}:{total % 60:02d}")
 
 (ROOT / "dev.html").write_text(page, encoding="utf-8")
 
@@ -57,7 +51,7 @@ def inline(match: re.Match) -> str:
     return cache[rel]
 
 
-standalone = re.sub(r"assets/img/[A-Za-z0-9_\-.]+", inline, page)
-out = ROOT / "Presentacion_Defensa.html"
-out.write_text(standalone, encoding="utf-8")
-print(f"{out.name}: {out.stat().st_size / 1_048_576:.1f} MB · {len(cache)} imágenes incrustadas")
+standalone = re.sub(r"assets/(?:img|old)/[A-Za-z0-9_\-.]+", inline, page)
+(ROOT / "Presentacion_Defensa.html").write_text(standalone, encoding="utf-8")
+size = (ROOT / "Presentacion_Defensa.html").stat().st_size
+print(f"Presentacion_Defensa.html: {size / 1e6:.1f} MB · {len(cache)} imágenes incrustadas")

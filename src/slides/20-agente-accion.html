@@ -1,0 +1,73 @@
+      <!-- 18 · FASE 3 · AGENTE EN ACCIÓN -->
+      <section class="slide alt" data-title="Fase 3 · El agente en acción" id="simSlide">
+        <p class="kicker">04 · Desarrollo · Fase 3 de RAD · Agente conversacional</p>
+        <h2 style="margin-bottom:14px">El agente conversacional en acción</h2>
+        <div class="body" style="top:128px">
+          <div class="sim">
+            <div class="phone a">
+              <div class="scr">
+                <div class="wa-head"><span class="av">B</span>
+                  <div><b>Bellidental · Asistente</b><span>en línea</span></div>
+                </div>
+                <div class="wa-msgs" id="waMsgs" aria-live="polite"></div>
+                <div class="wa-foot"><span>Escribe un mensaje</span><svg class="ico" style="color:#667">
+                    <use href="#i-chat" />
+                  </svg></div>
+              </div>
+            </div>
+            <div class="col" style="gap:12px;min-width:0">
+              <div class="tabs a" style="--i:1" role="tablist" id="simTabs">
+                <button role="tab" aria-selected="true" data-sc="0">Consultar y agendar</button>
+                <button role="tab" aria-selected="false" data-sc="1">Consultar horarios</button>
+                <button role="tab" aria-selected="false" data-sc="2">Recordatorio</button>
+                <button role="tab" aria-selected="false" data-sc="3">Consulta clínica</button>
+              </div>
+              <div class="label a" style="--i:2">Componentes funcionales del agente</div>
+              <div class="comps a" style="--i:2" id="comps">
+                <div class="cp" data-k="1"><svg class="ico"><use href="#i-shield" /></svg>Aviso de privacidad</div>
+                <div class="cp" data-k="2"><svg class="ico"><use href="#i-cpu" /></svg>Intérprete</div>
+                <div class="cp" data-k="3"><svg class="ico"><use href="#i-list" /></svg>Menú</div>
+                <div class="cp" data-k="4"><svg class="ico"><use href="#i-key" /></svg>Identificación</div>
+                <div class="cp" data-k="5"><svg class="ico"><use href="#i-search" /></svg>Información</div>
+                <div class="cp" data-k="6"><svg class="ico"><use href="#i-cal" /></svg>Agendamiento</div>
+                <div class="cp" data-k="7"><svg class="ico"><use href="#i-rotate" /></svg>Reprogramación</div>
+                <div class="cp" data-k="8"><svg class="ico"><use href="#i-clock" /></svg>Recordatorios</div>
+                <div class="cp" data-k="9"><svg class="ico"><use href="#i-users" /></svg>Derivación</div>
+              </div>
+              <div class="card a" style="--i:3" id="simDetail">
+                <p class="p">Elija un caso y pulse <b>Reproducir</b>, o avance mensaje por mensaje con <b>Paso</b>.</p>
+              </div>
+              <div class="ctrl a" style="--i:4">
+                <button class="btn primary" id="simPlay"><svg class="ico">
+                    <use href="#i-play" />
+                  </svg>Reproducir</button>
+                <button class="btn" id="simStep"><svg class="ico">
+                    <use href="#i-step" />
+                  </svg>Paso</button>
+                <button class="btn" id="simReset"><svg class="ico">
+                    <use href="#i-rotate" />
+                  </svg>Reiniciar</button>
+                <span class="src">Simulación con datos ficticios, basada en las pruebas reales</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
+        <div class="notes" data-time="1:20">
+          <p>Así funciona el agente. [Reproducir] El paciente escribe como lo haría normalmente: pregunta dónde quedan y
+            a qué hora atienden. El intérprete reconoce que pide horarios, y el agente responde con la dirección y el
+            horario, escritos por el código con datos del sistema. Luego pregunta cuánto cuesta una limpieza, y recibe
+            el precio referencial.</p>
+          <p>Después escribe «quisiera agendar una limpieza el jueves en la tarde». El agente ya sabe la especialidad, el
+            día y la franja, y ofrece las horas libres. El paciente elige con un botón, que no pasa por el modelo,
+            confirma, y la cita queda en la misma agenda que usa recepción.</p>
+          <p>A la derecha se encienden los componentes que actúan en cada mensaje. [Cambiar de caso] Lo mismo ocurre con
+            el recordatorio del día anterior y con las consultas clínicas, que se derivan a recepción.</p>
+          <ul>
+            <li>Validado en el servidor con pacientes ficticios y un número dedicado; aún no está habilitado para
+              pacientes reales (falta la cuenta empresarial de WhatsApp y acordar el aviso de privacidad).</li>
+            <li>Si dos pacientes eligen la misma hora, la base de datos rechaza la segunda y el agente ofrece otras.</li>
+            <li>Las flechas del teclado siguen cambiando de diapositiva; use los botones para la simulación.</li>
+          </ul>
+        </div>
+      </section>

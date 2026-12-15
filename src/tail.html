@@ -1,0 +1,467 @@
+    </div>
+  </div>
+
+  <nav id="bar" aria-label="Controles de la presentación">
+    <button id="bPrev" aria-label="Anterior"><svg class="ico">
+        <use href="#i-left" />
+      </svg></button>
+    <span id="count"></span>
+    <button id="bNext" aria-label="Siguiente"><svg class="ico">
+        <use href="#i-right" />
+      </svg></button>
+    <button id="bToc" aria-label="Índice de diapositivas (I)"><svg class="ico">
+        <use href="#i-list" />
+      </svg></button>
+    <button id="bNotes" aria-label="Notas del orador (N)"><svg class="ico">
+        <use href="#i-note" />
+      </svg></button>
+    <button id="bFull" aria-label="Pantalla completa (F)"><svg class="ico">
+        <use href="#i-full" />
+      </svg></button>
+  </nav>
+  <div id="notesPanel" class="panel" hidden></div>
+  <div id="tocPanel" class="panel" hidden>
+    <h4>Diapositivas</h4>
+    <ol id="tocList"></ol>
+  </div>
+  <div id="lightbox" hidden><img id="lbImg" alt="Imagen ampliada"></div>
+  <div id="blackout" hidden></div>
+
+  <script>
+    (function () {
+      "use strict";
+      document.documentElement.classList.add("js");
+      const stage = document.getElementById("stage");
+      const slides = Array.from(stage.querySelectorAll(".slide"));
+      const N = slides.length;
+      const fmt = (v, d) => v.toFixed(d).replace(".", ",").replace("-", "−");
+      let idx = 0, step = 0;
+
+      slides.forEach((s, i) => { const pn = s.querySelector(".pn"); if (pn) pn.textContent = i + 1; });
+
+      // ---------- escala ----------
+      function fit() {
+        const app = document.getElementById("app");
+        const w = app.clientWidth - 2 * 16, h = app.clientHeight - 2 * 16;
+        const k = Math.max(0.1, Math.min(w / 1280, h / 720));
+        stage.style.transform = `translate(${-640 * k}px, ${-360 * k}px) scale(${k})`;
+      }
+      window.addEventListener("resize", fit); fit();
+
+      // ---------- pasos ----------
+      const maxStep = (s) => Math.max(0, ...Array.from(s.querySelectorAll("[data-step]"), (e) => +e.dataset.step));
+      function applySteps() {
+        slides[idx].querySelectorAll("[data-step]").forEach((e) => e.classList.toggle("shown", +e.dataset.step <= step));
+      }
+
+      // ---------- contadores ----------
+      function counters(s) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        s.querySelectorAll("[data-count]").forEach((el) => {
+          const end = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0), suf = el.dataset.suffix || "";
+          const t0 = performance.now(), dur = 1100;
+          const tick = (t) => {
+            const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(end * e, d) + suf;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }
+
+      // ---------- navegación ----------
+      const hooks = { enter: {}, leave: {} };
+      function go(i, atEnd) {
+        i = Math.max(0, Math.min(N - 1, i));
+        const prev = slides[idx];
+        if (prev && hooks.leave[idx]) hooks.leave[idx]();
+        prev.classList.remove("active");
+        idx = i;
+        const s = slides[idx];
+        void s.offsetWidth; // reinicia las animaciones de entrada
+        s.classList.add("active");
+        step = atEnd ? maxStep(s) : 0;
+        applySteps(); counters(s);
+        if (hooks.enter[idx]) hooks.enter[idx]();
+        document.getElementById("count").textContent = `${idx + 1} / ${N}`;
+        document.getElementById("progress").style.width = `${(idx / (N - 1)) * 100}%`;
+        try { if (location.hash !== "#s" + (idx + 1)) history.replaceState(null, "", "#s" + (idx + 1)); } catch (err) { /* el visor no permite cambiar la dirección */ }
+        renderNotes(); markToc(); updatePresenter();
+      }
+      function next() { if (step < maxStep(slides[idx])) { step++; applySteps(); updatePresenter(); } else if (idx < N - 1) go(idx + 1); }
+      function prev() { if (step > 0) { step--; applySteps(); updatePresenter(); } else if (idx > 0) go(idx - 1, true); }
+
+      function onKey(e) {
+        const lb = document.getElementById("lightbox"), bo = document.getElementById("blackout");
+        if (e.key === "Escape") { lb.hidden = true; document.getElementById("tocPanel").hidden = true; document.querySelectorAll(".more").forEach((m) => m.hidden = true); bo.hidden = true; return; }
+        if (e.key === "b" || e.key === "B" || e.key === ".") { bo.hidden = !bo.hidden; return; }
+        if (e.key === "p" || e.key === "P") { openPresenter(); return; }
+        if (!lb.hidden) { lb.hidden = true; return; }
+        const tag = (e.target.tagName || "").toLowerCase();
+        if ((e.key === " " || e.key === "Enter") && (tag === "button" || tag === "a")) return;
+        if (["ArrowRight", "PageDown", " ", "ArrowDown"].includes(e.key)) { e.preventDefault(); next(); }
+        else if (["ArrowLeft", "PageUp", "ArrowUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+        else if (e.key === "Home") go(0);
+        else if (e.key === "End") go(N - 1);
+        else if (e.key === "n" || e.key === "N") toggleNotes();
+        else if (e.key === "i" || e.key === "I") toggleToc();
+        else if (e.key === "f" || e.key === "F") full();
+      }
+      document.addEventListener("keydown", onKey);
+      document.getElementById("bPrev").onclick = prev;
+      document.getElementById("bNext").onclick = next;
+      document.getElementById("bNotes").onclick = toggleNotes;
+      document.getElementById("bToc").onclick = toggleToc;
+      document.getElementById("bFull").onclick = full;
+      function full() {
+        try {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else document.documentElement.requestFullscreen().catch(() => { });
+        } catch (err) { /* sin pantalla completa en este visor */ }
+      }
+      let tx = null;
+      stage.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        if (tx === null) return;
+        const dx = e.changedTouches[0].clientX - tx; tx = null;
+        if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+      });
+      document.addEventListener("click", (e) => {
+        const g = e.target.closest("[data-go]");
+        if (g) { go(+g.dataset.go - 1); return; }
+        const z = e.target.closest("[data-zoom]");
+        if (z) { openLb(z.dataset.zoom); return; }
+        const im = e.target.closest("img.shot");
+        if (im) openLb(im.src);
+      });
+      function openLb(src) { document.getElementById("lbImg").src = src; document.getElementById("lightbox").hidden = false; }
+      document.getElementById("lightbox").onclick = function () { this.hidden = true; };
+      window.addEventListener("hashchange", () => { const m = /^#s(\d+)$/.exec(location.hash); if (m && +m[1] - 1 !== idx) go(+m[1] - 1); });
+
+      // ---------- notas e índice ----------
+      const notesPanel = document.getElementById("notesPanel");
+      function toggleNotes() { notesPanel.hidden = !notesPanel.hidden; renderNotes(); }
+      function renderNotes() {
+        if (notesPanel.hidden) return;
+        const n = slides[idx].querySelector(".notes");
+        notesPanel.innerHTML = `<h4><span>Notas · ${idx + 1}. ${slides[idx].dataset.title}</span><span>⏱ ${n ? n.dataset.time : ""}</span></h4>` + (n ? n.innerHTML : "");
+      }
+      const tocPanel = document.getElementById("tocPanel"), tocList = document.getElementById("tocList");
+      slides.forEach((s, i) => {
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.innerHTML = `<span>${i + 1}</span>${s.dataset.title}`;
+        b.onclick = () => { tocPanel.hidden = true; go(i); };
+        li.appendChild(b); tocList.appendChild(li);
+      });
+      function toggleToc() { tocPanel.hidden = !tocPanel.hidden; markToc(); }
+      function markToc() { tocList.querySelectorAll("button").forEach((b, i) => b.classList.toggle("cur", i === idx)); }
+
+      // ---------- requerimientos ----------
+      const REQ = {
+        sys: [["RF01", "Historia clínica digital con todos los campos del Formulario 033, en un único registro durante la atención.", 1], ["RF02", "Odontograma digital por pieza y cara; rojo pendiente, azul realizado; solo lo edita el odontólogo.", 1], ["RF03", "Catálogo CIE-10 con búsqueda predictiva.", 1], ["RF04", "Catálogos de tratamientos y fármacos con posología predefinida.", 1], ["RF05", "Receta generada desde los catálogos, con el código CIE-10, imprimible.", 1], ["RF06", "Consulta inmediata del historial, incluso de pacientes sin cita.", 1], ["RF07", "Agenda centralizada por profesional que impida cruces de citas y sea la única fuente de disponibilidad para recepción, profesionales y agente.", 1], ["RF08", "Cobros con abono y saldo por sesión, y comprobante.", 1]],
+        ag: [["RF09", "Aviso de privacidad y aceptación explícita en la primera interacción.", 1], ["RF10", "Respuesta automática sobre horarios, precios referenciales y formas de pago.", 1], ["RF11", "Agendamiento por WhatsApp sobre la agenda centralizada.", 1], ["RF12", "Reprogramación por WhatsApp sobre la agenda centralizada.", 1], ["RF13", "Derivación a recepción de consultas clínicas, de saldo o no reconocidas.", 0], ["RF14", "Recordatorio el día anterior con Confirmar, Cancelar o Reprogramar, sin información clínica.", 0]],
+        nf: [["RNF01", "Credenciales únicas y roles: el odontólogo registra lo clínico.", 1], ["RNF02", "Trazabilidad: usuario, fecha y hora de cada cambio.", 1], ["RNF03", "Minimización de datos en el agente, sin información clínica y cifrado en tránsito.", 1], ["RNF04", "Datos bajo control de la clínica, con respaldos automáticos.", 1], ["RNF05", "Disponibilidad del sistema en horario y del agente fuera de él.", 0], ["RNF06", "Usabilidad: registrar la atención durante la consulta, sin transcripción posterior.", 1]],
+      };
+      const KEY = ["RF01", "RF07", "RF10", "RF11", "RNF01", "RNF03"];
+      const tip = document.getElementById("reqtip");
+      document.querySelectorAll("[data-reqs]").forEach((g) => {
+        REQ[g.dataset.reqs].forEach(([id, txt, must]) => {
+          const b = document.createElement("button");
+          b.className = "req" + (g.dataset.reqs === "ag" ? " ag" : "") + (must ? "" : " should") + (KEY.includes(id) ? " key" : "");
+          b.textContent = id;
+          const show = () => { tip.innerHTML = `<p class="p"><b>${id}</b> · ${txt} <span class="small">(${must ? "Debe" : "Debería"}${KEY.includes(id) ? " · principal" : ""})</span></p>`; };
+          b.addEventListener("mouseenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
+          g.appendChild(b);
+        });
+      });
+
+      // ---------- pestañas: prototipos y galería ----------
+      function tabs(container, onSel) {
+        const bs = container.querySelectorAll("button[role=tab]");
+        bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.setAttribute("aria-selected", x === b)); onSel(b); }));
+      }
+      tabs(document.querySelector("[data-proto]"), (b) => {
+        document.getElementById("protoA").src = b.dataset.a; document.getElementById("protoB").src = b.dataset.b;
+        document.getElementById("protoC").textContent = b.dataset.c;
+      });
+      tabs(document.querySelector("[data-gal]"), (b) => {
+        document.getElementById("galImg").src = b.dataset.src; document.getElementById("galCap").textContent = b.dataset.c;
+      });
+
+      // ---------- simulación del agente ----------
+      // Componentes: 1 aviso · 2 intérprete · 3 menú · 4 identificación · 5 información · 6 agendamiento · 7 reprogramación · 8 recordatorios · 9 derivación
+      const SC = [
+        [
+          { who: "out", text: "Hola, ¿dónde quedan y a qué hora atienden?", hi: [1, 2], d: "Texto libre. El aviso de privacidad ya se aceptó en la primera conversación; el <b>intérprete</b> reconoce que el paciente pide horarios." },
+          { who: "in", text: "¿Qué horario desea consultar?", btns: ["☰ Elegir"], hi: [5], d: "El componente de <b>información</b> ofrece una lista: horario general o por especialidad." },
+          { who: "out", text: "Horario de atención", tap: "☰ Elegir", hi: [5], d: "Una opción de lista va <b>directo al código</b>, sin pasar por el modelo." },
+          { who: "in", text: "Dirección: Edificio Cruz Roja, tercer piso, Baños de Agua Santa\nHorario de atención:\nLunes a sábado 08:00–12:00 y 14:00–20:00", hi: [5], d: "La dirección y el horario salen de los <b>datos del sistema</b>; el modelo no los escribe." },
+          { who: "in", text: "¿En qué le podemos ayudar?", btns: ["☰ Ver opciones"], hi: [3], d: "Después de cada respuesta vuelve el <b>menú</b>, por si el paciente prefiere botones." },
+          { who: "out", text: "y cuánto cuesta una limpieza?", hi: [2], d: "Otra pregunta en texto libre: el intérprete reconoce <b>precio</b> y el tratamiento «limpieza»." },
+          { who: "in", text: "Profilaxis (limpieza dental): $25.00\n\nValores referenciales; el valor definitivo lo da el odontólogo tras la valoración.", hi: [5], d: "Precio referencial publicado por la clínica; el valor final lo da el odontólogo." },
+          { who: "in", text: "¿En qué le podemos ayudar?", btns: ["☰ Ver opciones"], hi: [3], d: "De nuevo el <b>menú</b>." },
+          { who: "out", text: "Quisiera agendar una limpieza el jueves en la tarde", hi: [2], d: "El intérprete entiende: <b>agendar · odontología general · jueves · tarde</b>. El modelo solo propone; el código lo valida." },
+          { who: "in", text: "Odontología general · jueves 12 de noviembre, en la tarde.\n¿A qué hora?", btns: ["☰ Elegir"], hi: [6], d: "El <b>agendamiento</b> pide al sistema las horas libres de esa tarde y salta los pasos ya respondidos." },
+          { who: "out", text: "15:00 · Alexandra Alban", tap: "☰ Elegir", hi: [6], d: "El paciente elige una hora de la lista." },
+          { who: "in", text: "Odontología general · jueves 12 de noviembre, 15:00 · Alexandra Alban · para Edison F.", btns: ["Confirmar", "Cambiar hora", "Cancelar"], hi: [4, 6], d: "El paciente ya está <b>identificado</b> por su número; el resumen lo redacta el código y pide confirmación." },
+          { who: "out", text: "Confirmar", tap: "Confirmar", hi: [6], d: "Solo tras la confirmación se escribe en la agenda." },
+          { who: "in", text: "Listo, su cita quedó agendada para el jueves 12 de noviembre, 15:00. Le enviaremos un recordatorio el día anterior.", hi: [6, 8], d: "La cita queda en la <b>misma agenda</b> de recepción; la base de datos impide cruces. El <b>recordatorio</b> queda programado." },
+        ],
+        [
+          { who: "out", text: "Que horario atiende el doctor daniel?", hi: [2], d: "Texto libre, escrito como lo haría un paciente: el intérprete reconoce <b>horarios</b> de un profesional." },
+          { who: "in", text: "Daniel Tenesaca · del jue 5 al mié 11 de nov.\n\njue 5: 08:00–12:00 · 14:00–20:00\nvie 6: no atiende\nsáb 7: no atiende\nlun 9: no atiende", btns: ["Semana siguiente", "Menú"], hi: [5], d: "El horario lo escribe el <b>código</b> con datos del sistema, nunca el modelo." },
+        ],
+        [
+          { who: "sys", hi: [8], d: "Tarea programada: el día anterior busca las citas de mañana. Fuera de la ventana de 24 h se usa una <b>plantilla</b> aprobada por Meta." },
+          { who: "in", text: "Hola Edison, le recordamos su cita en Bellidental el lunes 9 de noviembre a las 09:00 con Alexandra Alban. Por favor, confirme su asistencia con uno de los botones.", btns: ["Confirmar", "Cancelar", "Reprogramar"], hi: [8], d: "Solo datos de la cita, sin información clínica." },
+          { who: "out", text: "Confirmar", tap: "Confirmar", hi: [8], d: "La respuesta cambia el estado de la cita a <b>confirmada</b> en el sistema." },
+          { who: "in", text: "¡Gracias! Su cita queda confirmada.", hi: [8], d: "La secretaria ya no confirma una por una. Con «Reprogramar» actúa el componente de <b>reprogramación</b>." },
+        ],
+        [
+          { who: "out", text: "Me sangra la encía desde la limpieza, ¿es normal?", hi: [2], d: "Consulta clínica escrita en texto libre." },
+          { who: "in", text: "Le atenderá recepción en el horario de atención:\nLunes a sábado 08:00–12:00 y 14:00–20:00\n\n📍 Edificio Cruz Roja, tercer piso, Baños de Agua Santa\n🦷 Creamos bellas sonrisas\n\nEscriba a recepción por su enlace de WhatsApp.\nPara volver al asistente, escriba menu.", hi: [9], d: "El intérprete reconoce una <b>consulta clínica</b> y se aplica la <b>derivación</b>: el agente no da consejo médico y pasa a recepción, en otro número." },
+        ],
+      ];
+      const msgs = document.getElementById("waMsgs"), detail = document.getElementById("simDetail");
+      const comps = document.querySelectorAll("#comps .cp");
+      let sc = 0, pos = 0, timer = null, playing = false;
+      const clock = () => "09:" + String(41 + Math.floor(pos / 3)).padStart(2, "0");
+      function hi(ks) { comps.forEach((l) => l.classList.toggle("on", ks.includes(+l.dataset.k))); }
+      function scrollEnd() { msgs.scrollTo({ top: msgs.scrollHeight, behavior: "smooth" }); }
+      function resetSim() {
+        stopSim(); pos = 0; msgs.innerHTML = ""; hi([]);
+        detail.innerHTML = '<p class="p">Elija un caso y pulse <b>Reproducir</b>, o avance mensaje por mensaje con <b>Paso</b>.</p>';
+      }
+      function stopSim() { playing = false; clearTimeout(timer); timer = null; const t = msgs.querySelector(".typing"); if (t) t.remove(); setPlayLabel(); }
+      function setPlayLabel() { document.getElementById("simPlay").innerHTML = `<svg class="ico"><use href="#i-play"/></svg>${playing ? "Pausar" : "Reproducir"}`; }
+      function render(ev) {
+        hi(ev.hi || []); detail.innerHTML = `<p class="p">${ev.d || ""}</p>`;
+        if (ev.who === "sys") return;
+        if (ev.tap) {
+          const b = Array.from(msgs.querySelectorAll(".msg.in .btns div")).reverse().find((x) => x.textContent === ev.tap);
+          if (b) b.classList.add("tap");
+        }
+        const m = document.createElement("div"); m.className = "msg " + ev.who;
+        m.textContent = ev.text;
+        const tm = document.createElement("span"); tm.className = "tm"; tm.textContent = clock() + (ev.who === "out" ? " ✓✓" : "");
+        m.appendChild(tm);
+        if (ev.btns) { const bx = document.createElement("div"); bx.className = "btns"; ev.btns.forEach((t) => { const d = document.createElement("div"); d.textContent = t; bx.appendChild(d); }); m.appendChild(bx); }
+        msgs.appendChild(m); scrollEnd();
+      }
+      function stepSim(auto) {
+        const list = SC[sc];
+        if (pos >= list.length) { stopSim(); return false; }
+        const ev = list[pos];
+        if (ev.who === "in" && auto) {
+          const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
+          msgs.appendChild(t); scrollEnd(); hi(ev.hi || []);
+          timer = setTimeout(() => { t.remove(); render(ev); pos++; schedule(); }, 1000);
+          return true;
+        }
+        render(ev); pos++;
+        if (auto) schedule();
+        return true;
+      }
+      function schedule() {
+        if (!playing) return;
+        if (pos >= SC[sc].length) { playing = false; setPlayLabel(); return; }
+        const ev = SC[sc][pos];
+        timer = setTimeout(() => stepSim(true), ev.who === "sys" ? 1300 : ev.who === "out" ? 2200 : 900);
+      }
+      document.getElementById("simPlay").onclick = () => {
+        if (playing) { stopSim(); return; }
+        if (pos >= SC[sc].length) resetSim();
+        playing = true; setPlayLabel(); stepSim(true);
+      };
+      document.getElementById("simStep").onclick = () => { if (playing) stopSim(); if (pos >= SC[sc].length) resetSim(); stepSim(false); };
+      document.getElementById("simReset").onclick = resetSim;
+      tabs(document.getElementById("simTabs"), (b) => { sc = +b.dataset.sc; resetSim(); playing = true; setPlayLabel(); stepSim(true); });
+      const simIdx = slides.indexOf(document.getElementById("simSlide"));
+      hooks.enter[simIdx] = () => { if (!msgs.children.length) { resetSim(); playing = true; setPlayLabel(); timer = setTimeout(() => stepSim(true), 900); } };
+      hooks.leave[simIdx] = stopSim;
+
+      // ---------- escena: antes y después ----------
+      const $ = (sel, root = document) => root.querySelector(sel), $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const ISL = {
+        paciente: { x: 0, y: 205, ico: "i-user", b: ["Paciente", "termina su consulta"], a: ["Paciente", "en consulta o por WhatsApp"] },
+        ficha: { x: 300, y: 10, ico: "i-file", b: ["Ficha rápida en papel", "la llena el odontólogo"], a: ["Atención digital", "el odontólogo registra en consulta"] },
+        f033: { x: 620, y: 10, ico: "i-book", b: ["Formulario 033 en papel", "lo transcribe la secretaria"], a: ["Formulario 033", "se compone de la atención"] },
+        excel: { x: 940, y: 10, ico: "i-sheet", b: ["Hoja de cálculo", "se copia otra vez"], a: ["Hoja de cálculo", "ya no se usa"] },
+        receta: { x: 300, y: 365, ico: "i-pill", b: ["Receta a mano", "diagnóstico escrito a mano"], a: ["Receta", "desde catálogos, con CIE-10"] },
+        pagos: { x: 620, y: 365, ico: "i-cash", b: ["Hoja de pagos", "firmada a mano"], a: ["Cobro y comprobante", "abono y saldo por sesión"] },
+        whatsapp: { x: 940, y: 365, ico: "i-chat", b: ["WhatsApp", "mensajes uno a uno"], a: ["Agente en WhatsApp", "informa, agenda y recuerda"] },
+        calendario: { x: 1190, y: 205, ico: "i-cal", b: ["Calendario en línea", "sin datos del paciente"], a: ["Agenda única", "recepción, odontólogos y agente"] },
+      };
+      const HUB = { x: 562, y: 190, w: 300, h: 110 };
+      const center = (k) => k === "hub" ? [HUB.x + HUB.w / 2, HUB.y + HUB.h / 2] : [ISL[k].x + 115, ISL[k].y + 40];
+      function curve(a, b) {
+        const [x1, y1] = center(a), [x2, y2] = center(b);
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const bend = Math.abs(y2 - y1) < 20 ? -60 : 0;
+        return `M${x1} ${y1} Q${mx + (Math.abs(x2 - x1) < 20 ? 70 : 0)} ${my + bend} ${x2} ${y2}`;
+      }
+      const BEFORE = [
+        { msg: "Un paciente termina su consulta…" },
+        { from: "paciente", to: "ficha", msg: "El odontólogo anota la atención en una <b>ficha de papel</b>." },
+        { from: "ficha", to: "f033", msg: "Después, la secretaria la <b>transcribe</b> al Formulario 033…" },
+        { from: "f033", to: "excel", msg: "…y la <b>vuelve a copiar</b> en la hoja de cálculo." },
+        { from: "ficha", to: "receta", msg: "La receta y el diagnóstico se <b>escriben a mano</b>." },
+        { from: "paciente", to: "pagos", msg: "El pago se anota en una <b>hoja firmada</b>." },
+        { from: "paciente", to: "whatsapp", msg: "La próxima cita se coordina por <b>WhatsApp</b>…" },
+        { from: "whatsapp", to: "calendario", msg: "…y se <b>copia</b> al calendario." },
+        { from: "calendario", to: "whatsapp", msg: "Cada recordatorio se envía <b>uno por uno</b>." },
+        { msg: "Herramientas aisladas: <b>el mismo dato se copia a mano una y otra vez</b>.", end: true },
+      ];
+      const AFTER = [
+        { msg: "Un paciente llega a su consulta…" },
+        { from: "paciente", to: "hub", msg: "El odontólogo registra <b>una sola vez</b>, durante la consulta." },
+        { fan: ["ficha", "f033", "receta", "pagos"], msg: "El Formulario 033, la receta y el cobro <b>salen de ese registro</b>." },
+        { gone: "excel", msg: "La hoja de cálculo y la transcripción <b>ya no hacen falta</b>." },
+        { fan: ["calendario", "whatsapp"], msg: "La agenda es única, y el <b>agente</b> trabaja sobre ella." },
+        { msg: "<b>Un solo registro</b>, con acceso por rol y el historial de cada cambio.", end: true },
+      ];
+      function buildScene(el, after) {
+        el.innerHTML = `<svg class="wires" viewBox="0 0 1424 592" aria-hidden="true"><g class="paths"></g><g class="toks"></g></svg>` +
+          Object.entries(ISL).map(([k, v]) => {
+            const [t, sub] = after ? v.a : v.b;
+            return `<div class="isl" data-k="${k}" style="left:${v.x}px;top:${v.y}px"><span class="badge"><svg class="ico"><use href="#${v.ico}"/></svg></span><div><b>${t}</b><span>${sub}</span></div></div>`;
+          }).join("") +
+          (after ? `<div class="hub" style="left:${HUB.x}px;top:${HUB.y}px;width:${HUB.w}px;opacity:0;transition:opacity .5s"><b>Sistema Bellidental</b><span>un registro · acceso por rol · historial</span></div>` : "") +
+          `<div class="cap"><div class="cmsg${after ? " good" : ""}"></div><button class="btn" data-replay><svg class="ico"><use href="#i-rotate"/></svg>Repetir</button></div>`;
+        const s = { el, after, timers: [], raf: 0, token: 0 };
+        $("[data-replay]", el).onclick = () => playScene(s);
+        return s;
+      }
+      function animateTok(s, d, dur = 1100) {
+        return new Promise((res) => {
+          const g = $(".toks", s.el), ns = "http://www.w3.org/2000/svg";
+          const path = document.createElementNS(ns, "path"); path.setAttribute("d", d); path.style.display = "none"; g.appendChild(path);
+          const c = document.createElementNS(ns, "circle"); c.setAttribute("r", 11); c.setAttribute("class", "tok"); g.appendChild(c);
+          const L = path.getTotalLength(), t0 = performance.now();
+          const fr = (t) => {
+            const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            const pt = path.getPointAtLength(e * L); c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+            if (p < 1) s.raf = requestAnimationFrame(fr); else { c.remove(); path.remove(); res(); }
+          };
+          s.raf = requestAnimationFrame(fr);
+        });
+      }
+      function addPath(s, d, cls) {
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", d); p.setAttribute("class", cls); $(".paths", s.el).appendChild(p);
+        requestAnimationFrame(() => p.classList.add("on"));
+      }
+      function stopScene(s) { s.token++; s.timers.forEach(clearTimeout); s.timers = []; cancelAnimationFrame(s.raf); $(".toks", s.el).innerHTML = ""; }
+      async function playScene(s) {
+        stopScene(s); const my = s.token;
+        $(".paths", s.el).innerHTML = "";
+        $$(".isl", s.el).forEach((i) => i.classList.remove("hot", "gone"));
+        const hub = $(".hub", s.el); if (hub) hub.style.opacity = 0;
+        const msg = $(".cmsg", s.el);
+        const wait = (ms) => new Promise((r) => s.timers.push(setTimeout(r, ms)));
+        for (const st of (s.after ? AFTER : BEFORE)) {
+          if (s.token !== my) return;
+          msg.innerHTML = st.msg;
+          if (st.from) {
+            const d = curve(st.from, st.to);
+            if (st.to === "hub") { hub.style.opacity = 1; addPath(s, d, "live"); } else addPath(s, d, "copy");
+            const isl = $(`.isl[data-k=${st.to}]`, s.el); if (isl) isl.classList.add("hot");
+            $(`.isl[data-k=${st.from}]`, s.el).classList.add("hot");
+            await animateTok(s, d);
+            if (s.token !== my) return;
+            await wait(s.after ? 900 : 700);
+            $$(".isl", s.el).forEach((i) => i.classList.remove("hot"));
+          } else if (st.fan) {
+            const ds = st.fan.map((k) => curve("hub", k));
+            ds.forEach((d) => addPath(s, d, "live"));
+            st.fan.forEach((k) => $(`.isl[data-k=${k}]`, s.el).classList.add("hot"));
+            await Promise.all(ds.map((d) => animateTok(s, d, 1000)));
+            if (s.token !== my) return;
+            await wait(1100);
+            $$(".isl", s.el).forEach((i) => i.classList.remove("hot"));
+          } else if (st.gone) {
+            $(`.isl[data-k=${st.gone}]`, s.el).classList.add("gone");
+            await wait(2000);
+          } else {
+            await wait(st.end ? 0 : 1300);
+          }
+        }
+      }
+      [["sceneBefore", false], ["sceneAfter", true]].forEach(([id, after]) => {
+        const el = document.getElementById(id), s = buildScene(el, after), i = slides.indexOf(el.closest(".slide"));
+        hooks.enter[i] = () => playScene(s); hooks.leave[i] = () => stopScene(s);
+      });
+
+      // ---------- listas ocultas («Ver las 7 brechas», etc.) ----------
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-more]"); if (!b) return;
+        const p = document.getElementById(b.dataset.more); p.hidden = !p.hidden;
+      });
+
+      // ---------- vista del presentador (P) ----------
+      const toSec = (t) => { const m = /^(\d+):(\d\d)$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : 0; };
+      const planned = slides.map((s) => toSec((s.querySelector(".notes") || { dataset: {} }).dataset.time));
+      const plannedTotal = planned.reduce((a, b) => a + b, 0);
+      const mmss = (x) => { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+      const notesHTML = (s) => { const n = s.querySelector(".notes"); return n ? n.innerHTML : ""; };
+      let pw = null, t0 = null, paused = 0, pauseAt = null;
+      const elapsed = () => t0 ? ((pauseAt || Date.now()) - t0 - paused) / 1000 : 0;
+      function openPresenter() {
+        if (pw && !pw.closed) { pw.focus(); return; }
+        pw = window.open("", "presentador", "width=1200,height=800");
+        if (!pw) { alert("Permita las ventanas emergentes para abrir la vista del presentador."); return; }
+        pw.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Presentador · Defensa</title><style>
+          body{margin:0;background:#0E1622;color:#E8EEF4;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+          header{display:flex;align-items:center;gap:24px;padding:16px 26px;background:#13202F;border-bottom:1px solid #24364A}
+          .clock{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+          .delta{font-size:20px;font-weight:700;padding:6px 12px;border-radius:8px}
+          .ok{background:#1F4D38;color:#9FE0BE}.late{background:#5A2620;color:#F5B4A8}
+          .meta{font-size:15px;color:#8DA3B8;line-height:1.5}.meta b{color:#fff}
+          button{background:#24364A;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}
+          main{padding:22px 30px;overflow:auto}
+          h1{font-size:26px;margin:0 0 4px;color:#fff}.st{color:#D9A649;font-weight:700;margin-bottom:16px}
+          main p{font-size:23px;line-height:1.55;margin:0 0 14px}
+          main ul{color:#AFC0D1;font-size:17px;line-height:1.5}
+          footer{display:flex;justify-content:space-between;padding:14px 26px;background:#13202F;font-size:17px;color:#8DA3B8}
+          footer b{color:#fff}
+        </style></head><body><header><div class="clock" id="clk">0:00</div><div class="delta ok" id="dl">—</div><div class="meta" id="mt"></div><div style="margin-left:auto;display:flex;gap:8px"><button id="go">Iniciar</button><button id="ps">Pausa</button><button id="rs">Reiniciar</button></div></header><main id="nt"></main><footer><span id="nx"></span><span>→ / ← cambian diapositiva · límite: 20:00</span></footer></body></html>`);
+        pw.document.close();
+        pw.document.addEventListener("keydown", onKey);
+        pw.document.getElementById("go").onclick = () => { if (!t0) t0 = Date.now(); if (pauseAt) { paused += Date.now() - pauseAt; pauseAt = null; } };
+        pw.document.getElementById("ps").onclick = () => { if (t0 && !pauseAt) pauseAt = Date.now(); };
+        pw.document.getElementById("rs").onclick = () => { t0 = null; paused = 0; pauseAt = null; tick(); };
+        updatePresenter();
+      }
+      function tick() {
+        if (!pw || pw.closed) return;
+        const d = pw.document, el = elapsed();
+        d.getElementById("clk").textContent = mmss(el);
+        const diff = el - planned.slice(0, idx).reduce((a, b) => a + b, 0), dl = d.getElementById("dl");
+        if (!t0) { dl.textContent = "Pulse Iniciar al empezar a hablar"; dl.className = "delta ok"; }
+        else { dl.textContent = diff > 0 ? `${mmss(diff)} atrasado` : `${mmss(-diff)} adelantado`; dl.className = "delta " + (diff > 20 ? "late" : "ok"); }
+      }
+      setInterval(tick, 500);
+      function updatePresenter() {
+        if (!pw || pw.closed) return;
+        const d = pw.document, s = slides[idx], n = slides[idx + 1];
+        d.getElementById("nt").innerHTML = `<h1>${idx + 1}. ${s.dataset.title}</h1><div class="st">⏱ ${(s.querySelector(".notes") || { dataset: {} }).dataset.time || "—"} · paso ${step} de ${maxStep(s)}</div>${notesHTML(s)}`;
+        d.getElementById("mt").innerHTML = `Al terminar esta diapositiva: <b>${mmss(planned.slice(0, idx + 1).reduce((a, b) => a + b, 0))}</b> planificado<br>Total planificado: ${mmss(plannedTotal)}`;
+        d.getElementById("nx").innerHTML = n ? `Siguiente: <b>${n.dataset.title}</b>` : "Última diapositiva";
+        tick();
+      }
+
+      // ---------- barra que se oculta sola ----------
+      const bar = document.getElementById("bar"); let idleT = null;
+      function wake() { bar.classList.remove("idle"); bar.classList.add("show"); clearTimeout(idleT); idleT = setTimeout(() => { bar.classList.remove("show"); bar.classList.add("idle"); }, 2500); }
+      document.addEventListener("mousemove", wake); document.addEventListener("touchstart", wake, { passive: true }); wake();
+
+      // ---------- inicio ----------
+      const m = /^#s(\d+)(e?)$/.exec(location.hash);
+      slides[0].classList.add("active");
+      go(m ? +m[1] - 1 : 0, !!(m && m[2]));
+    })();
+  </script>
+
+</body>
+
+</html>

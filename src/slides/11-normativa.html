@@ -1,0 +1,58 @@
+      <!-- 11 · FASE 1 · NORMATIVA -->
+      <section class="slide" data-title="Fase 1 · Requerimientos normativos">
+        <p class="kicker">04 · Desarrollo · Fase 1 de RAD · Planificación de requerimientos</p>
+        <h2>Requerimientos normativos</h2>
+        <div class="body row" style="gap:26px">
+          <div class="col" style="flex:1;gap:10px">
+            <div class="label a">Normas contrastadas con el flujo</div>
+            <div class="norm card a" style="--i:1"><span class="badge"><svg class="ico"><use href="#i-file" /></svg></span>
+              <div><b>AM 00115-2021</b><span>Historia clínica única · Formulario 033</span></div></div>
+            <div class="norm card a" style="--i:2"><span class="badge"><svg class="ico"><use href="#i-lock" /></svg></span>
+              <div><b>AM 5216-A</b><span>Confidencialidad de la información en salud</span></div></div>
+            <div class="norm card a" style="--i:3"><span class="badge"><svg class="ico"><use href="#i-server" /></svg></span>
+              <div><b>AM 0009-2017</b><span>Historia clínica electrónica</span></div></div>
+            <div class="norm card a" style="--i:4"><span class="badge"><svg class="ico"><use href="#i-scale" /></svg></span>
+              <div><b>LOPDP</b><span>Ley Orgánica de Protección de Datos Personales</span></div></div>
+          </div>
+          <div class="col" style="flex:1.15;gap:14px">
+            <div class="card burg a col" style="--i:2;gap:10px;padding:24px">
+              <div class="label">Brecha principal · AM 5216-A</div>
+              <p style="font:600 23px/1.3 var(--display);margin:0">Personal no clínico registraba datos clínicos bajo
+                dictado, sin credenciales ni trazabilidad.</p>
+            </div>
+            <div class="label a" style="--i:3">El sistema debe</div>
+            <div class="card tint a row" style="--i:4;gap:12px;align-items:center"><span class="badge"><svg class="ico"><use href="#i-tooth" /></svg></span>
+              <p class="p">Dejar que <b>solo el odontólogo</b> registre lo clínico, durante la atención</p></div>
+            <div class="card tint a row" style="--i:5;gap:12px;align-items:center"><span class="badge"><svg class="ico"><use href="#i-key" /></svg></span>
+              <p class="p"><b>Credenciales únicas</b> y registro de cada cambio</p></div>
+            <div class="card tint a row" style="--i:6;gap:12px;align-items:center"><span class="badge"><svg class="ico"><use href="#i-shield" /></svg></span>
+              <p class="p">Pedir <b>aviso de privacidad</b> en el agente, sin datos clínicos</p></div>
+            <button class="more-btn a" style="--i:7" data-more="bn7"><svg class="ico"><use href="#i-list" /></svg>Ver las 7 brechas</button>
+          </div>
+          <div class="more" id="bn7" hidden>
+            <div class="more-h"><b>Brechas normativas identificadas</b><button data-more="bn7" aria-label="Cerrar">✕</button></div>
+            <ol class="more-list">
+              <li><b>Formulario 033 registrado durante la atención</b><span>AM 00115-2021</span></li>
+              <li><b>Sin transcripción entre soportes</b><span>AM 5216-A</span></li>
+              <li class="k"><b>Solo el odontólogo edita los datos clínicos</b><span>AM 5216-A · principal</span></li>
+              <li><b>Credenciales únicas y registro de cada cambio</b><span>AM 0009-2017 · AM 5216-A</span></li>
+              <li><b>Antecedentes registrados en el consultorio</b><span>AM 5216-A</span></li>
+              <li><b>Aviso de privacidad aceptado en el agente</b><span>LOPDP</span></li>
+              <li><b>Agente limitado a identificación y citas, sin datos clínicos y con cifrado</b><span>LOPDP · AM 5216-A</span></li>
+            </ol>
+          </div>
+        </div>
+        <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
+        <div class="notes" data-time="0:30">
+          <p>La primera fase de RAD es la planificación de requerimientos. Además del flujo que mostré al inicio,
+            contrasté el proceso con cuatro normas. La brecha principal: la secretaria registraba el odontograma bajo
+            dictado, es decir, personal no clínico escribía datos clínicos, sin usuario propio ni registro de cambios.</p>
+          <p>Por eso el sistema debe dejar lo clínico solo al odontólogo, con credenciales y trazabilidad, y el agente
+            debe pedir el aviso de privacidad.</p>
+          <ul>
+            <li>«Ver las 7 brechas» abre la lista completa, solo si la piden. Detalle en Normativa_Brechas.md.</li>
+            <li>Registrar una sola vez, en consulta, resuelve a la vez el tiempo y la norma.</li>
+          </ul>
+        </div>
+      </section>
+

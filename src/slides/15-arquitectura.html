@@ -1,0 +1,101 @@
+      <!-- 13 · FASE 2 · ARQUITECTURA -->
+      <section class="slide" data-title="Fase 2 · Arquitectura">
+        <p class="kicker">04 · Desarrollo · Fase 2 de RAD</p>
+        <h2>Arquitectura del sistema y del agente</h2>
+        <div class="body col" style="gap:14px">
+          <div class="arch">
+            <svg viewBox="0 0 1110 330" aria-hidden="true">
+              <g data-step="1">
+                <path d="M220 52 H275" />
+                <path d="M495 52 H555" />
+                <path d="M775 52 H835" />
+              </g>
+              <g data-step="2">
+                <path d="M220 232 H275" />
+                <path d="M495 232 H555" />
+                <path d="M775 232 H835" />
+                <path class="key" d="M665 190 V98" marker-end="url(#arrk)" />
+              </g>
+            </svg>
+            <div class="bx" style="left:0;top:10px" data-step="1"><span class="badge"><svg class="ico">
+                  <use href="#i-users" />
+                </svg></span>
+              <div><b>Personal</b><span>secretaria y odontólogos</span></div>
+            </div>
+            <div class="bx" style="left:278px;top:10px" data-step="1"><span class="badge"><svg class="ico">
+                  <use href="#i-layers" />
+                </svg></span>
+              <div><b>Aplicación web</b><span>Angular</span></div>
+            </div>
+            <div class="bx core" style="left:558px;top:10px" data-step="1"><span class="badge"
+                style="background:rgba(255,255,255,.14);color:#fff"><svg class="ico">
+                  <use href="#i-server" />
+                </svg></span>
+              <div><b>API del sistema</b><span>Spring Boot · monolito modular</span></div>
+            </div>
+            <div class="bx" style="left:838px;top:10px;width:272px" data-step="1"><span class="badge"><svg class="ico">
+                  <use href="#i-db" />
+                </svg></span>
+              <div><b>PostgreSQL 16</b><span>regla anticruce de citas</span></div>
+            </div>
+            <div class="bx" style="left:0;top:190px" data-step="2"><span class="badge"><svg class="ico">
+                  <use href="#i-phone" />
+                </svg></span>
+              <div><b>Paciente</b><span>desde su teléfono</span></div>
+            </div>
+            <div class="bx" style="left:278px;top:190px" data-step="2"><span class="badge"><svg class="ico">
+                  <use href="#i-chat" />
+                </svg></span>
+              <div><b>WhatsApp Cloud API</b><span>webhook verificado</span></div>
+            </div>
+            <div class="bx agent" style="left:558px;top:190px" data-step="2"><span class="badge"><svg class="ico">
+                  <use href="#i-flow" />
+                </svg></span>
+              <div><b>Servicio del agente</b><span>Python · máquina de estados</span></div>
+            </div>
+            <div class="bx ext" style="left:838px;top:190px;width:272px" data-step="2"><span class="badge"><svg
+                  class="ico">
+                  <use href="#i-cpu" />
+                </svg></span>
+              <div><b>Claude Haiku 5.5</b><span>solo interpreta el texto</span></div>
+            </div>
+            <div class="lbl" style="left:680px;top:128px" data-step="2">API interna: única vía de escritura</div>
+          </div>
+          <div class="row" style="gap:14px" data-step="3">
+            <div class="card tint row" style="flex:1;gap:12px;align-items:center"><span class="badge"><svg class="ico">
+                  <use href="#i-layers" />
+                </svg></span>
+              <p class="p"><b>Monolito modular</b>: 1 desarrollador, 1 servidor; microservicios no se justifican</p>
+            </div>
+            <div class="card tint row" style="flex:1;gap:12px;align-items:center"><span class="badge"><svg class="ico">
+                  <use href="#i-lock" />
+                </svg></span>
+              <p class="p"><b>Agente aislado</b>: no accede a la base de datos ni a datos clínicos</p>
+            </div>
+            <div class="card tint row" style="flex:1;gap:12px;align-items:center"><span class="badge"><svg class="ico">
+                  <use href="#i-cal" />
+                </svg></span>
+              <p class="p"><b>Una sola agenda</b>: recepción y agente con las mismas reglas</p>
+            </div>
+          </div>
+        </div>
+        <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
+        <div class="notes" data-time="1:00">
+          <p>En la misma fase se diseñó la arquitectura, que es el segundo objetivo. [CLIC] El personal usa una
+            aplicación web en Angular sobre una API en Spring Boot. La API es un monolito modular: una sola aplicación
+            dividida en módulos, porque es una clínica pequeña con un solo desarrollador y un solo servidor. La regla
+            que impide cruces de citas está en PostgreSQL.</p>
+          <p>[CLIC] El paciente escribe por WhatsApp Cloud API a un servicio aparte en Python. Ese servicio no toca la
+            base de datos: todo lo hace por una interfaz interna de la API, que es la única vía de escritura. El modelo
+            de lenguaje solo interpreta el texto.</p>
+          <p>[CLIC] Esto da tres garantías: una arquitectura proporcional a la clínica, un agente aislado de los datos
+            clínicos y una sola agenda con las mismas reglas.</p>
+          <ul>
+            <li>El agente sigue el estilo de puertos y adaptadores: se puede cambiar el canal o el modelo sin tocar el
+              núcleo.</li>
+            <li>WhatsApp Cloud API (2,80) frente a un intermediario como Twilio (2,15); librerías no oficiales
+              descartadas por no estar autorizadas por Meta.</li>
+            <li>Webhook expuesto con Caddy y HTTPS (Let's Encrypt).</li>
+          </ul>
+        </div>
+      </section>
