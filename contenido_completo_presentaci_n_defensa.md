@@ -19,13 +19,13 @@ Defensa del trabajo de titulación · Carrera de Software
 
 **Notas del presentador (0:20):**
 > Buenos días, señores miembros del tribunal. Mi nombre es Edison Fiallos y presento mi trabajo de titulación: un sistema de información centralizado con un agente conversacional para reducir el tiempo de gestión administrativa por paciente en el Centro Odontológico Bellidental, desarrollado bajo la tutoría del ingeniero Klever Urvina.
-> * Teclas: → / espacio avanza, ← retrocede, P vista del presentador, N notas, I índice, F pantalla completa, B pantalla en negro.
+> * Teclas: → / espacio avanza, ← retrocede, P vista del presentador, N notas, I índice, F pantalla completa, B pantalla en negro, número + Enter (o G) para ir a una diapositiva.
 
 ---
 
 ## Diapositiva 2: Contenido
 **Contenido · Índice**
-* **01 Introducción:** Contexto, problema y antecedentes
+* **01 Introducción:** Contexto, proceso inicial y antecedentes
 * **02 Objetivos:** General y específicos
 * **03 Metodología:** Diseño, población, muestra y variable
 * **04 Desarrollo:** Las cuatro fases de RAD
@@ -74,36 +74,21 @@ Defensa del trabajo de titulación · Carrera de Software
 9. Cada recordatorio se envía **uno por uno**.
 10. Herramientas aisladas: **el mismo dato se copia a mano una y otra vez**.
 
-**Notas del presentador (0:45):**
+**Fotos desplegables (botón «Ver»):**
+* **Ficha rápida en papel:** foto de la ficha real, anonimizada.
+* **Formulario 033:** primera cara del formato oficial del MSP (SNS-MSP/HCU-form.033/2008).
+
+**Notas del presentador (0:55):**
 > Así fluía la información. El odontólogo anotaba la atención en una ficha de papel. Después, la secretaria la pasaba al Formulario 033, que es la historia clínica odontológica oficial del Ministerio de Salud, y otra vez a una hoja de cálculo.
 > La receta se escribía a mano, el pago se anotaba en una hoja firmada y la próxima cita se coordinaba por WhatsApp y se copiaba al calendario. Cada salto es una copia manual del mismo dato.
+> Ese es el problema: un flujo sin centralizar, con el mismo dato copiado a mano, que eleva el tiempo de gestión administrativa por paciente, satura al personal y produce errores de transcripción.
 > * La animación arranca sola; el botón «Repetir» la reinicia.
+> * «Ver» en la ficha rápida y en el Formulario 033 abre la foto real (la ficha está anonimizada; el 033 es la primera cara del formato oficial). Clic en la foto o Esc para cerrar.
+> * Árbol de problemas (Anexo A), si lo piden: causas — sin sistema que centralice, registros dispersos enlazados por transcripción, citas gestionadas una a una; efectos — saturación del personal, errores de transcripción, interrupción de la atención.
 
 ---
 
-## Diapositiva 5: Árbol de problemas
-**01 · Introducción · planteamiento del problema**  
-### Árbol de problemas
-
-* **Efectos:**
-  * Saturación del personal administrativo y clínico
-  * Errores de transcripción y omisiones de información clínica
-  * Interrupción de la atención y riesgo para la calidad del servicio
-* **Problema central:**
-  * **Elevado tiempo de gestión administrativa por paciente en el Centro Odontológico Bellidental**
-* **Causas:**
-  * Ausencia de un sistema que centralice la información clínico-administrativa
-  * Registros dispersos en papel, hoja de cálculo y calendario, enlazados por transcripción manual
-  * Citas, confirmaciones y recordatorios gestionados uno a uno por mensajería
-
-**Notas del presentador (0:30):**
-> [CLIC] De ahí deduje tres causas: no había un sistema que centralice la información, los registros estaban dispersos y enlazados por transcripción, y las citas se gestionaban una a una por mensajería.
-> [CLIC] El problema central es el elevado tiempo de gestión administrativa por paciente. [CLIC] Y sus efectos: personal saturado, errores de transcripción y una atención que se interrumpe.
-> * Es el árbol del Anexo A, tal como se planteó al inicio: aún sin mediciones.
-
----
-
-## Diapositiva 6: Antecedentes investigativos
+## Diapositiva 5: Antecedentes investigativos
 **01 · Introducción · 11 estudios seleccionados de 122 revisados**  
 ### Antecedentes investigativos
 
@@ -120,26 +105,26 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 7: Objetivos
+## Diapositiva 6: Objetivos
 **02 · Objetivos**  
 ### Objetivos de la investigación
 
 * **Objetivo general:**
-  Desarrollar un sistema de información centralizado orientado a la gestión del flujo de información clínico-administrativa del centro odontológico Bellidental, incorporando un agente conversacional integrado a una aplicación de mensajería para la gestión automatizada de citas y la comunicación con el paciente, con el fin de reducir el tiempo promedio de gestión administrativa por ciclo completo de atención, durante el período Julio 2026 – Diciembre 2026.
+  Desarrollar un sistema de información centralizado, con un agente conversacional integrado a WhatsApp, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención en Bellidental (julio–diciembre 2026).
 
 * **Objetivos específicos:**
-  * **01 Analizar** el flujo actual de información clínico-administrativa del centro odontológico Bellidental para identificar los procesos existentes, los requerimientos funcionales y normativos, y las necesidades de comunicación con el paciente mediante un agente conversacional.
-  * **02 Diseñar** la arquitectura del agente conversacional del Centro Odontológico Bellidental para la gestión automatizada de citas y la comunicación con el paciente, definiendo su estructura lógica, componentes funcionales, mecanismos de integración con la plataforma de mensajería y esquema de despliegue tecnológico.
-  * **03 Implementar** el sistema de información centralizado, incluyendo su módulo de agente conversacional integrado a una aplicación de mensajería, y **evaluar** la reducción del tiempo promedio de gestión administrativa por paciente.
+  * **01 Analizar** el flujo clínico-administrativo, sus requerimientos funcionales y normativos y las necesidades de comunicación con el paciente.
+  * **02 Diseñar** la arquitectura del agente: estructura lógica, componentes, integración con la mensajería y despliegue.
+  * **03 Implementar** el sistema con el agente y **evaluar** la reducción del tiempo por paciente.
 
-**Notas del presentador (0:45):**
-> El objetivo general es desarrollar un sistema de información centralizado, con un agente conversacional integrado a una aplicación de mensajería, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención.
-> Para lograrlo planteé tres objetivos específicos: analizar el flujo actual, con sus procesos, requerimientos y necesidades de comunicación; diseñar la arquitectura del agente; e implementar el sistema y evaluar la reducción del tiempo.
-> * Los textos son los de la tesis, sin cambios.
+**Notas del presentador (0:40):**
+> El objetivo general es desarrollar un sistema de información centralizado, con un agente conversacional integrado a WhatsApp, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención.
+> Para lograrlo planteé tres objetivos específicos: analizar el flujo actual, diseñar la arquitectura del agente e implementar el sistema evaluando la reducción del tiempo.
+> * Versión resumida de los objetivos de la tesis, con la aprobación del tutor. El texto completo está en la sección de objetivos del documento.
 
 ---
 
-## Diapositiva 8: Metodología de investigación
+## Diapositiva 7: Metodología de investigación
 **03 · Metodología de investigación**  
 ### Enfoque, diseño e instrumentos
 
@@ -161,7 +146,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 9: Población, muestra y variable
+## Diapositiva 8: Población, muestra y variable
 **03 · Metodología · población, muestra y variable**  
 ### Población, muestra y variable medida
 
@@ -179,19 +164,21 @@ Defensa del trabajo de titulación · Carrera de Software
   * *Después, por lotes:* **Etapa 2 · gestión documental diferida** ($T_4$: Formulario 033, $T_5$: Digitalización)
 
 * **Muestra de pacientes · población finita:**
-  $$n = \frac{N \cdot Z^2 \cdot p \cdot q}{e^2(N - 1) + Z^2 \cdot p \cdot q} \approx 105 \quad (Z = 1,96 \cdot p = q = 0,5)$$
+  $$n = \frac{N \cdot Z^2 \cdot p \cdot q}{e^2(N - 1) + Z^2 \cdot p \cdot q} \approx 105$$
+  con $N = 340$, $Z = 1,96$, $p = q = 0,5$, $e = 0,08$ *(en la diapositiva, como fracción)*
 * **Observación:** Todos los ciclos de tres jornadas de alta afluencia en cada fase, con la misma ficha y en condiciones comparables.
 
 **Notas del presentador (0:45):**
 > Con el personal no hay muestreo: son tres personas y se trabajó con todas. Para los pacientes, con una media de 340 al mes, la fórmula de poblaciones finitas, con 95 % de confianza y 8 % de error, da 105 encuestas. El alfa de Cronbach fue 0,91, una consistencia excelente. Para la observación registré 78 ciclos completos por fase, en jornadas de alta afluencia.
 > La variable que mide todo el trabajo es el TGA: la suma de la gestión durante la atención y de la gestión documental que se hacía después, sin contar el tiempo clínico.
-> * ¿Por qué $e = 8\ \%$? Población pequeña y acceso limitado; se mantuvo el 95 % de confianza.
-> * Alfa sobre las preguntas 1 a 7 (Likert); la 8 es nominal y se excluyó; la 1 se recodificó en sentido inverso. $k = 7$; suma de varianzas $7,4756$; varianza total $33,5288$.
+> * n = N·Z²·p·q / [e²(N−1) + Z²·p·q] ≈ 105 · N = 340 · Z = 1,96 · p = q = 0,5 · e = 0,08.
+> * ¿Por qué e = 8 %? Población pequeña y acceso limitado; se mantuvo el 95 % de confianza.
+> * Alfa sobre las preguntas 1 a 7 (Likert); la 8 es nominal y se excluyó; la 1 se recodificó en sentido inverso. k = 7; suma de varianzas 7,4756; varianza total 33,5288.
 > * Observación: muestreo por conveniencia, todos los ciclos de tres jornadas en condiciones comparables. La Etapa 2 se cronometró por lote diario y se asignó a cada ciclo de esa jornada.
 
 ---
 
-## Diapositiva 10: Metodología de desarrollo: RAD
+## Diapositiva 9: Metodología de desarrollo: RAD
 **04 · Desarrollo de la propuesta**  
 ### Metodología de desarrollo: RAD
 
@@ -203,25 +190,38 @@ Defensa del trabajo de titulación · Carrera de Software
 * **Por qué RAD:**
   * **3 / 3** en validación temprana con prototipos, el puntaje más alto
   * Adaptable a **un único desarrollador**, sin roles de equipo
-  * Entregas incrementales que permiten **medir el sistema en uso**
+
+**Matriz de selección (panel desplegable «Ver la matriz de selección»):**
+
+| Criterio de ponderación | Peso | Scrum | XP | **Kanban** | **RAD** |
+|---|---|---|---|---|---|
+| Adaptable a un único desarrollador, sin roles de equipo | 25 % | 1 | 1 | 3 | 2 |
+| Respuesta a cambios de prioridad (MoSCoW, retroalimentación de la clínica) | 20 % | 2 | 3 | 3 | 2 |
+| Bajo esfuerzo de gestión del proceso | 20 % | 1 | 2 | 3 | 2 |
+| Validación temprana de la interfaz con prototipos | 20 % | 2 | 2 | 1 | 3 |
+| Visibilidad del avance para el tutor y la clínica | 15 % | 3 | 2 | 2 | 2 |
+| **Total ponderado** | **100 %** | **1,70** | **1,95** | **2,45** | **2,20** |
+
+*Las cuatro superan el primer filtro, de eliminación. Kanban y RAD se complementan: RAD valida la interfaz con prototipos y estructura el proyecto en cuatro fases; Kanban ordena y limita el trabajo en curso dentro de la construcción. Por eso se adopta un enfoque híbrido.*
 
 **Notas del presentador (0:40):**
-> Para el desarrollo usé la metodología RAD, desarrollo rápido de aplicaciones. La elegí por tres razones: valida la interfaz con prototipos antes de construir, se adapta a un único desarrollador y permite entregas incrementales para medir el sistema en uso.
+> Para el desarrollo usé la metodología RAD, desarrollo rápido de aplicaciones. La elegí por dos razones: valida la interfaz con prototipos antes de construir y se adapta a un único desarrollador.
 > RAD tiene cuatro fases, y así está organizado el resto del desarrollo: planificación de requerimientos, diseño con el usuario, construcción y transición. Entre diseño y construcción hay un ciclo: las pantallas se ajustan con el personal antes de construirlas.
+> * «Ver la matriz de selección» abre la evaluación de las cuatro metodologías (tabla de la tesis). Kanban obtuvo el mayor total (2,45) y RAD 2,20: Kanban no define cómo validar la interfaz con el usuario y RAD planifica poco el trabajo, por eso el híbrido. Scrum y XP suponen un equipo con roles; el cliente en sitio de XP no era viable, la clínica está a una hora.
 > * Matriz de dos filtros: Scrum 1,70; XP 1,95; RAD 2,20; Kanban 2,45. Scrum y XP suponen un equipo con roles, y XP además al cliente en sitio (la clínica está a una hora en bus).
 > * ¿Por qué no solo Kanban? Obtuvo 1 / 3 en validación con prototipos. Por eso el enfoque es híbrido: RAD estructura las cuatro fases y Kanban organiza el trabajo dentro de la construcción.
+> * Cada fase es un enlace a su diapositiva.
 
 ---
 
-## Diapositiva 11: Fase 1 · Requerimientos normativos
+## Diapositiva 10: Fase 1 · Requerimientos normativos
 **04 · Desarrollo · Fase 1 de RAD · Planificación de requerimientos**  
 ### Requerimientos normativos
 
-* **Normas contrastadas con el flujo:**
-  * **AM 00115-2021:** Historia clínica única · Formulario 033
-  * **AM 5216-A:** Confidencialidad de la información en salud
-  * **AM 0009-2017:** Historia clínica electrónica
-  * **LOPDP:** Ley Orgánica de Protección de Datos Personales
+* **Normas contrastadas con el flujo (cada una enlaza a su publicación oficial):**
+  * **[AM 00115-2021](https://derechoecuador.com/registro-oficial-no378-martes-26-de-enero-de-2021/#gsc.tab=0):** Reglamento para el Manejo de la Historia Clínica Única · Formulario 033 *(Registro Oficial n.º 378, 2021)*
+  * **[AM 5216-A](https://www.salud.gob.ec/wp-content/uploads/2016/09/AM-5216-A-Confidencialidad.pdf):** Reglamento para el manejo de información confidencial en el Sistema Nacional de Salud *(Suplemento del Registro Oficial n.º 427, 2015)*
+  * **[LOPDP](https://www.registroficial.gob.ec/quinto-suplemento-al-registro-oficial-no-459/):** Ley Orgánica de Protección de Datos Personales *(Quinto Suplemento del Registro Oficial n.º 459, 2021)*
 * **Brecha principal · AM 5216-A:** Personal no clínico registraba datos clínicos bajo dictado, sin credenciales ni trazabilidad.
 * **El sistema debe:**
   * Dejar que **solo el odontólogo** registre lo clínico, durante la atención
@@ -232,19 +232,21 @@ Defensa del trabajo de titulación · Carrera de Software
 1. Formulario 033 registrado durante la atención *(AM 00115-2021)*
 2. Sin transcripción entre soportes *(AM 5216-A)*
 3. **Solo el odontólogo edita los datos clínicos** *(AM 5216-A · principal)*
-4. Credenciales únicas y registro de cada cambio *(AM 0009-2017 · AM 5216-A)*
+4. Credenciales únicas y registro de cada cambio *(AM 5216-A)*
 5. Antecedentes registrados en el consultorio *(AM 5216-A)*
 6. Aviso de privacidad aceptado en el agente *(LOPDP)*
 7. Agente limitado a identificación y citas, sin datos clínicos y con cifrado *(LOPDP · AM 5216-A)*
 
 **Notas del presentador (0:30):**
-> La primera fase de RAD es la planificación de requerimientos. Además del flujo que mostré al inicio, contrasté el proceso con cuatro normas. La brecha principal: la secretaria registraba el odontograma bajo dictado, es decir, personal no clínico escribía datos clínicos, sin usuario propio ni registro de cambios.
+> La primera fase de RAD es la planificación de requerimientos. Además del flujo que mostré al inicio, contrasté el proceso con tres normas: la de historia clínica única, la de información confidencial y la ley de protección de datos. La brecha principal: la secretaria registraba el odontograma bajo dictado, es decir, personal no clínico escribía datos clínicos, sin usuario propio ni registro de cambios.
 > Por eso el sistema debe dejar lo clínico solo al odontólogo, con credenciales y trazabilidad, y el agente debe pedir el aviso de privacidad.
+> * «Ver las 7 brechas» abre la lista completa, solo si la piden. Detalle en Normativa_Brechas.md.
+> * Cada norma es un enlace a su publicación oficial (requiere internet).
 > * Registrar una sola vez, en consulta, resuelve a la vez el tiempo y la norma.
 
 ---
 
-## Diapositiva 12: Fase 1 · Necesidades de comunicación
+## Diapositiva 11: Fase 1 · Necesidades de comunicación
 **04 · Desarrollo · Fase 1 de RAD · Comunicación con el paciente**  
 ### Necesidades de comunicación con el paciente
 
@@ -269,10 +271,11 @@ Defensa del trabajo de titulación · Carrera de Software
 **Notas del presentador (0:35):**
 > Para las necesidades de comunicación, el instrumento de fricción mostró la carga de la secretaria: entre 26 y 50 mensajes diarios y hasta una hora confirmando citas. La encuesta mostró la percepción de los pacientes.
 > Automaticé solo lo que más de la mitad aceptaba: información, agendamiento y recordatorios. Lo clínico y los saldos se derivan a recepción, y el agente usa la misma agenda que la recepción.
+> * «Ver las 5 necesidades» abre la lista completa, solo si la piden.
 
 ---
 
-## Diapositiva 13: Fase 1 · Planificación de requerimientos
+## Diapositiva 12: Fase 1 · Planificación de requerimientos
 **04 · Desarrollo · Fase 1 de RAD · Planificación de requerimientos**  
 ### Del diagnóstico a los requerimientos
 
@@ -307,11 +310,12 @@ Defensa del trabajo de titulación · Carrera de Software
 **Notas del presentador (0:45):**
 > Todo el diagnóstico dejó 8 puntos críticos del proceso, 7 brechas normativas y 5 necesidades de comunicación. Eso se tradujo en 14 requerimientos funcionales y 6 no funcionales, priorizados con MoSCoW.
 > Los principales, en azul: la historia clínica digital con el Formulario 033 en un único registro, la agenda centralizada sin cruces de citas, la información y el agendamiento por WhatsApp, y en lo no funcional, los roles con credenciales y un agente que no maneja datos clínicos.
+> * Los demás se leen pasando el cursor; solo si los piden.
 > * MoSCoW: 17 «Debe» y 3 «Debería» (RF13 derivación, RF14 recordatorio, RNF05 disponibilidad).
 
 ---
 
-## Diapositiva 14: Fase 2 · Diseño con el usuario
+## Diapositiva 13: Fase 2 · Diseño con el usuario
 **04 · Desarrollo · Fase 2 de RAD**  
 ### Diseño con el usuario: del prototipo al sistema
 
@@ -325,17 +329,18 @@ Defensa del trabajo de titulación · Carrera de Software
 **Notas del presentador (0:35):**
 > La segunda fase es el diseño con el usuario. Antes de construir, dibujé prototipos de cada pantalla y los revisé con la secretaria y los odontólogos. A la izquierda está el prototipo; a la derecha, la pantalla final.
 > [Cambiar de pestaña] En la atención del odontólogo, el prototipo ya definía el odontograma y los antecedentes en la misma pantalla, que es lo que permite registrar todo durante la consulta.
+> * Las imágenes se amplían con un clic.
 
 ---
 
-## Diapositiva 15: Fase 2 · Arquitectura
+## Diapositiva 14: Fase 2 · Arquitectura
 **04 · Desarrollo · Fase 2 de RAD**  
 ### Arquitectura del sistema y del agente
 
 * **Flujo del Personal:**
   * **Personal** *(secretaria y odontólogos)* $\rightarrow$ **Aplicación web** *(Angular)* $\rightarrow$ **API del sistema** *(Spring Boot · monolito modular)* $\rightarrow$ **PostgreSQL 16** *(regla anticruce de citas)*
 * **Flujo del Paciente:**
-  * **Paciente** *(desde su teléfono)* $\rightarrow$ **WhatsApp Cloud API** *(webhook verificado)* $\rightarrow$ **Servicio del agente** *(Python · máquina de estados)* $\rightarrow$ **Claude Haiku 5.5** *(solo interpreta el texto)*
+  * **Paciente** *(desde su teléfono)* $\rightarrow$ **WhatsApp Cloud API** *(webhook verificado)* $\rightarrow$ **Servicio del agente** *(Python · máquina de estados)* $\rightarrow$ **Claude Haiku 5.5** *(servicio externo · solo interpreta el texto libre)*
   * *Conexión:* **API interna: única vía de escritura** (del Servicio del agente hacia la API del sistema).
 * **Garantías arquitectónicas:**
   * **Monolito modular:** 1 desarrollador, 1 servidor; microservicios no se justifican
@@ -346,13 +351,14 @@ Defensa del trabajo de titulación · Carrera de Software
 > En la misma fase se diseñó la arquitectura, que es el segundo objetivo. [CLIC] El personal usa una aplicación web en Angular sobre una API en Spring Boot. La API es un monolito modular: una sola aplicación dividida en módulos, porque es una clínica pequeña con un solo desarrollador y un solo servidor. La regla que impide cruces de citas está en PostgreSQL.
 > [CLIC] El paciente escribe por WhatsApp Cloud API a un servicio aparte en Python. Ese servicio no toca la base de datos: todo lo hace por una interfaz interna de la API, que es la única vía de escritura. El modelo de lenguaje solo interpreta el texto.
 > [CLIC] Esto da tres garantías: una arquitectura proporcional a la clínica, un agente aislado de los datos clínicos y una sola agenda con las mismas reglas.
+> * ¿Dónde está el LLM? Fuera del servidor: Claude Haiku es un servicio externo que el servicio del agente consulta solo cuando llega texto libre. La diapositiva del modelo del agente muestra ese mismo flujo por dentro.
 > * El agente sigue el estilo de puertos y adaptadores: se puede cambiar el canal o el modelo sin tocar el núcleo.
 > * WhatsApp Cloud API (2,80) frente a un intermediario como Twilio (2,15); librerías no oficiales descartadas por no estar autorizadas por Meta.
 > * Webhook expuesto con Caddy y HTTPS (Let's Encrypt).
 
 ---
 
-## Diapositiva 16: Fase 2 · Selección del modelo de IA
+## Diapositiva 15: Fase 2 · Selección del modelo de IA
 **04 · Desarrollo · Fase 2 de RAD · Evaluación de modelos de IA**  
 ### Selección del modelo de lenguaje
 
@@ -369,11 +375,11 @@ Defensa del trabajo de titulación · Carrera de Software
   * Costo mensual: **10 %**
   * Latencia: **10 %**
   * Experiencia del desarrollador: **10 %**
-* **Privacidad:** Solo recibe el texto del mensaje: **nunca** nombre, cédula ni historial.
+* **Privacidad:** Solo recibe el texto de los últimos mensajes, sin números largos: **nunca** nombre, cédula ni historial clínico.
 
 **Notas del presentador (0:45):**
 > Para entender el texto libre del paciente evalué cuatro modelos de lenguaje de bajo costo con el mismo método de dos filtros. El primer filtro exige respuesta en formato JSON y pago por uso; los cuatro cumplen.
-> En el segundo filtro el mayor peso lo tiene la comprensión del español informal. Claude Haiku 5.5 obtuvo 2,90 y fue el seleccionado. Cuesta unos 15 dólares al mes y solo recibe el texto del mensaje, nunca datos que identifiquen al paciente.
+> En el segundo filtro el mayor peso lo tiene la comprensión del español informal. Claude Haiku 5.5 obtuvo 2,90 y fue el seleccionado. Cuesta unos 15 dólares al mes y solo recibe el texto de los mensajes, nunca datos que identifiquen al paciente.
 > * Empate con GPT-6 Luna en calidad y tratamiento de datos; lo decidió la experiencia del desarrollador.
 > * GPT-OSS gana en latencia; Qwen procesa los mensajes en servidores en China.
 > * ¿Por qué no un modelo local? Uno de ~7 000 millones de parámetros ocupa ~4 GB de memoria, la mayor parte del servidor.
@@ -381,55 +387,77 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 17: Fase 2 · Modelo del agente
+## Diapositiva 16: Fase 2 · Modelo del agente
 **04 · Desarrollo · Fase 2 de RAD · Modelo propuesto**  
 ### Agente híbrido: el modelo interpreta, el código decide
 
-* **Pipeline de procesamiento:**
-  **Mensaje** *(texto, botón o lista)* $\rightarrow$ **Filtros fijos** *(aviso de privacidad, derivación)* $\rightarrow$ **Modelo de lenguaje** *(intención y datos)* $\rightarrow$ **Validación** *(formato y valores permitidos)* $\rightarrow$ **Máquina de estados** *(decide el paso y redacta)*
+* **Dentro del servicio del agente (Python):**
+  * **Mensaje** *(webhook de WhatsApp)* $\rightarrow$ **Filtros fijos** *(aviso de privacidad, derivación)*
+  * Botón o lista: **directo** $\rightarrow$ **Máquina de estados** *(decide el paso y responde)* $\rightarrow$ **API del sistema** *(agenda, horarios, precios)*
+  * Texto libre $\rightarrow$ **Intérprete** *(valida lo que devuelve el modelo)* $\rightarrow$ **Máquina de estados**
+* **Fuera del servicio:** **Claude Haiku 5.5** *(servicio externo de IA)*
+  * Intérprete $\rightarrow$ modelo: texto, sin números largos
+  * Modelo $\rightarrow$ intérprete: intención en formato fijo
 * **Ejemplo de interpretación:**
   * *El paciente escribe:* «quisiera una limpieza el jueves en la tarde»
   * *El modelo entiende:* **Agendar** | **Odontología general** | **Jueves** | **Tarde**
-  * El código busca las horas libres y responde; el modelo no escribe precios, horarios ni fechas.
-* **Estados de la conversación:**
-  * Si el modelo falla, tarda o responde fuera del formato, el agente muestra el **menú**.
+  * *El código responde:* busca las horas libres en la API y las ofrece. Si el modelo falla o tarda, muestra el **menú**.
 
-**Notas del presentador (0:50):**
-> Este es el modelo propuesto para el agente. Es híbrido: un modelo de lenguaje y una máquina de estados. Cada mensaje pasa primero por filtros fijos; si es texto libre, el modelo lo convierte en una intención con sus datos, por ejemplo «quisiera una limpieza el jueves en la tarde» se convierte en agendar, odontología general, jueves, tarde.
-> Esa salida se valida contra un esquema y recién entonces la máquina de estados decide el siguiente paso y redacta la respuesta con datos de la API. Los botones y las listas no pasan por el modelo. Si el modelo falla, el agente muestra el menú, así que nunca se queda sin responder.
+**Notas del presentador (0:55):**
+> Este es el modelo del agente. Es híbrido. [CLIC] Cada mensaje llega por el webhook de WhatsApp y pasa por filtros fijos, como el aviso de privacidad. Si el paciente pulsa un botón o elige de una lista, va directo a la máquina de estados, que decide el siguiente paso y consulta la API del sistema.
+> [CLIC] Solo cuando escribe texto libre interviene el modelo de lenguaje. El intérprete le envía el texto, el modelo devuelve la intención en un formato fijo, el intérprete la valida y la máquina de estados decide. Por ejemplo, «quisiera una limpieza el jueves en la tarde» se convierte en agendar, odontología general, jueves, tarde.
+> * ¿Dónde está el LLM? Fuera del sistema: es un servicio externo (API de Anthropic) que solo consulta el intérprete. No está en el camino de los botones, no accede a la base de datos ni a la API del sistema.
+> * Recibe el mensaje actual, los dos anteriores y el paso de la conversación; las secuencias de 7 o más dígitos (cédula, teléfono) se ocultan antes de enviarlas.
+> * A mitad de un flujo también se consulta, pero solo para detectar urgencias, consultas clínicas, de saldo o pedido de recepción; lo demás sigue el paso actual. En el paso de la cédula no se consulta.
 > * Precios, horarios y fechas los escribe el código, nunca el modelo.
-> * El modelo no tiene herramientas que escriban ni ve datos de otros pacientes: limita el efecto de instrucciones maliciosas en el mensaje.
-> * 9 componentes funcionales: aviso, intérprete, menú, identificación, información, agendamiento, reprogramación, recordatorios y derivación.
 
 ---
 
-## Diapositiva 18: Fase 3 · Construcción
+## Diapositiva 17: Fase 3 · Construcción
 **04 · Desarrollo · Fase 3 de RAD**  
 ### Construcción
 
-* **16 tareas planificadas + 4 añadidas, por dependencia:**
-  * Sistema (tareas 0–10)
-  * Agente (tareas 11–14)
-  * Respaldos (tarea 15)
-  * Añadidas: **Formulario 033** | **Director** | **Ajustes con el usuario** | **CI/CD**
-  * *Tablero de tareas (Kanban) usado como herramienta de seguimiento dentro de la fase*
-* **Reglas de flujo:**
-  * **Una tarea en curso** a la vez
-  * Una tarea pasa a «Hecho» solo si **supera sus pruebas**
-* **Pruebas automatizadas:**
-  * **52** clases de prueba en la API
-  * **18** en la interfaz web
-  * **6** módulos del agente
-  * *JUnit 5 y Testcontainers contra PostgreSQL; el agente se prueba con dobles de WhatsApp, de la API y del modelo.*
+* **16 tareas planificadas + 4 añadidas (clic en cada una para ver qué se hizo):**
+  * **0** Base del proyecto: estructura de la API y de la web, base de datos versionada y entorno de pruebas.
+  * **1** Identidad: inicio de sesión con token firmado, permisos por rol y contraseñas cifradas.
+  * **2** Profesionales y pacientes: registro con validación de cédula y teléfono.
+  * **3** Historia clínica y antecedentes, registrados por el odontólogo en el consultorio.
+  * **4** Agenda y horarios: horas libres en bloques de 15 min; la base de datos rechaza los cruces.
+  * **5** Atención clínica y CIE-10: solo el odontólogo abre la atención; el CIE-10 se busca por código o por texto.
+  * **6** Odontograma por pieza y cara, pendiente o realizado, marcado en dos clics.
+  * **7** Tratamientos desde el catálogo, con precio base editable; al realizarse marcan el hallazgo.
+  * **8** Recetas desde catálogos de fármacos; al emitirse se generan en PDF y ya no se modifican, solo se anulan.
+  * **9** Cobros: saldo por sesión y comprobante numerado en PDF; un pago solo se anula con motivo.
+  * **10** Auditoría: cada cambio guarda usuario, fecha y hora, consultable por registro.
+  * **11** Agente: núcleo, aviso de privacidad, menú y derivación a recepción.
+  * **12** Agente: agendar y reprogramar sobre la agenda única.
+  * **13** Agente: interpretación del texto libre con el modelo de lenguaje, y urgencias.
+  * **14** Agente: recordatorio del día anterior con plantilla aprobada por Meta.
+  * **15** Respaldo diario cifrado y exportación abierta de los datos.
+  * *Añadidas:* **Formulario 033** (se compone de lo registrado y se imprime en el formato del MSP) | **Director** (usuarios, profesionales, catálogos, estadísticas e historial de cambios) | **Ajustes de pantallas** (pedidos por el personal durante el uso) | **CI/CD** (pruebas, imagen y despliegue en cada cambio)
+* **Lo que se hizo en las tareas clave:**
+  * **4 · Agenda sin cruces:** horas libres en bloques de 15 min; la base de datos rechaza el cruce
+  * **5–6 · Atención y odontograma:** solo el odontólogo registra; CIE-10 y odontograma en una pantalla
+  * **+ · Formulario 033:** se compone de lo registrado: ya no se transcribe
+  * **11–14 · Agente:** aviso, menú, agendar, texto libre y recordatorios
+* **Regla del tablero:** una tarea en curso a la vez; pasa a «Hecho» solo si **supera sus pruebas**
+* **Pruebas automatizadas por repositorio:**
+  * **52 · API (clases de prueba):** integración contra PostgreSQL real: anticruce de citas, atención, receta, cobros, auditoría y la API del agente. Unitarias de reglas: horas libres, estados de la cita, saldo.
+  * **18 · Interfaz web (una por pantalla):** inicio de sesión, agenda de recepción, atención, Formulario 033, auditoría, catálogos…
+  * **6 · Agente (módulos):** conversaciones completas con dobles de WhatsApp, de la API y del modelo: webhook, menú, agendar, citas, recordatorios e intérprete.
+* *Botón «Ver el tablero Kanban»: abre la captura del tablero.*
 
-**Notas del presentador (0:40):**
-> La tercera fase es la construcción. Los requerimientos se convirtieron en 16 tareas ordenadas por dependencia: primero el sistema, luego el agente y al final los respaldos; durante la fase se añadieron cuatro más, como la impresión del Formulario 033.
-> El tablero tenía una regla: una sola tarea en curso, y solo pasa a «Hecho» si supera sus pruebas. Al final hay 52 clases de prueba en la API, 18 en la interfaz web y 6 módulos en el agente.
-> * El tablero (Kanban) es una herramienta dentro de la fase de construcción de RAD, no una metodología aparte.
+**Notas del presentador (0:50):**
+> La tercera fase es la construcción. Los requerimientos se convirtieron en 16 tareas ordenadas por dependencia, más cuatro añadidas. Las clave: la agenda, donde la base de datos rechaza los cruces; la atención con el odontograma, que solo registra el odontólogo; el Formulario 033, que ahora se compone de lo registrado; y el agente.
+> El tablero tenía una regla: una sola tarea en curso, y solo pasa a «Hecho» si supera sus pruebas. Hay 52 clases de prueba en la API, la mayoría de integración contra PostgreSQL; 18 en la interfaz web, una por pantalla; y 6 módulos en el agente, que recorren conversaciones completas.
+> * Clic en cualquier tarea muestra qué se hizo. «Ver el tablero Kanban» abre la captura.
+> * API: JUnit 5 y Testcontainers (PostgreSQL en contenedor). Ejemplos: AppointmentOverlapIT (anticruce), EncounterFlowIT, OdontogramFlowIT, PrescriptionPdfIT, PaymentFlowIT, AuditLogIT, BotApiIT, BotReminderIT; unitarias: SlotCalculatorTest, AppointmentTransitionsTest, AccountBalanceTest, EcuadorianIdValidatorTest.
+> * Web (Angular): un archivo .spec.ts por pantalla, 86 casos.
+> * Agente (pytest): test_webhook (firma de Meta), test_menu, test_booking, test_appointments, test_reminders, test_nlu.
 
 ---
 
-## Diapositiva 19: Fase 3 · Interfaces principales
+## Diapositiva 18: Fase 3 · Interfaces principales
 **04 · Desarrollo · Fase 3 de RAD · Aplicación web**  
 ### Interfaces principales
 
@@ -443,10 +471,12 @@ Defensa del trabajo de titulación · Carrera de Software
 **Notas del presentador (0:45):**
 > Estas son las pantallas principales. La agenda es única para recepción, profesionales y agente, y no admite citas superpuestas. En la atención, el odontólogo registra los antecedentes, el diagnóstico CIE-10 y el odontograma durante la consulta.
 > Con eso, el Formulario 033 se genera solo: ya no se transcribe. La receta se arma desde catálogos, el cobro calcula el saldo y emite el comprobante, y el director puede ver quién cambió cada registro y cuándo.
+> * Recorra las pestañas con clic; cada imagen se amplía con un clic.
+> * Si hay tiempo, tenga la demostración en vivo como respaldo.
 
 ---
 
-## Diapositiva 20: Fase 3 · El agente en acción
+## Diapositiva 19: Fase 3 · El agente en acción
 **04 · Desarrollo · Fase 3 de RAD · Agente conversacional**  
 ### El agente conversacional en acción
 
@@ -469,10 +499,11 @@ Defensa del trabajo de titulación · Carrera de Software
 > A la derecha se encienden los componentes que actúan en cada mensaje. [Cambiar de caso] Lo mismo ocurre con el recordatorio del día anterior y con las consultas clínicas, que se derivan a recepción.
 > * Validado en el servidor con pacientes ficticios y un número dedicado; aún no está habilitado para pacientes reales (falta la cuenta empresarial de WhatsApp y acordar el aviso de privacidad).
 > * Si dos pacientes eligen la misma hora, la base de datos rechaza la segunda y el agente ofrece otras.
+> * Las flechas del teclado siguen cambiando de diapositiva; use los botones para la simulación.
 
 ---
 
-## Diapositiva 21: Fase 4 · Transición
+## Diapositiva 20: Fase 4 · Transición
 **04 · Desarrollo · Fase 4 de RAD**  
 ### Transición: despliegue y puesta en marcha
 
@@ -482,20 +513,17 @@ Defensa del trabajo de titulación · Carrera de Software
 * **Integración y entrega continuas (CI/CD):**
   * Cambio en la rama principal $\rightarrow$ Pruebas $\rightarrow$ Imagen $\rightarrow$ Despliegue por SSH $\rightarrow$ Contenedor sano
   * *Si una prueba falla, no se despliega. Respaldo diario a las 20:30, copia cifrada en Google Drive.*
-* **Puesta en marcha:**
-  * **3** días de capacitación
-  * **2** días de uso antes del postest
-  * *Incluye foto de puesta en marcha con el personal y enlace al diagrama de despliegue (UML).*
+* **Puesta en marcha:** foto con el personal de la clínica y enlace al diagrama de despliegue (UML).
 
 **Notas del presentador (0:35):**
 > La cuarta fase es la transición. El sistema se desplegó en un servidor virtual con Docker Compose: un proxy Caddy con HTTPS, la aplicación web, la API, el agente, PostgreSQL y el respaldo. Solo el proxy recibe tráfico de internet.
-> Cada cambio pasa por integración y entrega continuas: si una prueba falla, no se despliega. Después hubo tres días de capacitación y dos de uso antes de la medición postest.
+> Cada cambio pasa por integración y entrega continuas: si una prueba falla, no se despliega. Luego el sistema se puso en marcha con el personal de la clínica.
 > * Antes de actualizar la API se respalda la base; para volver atrás se despliega la etiqueta anterior.
 > * El director descarga una exportación abierta (ZIP con un CSV por tabla).
 
 ---
 
-## Diapositiva 22: Así fluye ahora
+## Diapositiva 21: Así fluye ahora
 **05 · Resultados · el proceso implementado**  
 ### Ahora el dato se registra una vez, en la consulta
 
@@ -523,7 +551,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 23: Resultado del objetivo 3
+## Diapositiva 22: Resultado del objetivo 3
 **05 · Resultados · Objetivo específico 3 · evaluación**  
 ### Tiempo de gestión administrativa (TGA) por paciente
 
@@ -539,7 +567,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 24: Carga diaria y variables de control
+## Diapositiva 23: Carga diaria y variables de control
 **05 · Resultados · Objetivo específico 3 · evaluación**  
 ### Carga diaria y condiciones comparables
 
@@ -567,7 +595,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 25: Conclusiones
+## Diapositiva 24: Conclusiones
 **06 · Conclusiones**  
 ### Conclusiones
 
@@ -581,7 +609,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 26: Recomendaciones y trabajo futuro
+## Diapositiva 25: Recomendaciones y trabajo futuro
 **06 · Conclusiones**  
 ### Recomendaciones y trabajo futuro
 
@@ -595,7 +623,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 27: Gracias
+## Diapositiva 26: Gracias
 ### Gracias
 **Preguntas del tribunal**  
 Edison Javier Fiallos Barros · Carrera de Software  

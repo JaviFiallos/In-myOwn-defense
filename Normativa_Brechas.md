@@ -1,6 +1,6 @@
 # Normativa y brechas: guía de estudio para la defensa
 
-En la diapositiva 11 solo aparecen las cuatro normas y la brecha principal. El botón «Ver las 7 brechas» abre la lista completa, por si el tribunal la pide. Este documento reúne lo necesario para responder. Fuente: tesis, apartado «Análisis normativo» del objetivo 1 (`results-ob1.tex`).
+En la diapositiva 10 (Requerimientos normativos) solo aparecen tres normas, AM 00115-2021, AM 5216-A y LOPDP, y la brecha principal. Cada norma es un enlace a su publicación oficial. El botón «Ver las 7 brechas» abre la lista completa, por si el tribunal la pide. La Ley Orgánica de Salud (LOS) no está en la diapositiva: es apoyo para la brecha BN1. Este documento reúne lo necesario para responder. Fuente: tesis, apartado «Análisis normativo» del objetivo 1 (`results-ob1.tex`).
 
 ## 1. Las normas, en una línea cada una
 
@@ -10,6 +10,11 @@ En la diapositiva 11 solo aparecen las cuatro normas y la brecha principal. El b
 | **LOS, art. 7, lit. f**: Ley Orgánica de Salud | Derecho del paciente a una historia clínica precisa y completa. | La transcripción compromete ese derecho. |
 | **AM 5216-A**: Reglamento de Información Confidencial en el Sistema Nacional de Salud | Qué documentos son confidenciales y quién puede manejarlos. | La ficha rápida, el 033 y el Excel son confidenciales (art. 7). |
 | **LOPDP**: Ley Orgánica de Protección de Datos Personales | Los datos de salud son categoría especial. «Tratamiento» incluye recolectar, registrar, consultar y comunicar. | Agendar o recordar una cita por WhatsApp ya es tratar datos personales (nombre, teléfono, fecha). |
+
+Enlaces usados en la diapositiva (de `references.bib`):
+- AM 00115-2021 (Registro Oficial n.º 378, 2021): https://derechoecuador.com/registro-oficial-no378-martes-26-de-enero-de-2021/#gsc.tab=0
+- AM 5216-A (2015): https://www.salud.gob.ec/wp-content/uploads/2016/09/AM-5216-A-Confidencialidad.pdf
+- LOPDP (Quinto Suplemento del Registro Oficial n.º 459, 2021): https://www.registroficial.gob.ec/quinto-suplemento-al-registro-oficial-no-459/
 
 ## 2. Las siete brechas (BN)
 
