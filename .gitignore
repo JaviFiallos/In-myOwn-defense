@@ -1,2 +1,23 @@
+# Audios de podcasts (pesados, no van al repo)
+podcasts/
+*.m4a
+*.mp3
+*.wav
+*.zip
+
+# Generado por build.py (versión de desarrollo con imágenes externas)
 dev.html
+
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editores / sistema
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
