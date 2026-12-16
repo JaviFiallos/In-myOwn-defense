@@ -78,6 +78,7 @@ Para el desarrollo usé la metodología RAD, desarrollo rápido de aplicaciones.
 
 RAD tiene cuatro fases, y así está organizado el resto del desarrollo: planificación de requerimientos, diseño con el usuario, construcción y transición. Entre diseño y construcción hay un ciclo: las pantallas se ajustan con el personal antes de construirlas.
 
+> - «Ver la matriz de selección» abre la evaluación de las cuatro metodologías (tabla de la tesis). Kanban obtuvo el mayor total (2,45) y RAD 2,20: Kanban no define cómo validar la interfaz con el usuario y RAD planifica poco el trabajo, por eso el híbrido. Scrum y XP suponen un equipo con roles; el cliente en sitio de XP no era viable, la clínica está a una hora.
 > - Matriz de dos filtros: Scrum 1,70; XP 1,95; RAD 2,20; Kanban 2,45. Scrum y XP suponen un equipo con roles, y XP además al cliente en sitio (la clínica está a una hora en bus).
 > - ¿Por qué no solo Kanban? Obtuvo 1 / 3 en validación con prototipos. Por eso el enfoque es híbrido: RAD estructura las cuatro fases y Kanban organiza el trabajo dentro de la construcción.
 > - Cada fase es un enlace a su diapositiva.

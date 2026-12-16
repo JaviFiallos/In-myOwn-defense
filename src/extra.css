@@ -200,3 +200,17 @@
     #jumpTip { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); z-index: 45; background: rgba(14, 22, 34, .88);
       color: #fff; font: 600 20px var(--body); padding: 10px 20px; border-radius: 10px; }
     .lane .t.add { white-space: nowrap; }
+
+    /* matriz de selección de metodología */
+    .mtx { width: 100%; border-collapse: collapse; font: 17px var(--body); }
+    .mtx th { font: 600 13.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-t); text-align: center;
+      padding: 6px 10px; border-bottom: 2px solid var(--line); }
+    .mtx th:first-child, .mtx td:first-child { text-align: left; }
+    .mtx td { padding: 12px 12px; border-bottom: 1px solid var(--line); text-align: center; font-variant-numeric: tabular-nums; }
+    .mtx td:nth-child(2) { color: var(--muted); }
+    .mtx .hi { background: var(--burg-soft); color: var(--burg); font-weight: 600; }
+    .mtx tfoot td { font: 700 19px var(--body); color: var(--burg); border-bottom: 0; border-top: 2px solid var(--burg); }
+    .mtx tfoot td.hi { background: var(--burg); color: #fff; }
+
+    /* foto ampliada: siempre completa en pantalla */
+    #lightbox img { width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); object-fit: contain; }
