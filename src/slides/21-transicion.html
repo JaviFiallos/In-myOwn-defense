@@ -2,7 +2,7 @@
       <section class="slide" data-title="Fase 4 · Transición">
         <p class="kicker">04 · Desarrollo · Fase 4 de RAD</p>
         <h2>Transición: despliegue y puesta en marcha</h2>
-        <div class="body row" style="gap:24px">
+        <div class="body row tr" style="gap:26px">
           <div class="col" style="flex:1.25;gap:14px">
             <div class="card a">
               <div class="label" style="margin-bottom:10px">Servidor virtual · Docker Compose</div>
@@ -49,21 +49,11 @@
               <p class="small" style="margin-top:10px">Si una prueba falla, no se despliega. Respaldo diario a las
                 20:30, copia cifrada en Google Drive.</p>
             </div>
-            <div class="row a" style="--i:2;gap:12px">
-              <div class="card burg" style="flex:1;text-align:center">
-                <div class="big" style="font-size:44px">3</div>
-                <p class="small">días de capacitación</p>
-              </div>
-              <div class="card burg" style="flex:1;text-align:center">
-                <div class="big" style="font-size:44px">2</div>
-                <p class="small">días de uso antes del postest</p>
-              </div>
-            </div>
           </div>
           <figure class="a" style="--i:2;flex:1;margin:0;display:flex;flex-direction:column;gap:8px">
             <img class="shot"
               src="assets/old/img_13_44b3707b.jpg"
-              alt="Puesta en marcha del sistema en la clínica" style="height:330px;object-fit:cover">
+              alt="Puesta en marcha del sistema en la clínica" style="height:420px;object-fit:cover">
             <figcaption class="src">Puesta en marcha con el personal de la clínica</figcaption>
             <button class="zoom-hint"
               data-zoom="assets/old/img_14_82a18515.png"
@@ -77,8 +67,8 @@
           <p>La cuarta fase es la transición. El sistema se desplegó en un servidor virtual con Docker Compose: un proxy
             Caddy con HTTPS, la aplicación web, la API, el agente, PostgreSQL y el respaldo. Solo el proxy recibe
             tráfico de internet.</p>
-          <p>Cada cambio pasa por integración y entrega continuas: si una prueba falla, no se despliega. Después hubo
-            tres días de capacitación y dos de uso antes de la medición postest.</p>
+          <p>Cada cambio pasa por integración y entrega continuas: si una prueba falla, no se despliega. Luego el
+            sistema se puso en marcha con el personal de la clínica.</p>
           <ul>
             <li>Antes de actualizar la API se respalda la base; para volver atrás se despliega la etiqueta anterior.
             </li>

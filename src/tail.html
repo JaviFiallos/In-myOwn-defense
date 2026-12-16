@@ -6,6 +6,7 @@
         <use href="#i-left" />
       </svg></button>
     <span id="count"></span>
+    <input id="goto" type="number" min="1" inputmode="numeric" placeholder="Ir a" aria-label="Ir a la diapositiva número (G)" title="Escriba el número y pulse Enter (atajo: G)">
     <button id="bNext" aria-label="Siguiente"><svg class="ico">
         <use href="#i-right" />
       </svg></button>
@@ -26,6 +27,7 @@
   </div>
   <div id="lightbox" hidden><img id="lbImg" alt="Imagen ampliada"></div>
   <div id="blackout" hidden></div>
+  <div id="jumpTip" hidden></div>
 
   <script>
     (function () {
@@ -91,7 +93,21 @@
       function next() { if (step < maxStep(slides[idx])) { step++; applySteps(); updatePresenter(); } else if (idx < N - 1) go(idx + 1); }
       function prev() { if (step > 0) { step--; applySteps(); updatePresenter(); } else if (idx > 0) go(idx - 1, true); }
 
+      // ---------- ir a una diapositiva por número ----------
+      const gotoIn = document.getElementById("goto"), jumpTip = document.getElementById("jumpTip");
+      let jumpBuf = "", jumpT = null;
+      function jumpTo(v) { const n = parseInt(v, 10); if (n >= 1 && n <= N) go(n - 1); }
+      gotoIn.addEventListener("keydown", (e) => {
+        e.stopPropagation();
+        if (e.key === "Enter") { jumpTo(gotoIn.value); gotoIn.value = ""; gotoIn.blur(); }
+        else if (e.key === "Escape") { gotoIn.value = ""; gotoIn.blur(); }
+      });
+      function showJump() { jumpTip.textContent = `Ir a la diapositiva ${jumpBuf} · Enter`; jumpTip.hidden = !jumpBuf; }
+
       function onKey(e) {
+        if (/^[0-9]$/.test(e.key)) { jumpBuf = (jumpBuf + e.key).slice(-3); showJump(); clearTimeout(jumpT); jumpT = setTimeout(() => { jumpBuf = ""; showJump(); }, 3000); return; }
+        if (e.key === "Enter" && jumpBuf) { e.preventDefault(); jumpTo(jumpBuf); jumpBuf = ""; showJump(); return; }
+        if (e.key === "g" || e.key === "G") { e.preventDefault(); document.getElementById("bar").classList.add("show"); gotoIn.focus(); return; }
         const lb = document.getElementById("lightbox"), bo = document.getElementById("blackout");
         if (e.key === "Escape") { lb.hidden = true; document.getElementById("tocPanel").hidden = true; document.querySelectorAll(".more").forEach((m) => m.hidden = true); bo.hidden = true; return; }
         if (e.key === "b" || e.key === "B" || e.key === ".") { bo.hidden = !bo.hidden; return; }
@@ -173,6 +189,17 @@
           b.addEventListener("mouseenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
           g.appendChild(b);
         });
+      });
+
+      // ---------- tareas de construcción ----------
+      const taskTip = document.getElementById("taskTip");
+      document.querySelectorAll(".lane button.t").forEach((b) => {
+        const show = () => {
+          document.querySelectorAll(".lane button.t").forEach((x) => x.classList.toggle("sel", x === b));
+          const n = /^\d+$/.test(b.textContent) ? `Tarea ${b.textContent}` : `Añadida · ${b.textContent}`;
+          taskTip.innerHTML = `<p class="p"><b>${n}</b> · ${b.dataset.d}</p>`;
+        };
+        b.addEventListener("click", show); b.addEventListener("mouseenter", show); b.addEventListener("focus", show);
       });
 
       // ---------- pestañas: prototipos y galería ----------
@@ -284,8 +311,8 @@
       const $ = (sel, root = document) => root.querySelector(sel), $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
       const ISL = {
         paciente: { x: 0, y: 205, ico: "i-user", b: ["Paciente", "termina su consulta"], a: ["Paciente", "en consulta o por WhatsApp"] },
-        ficha: { x: 300, y: 10, ico: "i-file", b: ["Ficha rápida en papel", "la llena el odontólogo"], a: ["Atención digital", "el odontólogo registra en consulta"] },
-        f033: { x: 620, y: 10, ico: "i-book", b: ["Formulario 033 en papel", "lo transcribe la secretaria"], a: ["Formulario 033", "se compone de la atención"] },
+        ficha: { x: 300, y: 10, ico: "i-file", zoom: "assets/img/ficha.jpg", b: ["Ficha rápida en papel", "la llena el odontólogo"], a: ["Atención digital", "el odontólogo registra en consulta"] },
+        f033: { x: 620, y: 10, ico: "i-book", zoom: "assets/img/f033_p1.jpg", b: ["Formulario 033 en papel", "lo transcribe la secretaria"], a: ["Formulario 033", "se compone de la atención"] },
         excel: { x: 940, y: 10, ico: "i-sheet", b: ["Hoja de cálculo", "se copia otra vez"], a: ["Hoja de cálculo", "ya no se usa"] },
         receta: { x: 300, y: 365, ico: "i-pill", b: ["Receta a mano", "diagnóstico escrito a mano"], a: ["Receta", "desde catálogos, con CIE-10"] },
         pagos: { x: 620, y: 365, ico: "i-cash", b: ["Hoja de pagos", "firmada a mano"], a: ["Cobro y comprobante", "abono y saldo por sesión"] },
@@ -324,7 +351,8 @@
         el.innerHTML = `<svg class="wires" viewBox="0 0 1424 592" aria-hidden="true"><g class="paths"></g><g class="toks"></g></svg>` +
           Object.entries(ISL).map(([k, v]) => {
             const [t, sub] = after ? v.a : v.b;
-            return `<div class="isl" data-k="${k}" style="left:${v.x}px;top:${v.y}px"><span class="badge"><svg class="ico"><use href="#${v.ico}"/></svg></span><div><b>${t}</b><span>${sub}</span></div></div>`;
+            const peek = !after && v.zoom ? `<button class="peek" data-zoom="${v.zoom}" aria-label="Ver la foto: ${t}"><svg class="ico"><use href="#i-zoom"/></svg>Ver</button>` : "";
+            return `<div class="isl" data-k="${k}" style="left:${v.x}px;top:${v.y}px"><span class="badge"><svg class="ico"><use href="#${v.ico}"/></svg></span><div><b>${t}</b><span>${sub}</span></div>${peek}</div>`;
           }).join("") +
           (after ? `<div class="hub" style="left:${HUB.x}px;top:${HUB.y}px;width:${HUB.w}px;opacity:0;transition:opacity .5s"><b>Sistema Bellidental</b><span>un registro · acceso por rol · historial</span></div>` : "") +
           `<div class="cap"><div class="cmsg${after ? " good" : ""}"></div><button class="btn" data-replay><svg class="ico"><use href="#i-rotate"/></svg>Repetir</button></div>`;

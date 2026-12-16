@@ -64,9 +64,9 @@
     .tree svg path { stroke: var(--uta4); stroke-width: 2; fill: none; marker-end: url(#ah); }
 
     /* objetivos */
-    .obj { font: 16.5px/1.45 var(--body); margin: 0; color: var(--ink); }
-    .oe { flex: 1; gap: 8px; padding: 18px 20px; }
-    .oe .n { font: 700 30px/1 var(--display); color: var(--gold-t); }
+    .obj { font: 19px/1.45 var(--body); margin: 0; color: var(--ink); }
+    .oe { flex: 1; gap: 20px; align-items: center; padding: 20px 24px; }
+    .oe .n { font: 700 40px/1 var(--display); color: var(--gold-t); }
     .oe .obj b { color: var(--burg); }
 
     /* población y TGA */
@@ -140,3 +140,63 @@
     /* vista del presentador y pantalla negra */
     #blackout { position: fixed; inset: 0; background: #000; z-index: 50; }
     .reqgrid { grid-template-columns: repeat(8, 1fr); }
+    .scene .isl .peek { position: absolute; top: -14px; right: -12px; display: inline-flex; align-items: center; gap: 5px;
+      border: 0; background: var(--amber-b); color: #fff; border-radius: 999px; padding: 6px 12px 6px 9px;
+      font: 700 15px var(--body); box-shadow: 0 4px 12px rgba(0, 0, 0, .18); z-index: 4; cursor: zoom-in; }
+    .scene .isl .peek .ico { width: 17px; height: 17px; }
+    .scene .isl .peek:hover { background: var(--amber); }
+    .eq { display: flex; align-items: center; gap: 10px; font: 600 21px var(--display); color: var(--burg); white-space: nowrap; }
+    .eq i { font-style: normal; font-weight: 400; color: var(--uta3); }
+    .frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; font-size: 18px; }
+    .frac span { padding: 2px 8px; }
+    .frac span + span { border-top: 2px solid var(--burg); }
+    a.norm { text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+    a.norm:hover { border-color: var(--uta3); transform: translateX(3px); }
+    .norm em { display: block; font: italic 13px var(--body); color: var(--faint); margin-top: 3px; }
+    .norm .ext { margin-left: auto; width: 18px; height: 18px; color: var(--uta3); }
+    .norm { padding: 16px 18px; }
+
+    /* modelo del agente: flujo con el LLM externo */
+    .arch.flow { height: 340px; }
+    .arch.flow .svc { position: absolute; left: 0; top: 0; width: 878px; height: 340px; border: 2px dashed var(--uta4);
+      border-radius: 16px; background: rgba(255, 255, 255, .45); }
+    .arch.flow .svc span { position: absolute; left: 16px; top: 12px; font: 700 12.5px var(--body); letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold-t); }
+    .arch.flow .bx { height: 84px; }
+    .arch > svg path.ext { stroke: var(--amber); stroke-dasharray: 6 5; }
+    .arch .lbl.sm { font-size: 13px; color: var(--amber); font-style: normal; font-weight: 600; }
+
+    /* construcción */
+    .lane button.t { border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .lane button.t:hover, .lane button.t.sel { transform: translateY(-2px); box-shadow: 0 0 0 3px var(--amber-b); }
+    .lane .t.add { font-size: 13px; }
+    #taskTip { min-height: 70px; padding: 12px 16px; }
+    #taskTip .p { font-size: 16.5px; }
+    .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .keys .kt { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 14px; }
+    .keys .kt i { font: 700 15px var(--body); font-style: normal; color: #fff; background: var(--burg); border-radius: 8px;
+      padding: 4px 8px; min-width: 42px; text-align: center; }
+    .keys .kt b { display: block; font: 600 15.5px var(--body); }
+    .keys .kt span { font: 14px/1.35 var(--body); color: var(--muted); }
+    .test { display: flex; gap: 16px; align-items: center; padding: 12px 16px; }
+    .test .big { font-size: 40px; min-width: 62px; text-align: center; }
+    .test b { display: block; font: 600 15.5px var(--body); margin-bottom: 2px; }
+    .test span:not(.big) { font: 13.5px/1.35 var(--body); color: var(--muted); }
+
+    /* transición: elementos más grandes */
+    .tr .card { padding: 22px 24px; }
+    .tr .label { font-size: 14px; }
+    .tr .chip { font-size: 16px; padding: 9px 15px; }
+    .tr .chip .ico { width: 18px; height: 18px; }
+    .tr .small { font-size: 15.5px; line-height: 1.5; }
+    .tr .col { justify-content: center; gap: 22px !important; }
+    #reqtip { min-height: 96px; }
+    #reqtip .p { font-size: 19px; line-height: 1.45; }
+    #goto { width: 64px; height: 28px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 8px; background: rgba(255, 255, 255, .1);
+      color: #fff; font: 600 13px var(--body); padding: 0 8px; margin: 0 4px; -moz-appearance: textfield; }
+    #goto::-webkit-inner-spin-button, #goto::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    #goto::placeholder { color: rgba(255, 255, 255, .6); }
+    #jumpTip { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); z-index: 45; background: rgba(14, 22, 34, .88);
+      color: #fff; font: 600 20px var(--body); padding: 10px 20px; border-radius: 10px; }
+    .lane .t.add { white-space: nowrap; }

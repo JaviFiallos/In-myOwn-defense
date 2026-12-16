@@ -1,70 +1,78 @@
-      <!-- 16 · FASE 3 · CONSTRUCCIÓN -->
+      <!-- CONSTRUCCIÓN -->
       <section class="slide" data-title="Fase 3 · Construcción">
         <p class="kicker">04 · Desarrollo · Fase 3 de RAD</p>
         <h2>Construcción</h2>
-        <div class="body row" style="gap:24px">
-          <div class="col" style="flex:1.2;gap:14px">
-            <div class="label a">16 tareas planificadas + 4 añadidas, por dependencia</div>
-            <div class="lane a" style="--i:1">
-              <span class="t">0</span><span class="t">1</span><span class="t">2</span><span class="t">3</span><span
-                class="t">4</span><span class="t">5</span><span class="t">6</span><span class="t">7</span><span
-                class="t">8</span><span class="t">9</span><span class="t">10</span><span class="t ag">11</span><span
-                class="t ag">12</span><span class="t ag">13</span><span class="t ag">14</span><span
-                class="t rs">15</span>
+        <div class="body row" style="gap:24px;top:138px">
+          <div class="col" style="flex:1.3;gap:10px">
+            <div class="label a">16 tareas planificadas + 4 añadidas · clic para ver qué se hizo</div>
+            <div class="lane a" style="--i:1" id="tasks">
+              <button class="t" data-d="Base del proyecto: estructura de la API y de la web, base de datos versionada y entorno de pruebas.">0</button>
+              <button class="t" data-d="Identidad: inicio de sesión con token firmado, permisos por rol y contraseñas cifradas.">1</button>
+              <button class="t" data-d="Profesionales y pacientes: registro con validación de cédula y teléfono.">2</button>
+              <button class="t" data-d="Historia clínica y antecedentes, registrados por el odontólogo en el consultorio.">3</button>
+              <button class="t" data-d="Agenda y horarios: horas libres en bloques de 15 min; la base de datos rechaza los cruces.">4</button>
+              <button class="t" data-d="Atención clínica y CIE-10: solo el odontólogo abre la atención; el CIE-10 se busca por código o por texto.">5</button>
+              <button class="t" data-d="Odontograma por pieza y cara, pendiente o realizado, marcado en dos clics.">6</button>
+              <button class="t" data-d="Tratamientos desde el catálogo, con precio base editable; al realizarse marcan el hallazgo.">7</button>
+              <button class="t" data-d="Recetas desde catálogos de fármacos; al emitirse se generan en PDF y ya no se modifican, solo se anulan.">8</button>
+              <button class="t" data-d="Cobros: saldo por sesión y comprobante numerado en PDF; un pago solo se anula con motivo.">9</button>
+              <button class="t" data-d="Auditoría: cada cambio guarda usuario, fecha y hora, consultable por registro.">10</button>
+              <button class="t ag" data-d="Agente: núcleo, aviso de privacidad, menú y derivación a recepción.">11</button>
+              <button class="t ag" data-d="Agente: agendar y reprogramar sobre la agenda única.">12</button>
+              <button class="t ag" data-d="Agente: interpretación del texto libre con el modelo de lenguaje, y urgencias.">13</button>
+              <button class="t ag" data-d="Agente: recordatorio del día anterior con plantilla aprobada por Meta.">14</button>
+              <button class="t rs" data-d="Respaldo diario cifrado y exportación abierta de los datos.">15</button>
             </div>
-            <div class="lane a" style="--i:2;grid-template-columns:repeat(4,1fr)"><span class="t add">Formulario
-                033</span><span class="t add">Director</span><span class="t add">Ajustes con el usuario</span><span
-                class="t add">CI/CD</span></div>
-            <div class="legend a" style="--i:2"><span><i style="background:var(--gold-bar)"></i>Sistema
-                (0–10)</span><span><i style="background:var(--burg)"></i>Agente (11–14)</span><span><i
-                  style="background:var(--grey)"></i>Respaldos (15)</span><span><i
-                  style="border:1.5px dashed var(--burg)"></i>Añadidas</span></div>
-            <img class="shot a" style="--i:3;max-height:230px;object-fit:cover;object-position:left top"
-              src="assets/old/img_08_5ae66338.jpg"
-              alt="Tablero de tareas de la construcción">
-            <p class="src a" style="--i:3">Tablero de tareas (Kanban) usado como herramienta de seguimiento dentro de la
-              fase</p>
+            <div class="lane a" style="--i:2;grid-template-columns:repeat(4,1fr)">
+              <button class="t add" data-d="Formulario 033: se compone de lo registrado y se imprime en el formato del MSP.">Formulario 033</button>
+              <button class="t add" data-d="Director: usuarios, profesionales, catálogos, estadísticas e historial de cambios.">Director</button>
+              <button class="t add" data-d="Ajustes de las pantallas pedidos por el personal durante el uso.">Ajustes de pantallas</button>
+              <button class="t add" data-d="Integración y entrega continuas: pruebas, imagen y despliegue en cada cambio.">CI/CD</button>
+            </div>
+            <div class="card tint a" id="taskTip" style="--i:3"><p class="p"><b>Tarea 4</b> · Agenda y horarios: horas libres
+                en bloques de 15 min; la base de datos rechaza los cruces.</p></div>
+            <div class="label a" style="--i:4">Lo que se hizo en las tareas clave</div>
+            <div class="keys a" style="--i:4">
+              <div class="kt"><i>4</i><div><b>Agenda sin cruces</b><span>Horas libres en bloques de 15 min; la base de datos rechaza el cruce</span></div></div>
+              <div class="kt"><i>5–6</i><div><b>Atención y odontograma</b><span>Solo el odontólogo registra; CIE-10 y odontograma en una pantalla</span></div></div>
+              <div class="kt"><i title="Tarea añadida">+</i><div><b>Formulario 033</b><span>Se compone de lo registrado: ya no se transcribe</span></div></div>
+              <div class="kt"><i>11–14</i><div><b>Agente</b><span>Aviso, menú, agendar, texto libre y recordatorios</span></div></div>
+            </div>
           </div>
-          <div class="col" style="flex:1;gap:14px">
-            <div class="card a row" style="--i:3;gap:14px;align-items:center"><span class="badge"><svg class="ico">
-                  <use href="#i-tool" />
-                </svg></span>
-              <p class="p"><b>Una tarea en curso</b> a la vez</p>
-            </div>
-            <div class="card a row" style="--i:4;gap:14px;align-items:center"><span class="badge"><svg class="ico">
-                  <use href="#i-check" />
-                </svg></span>
-              <p class="p">Una tarea pasa a «Hecho» solo si <b>supera sus pruebas</b></p>
-            </div>
-            <div class="label a" style="--i:5">Pruebas automatizadas</div>
-            <div class="row a" style="--i:6;gap:12px">
-              <div class="card" style="flex:1;text-align:center">
-                <div class="big" style="font-size:44px" data-count="52">52</div>
-                <p class="small">clases de prueba en la API</p>
-              </div>
-              <div class="card" style="flex:1;text-align:center">
-                <div class="big" style="font-size:44px" data-count="18">18</div>
-                <p class="small">en la interfaz web</p>
-              </div>
-              <div class="card" style="flex:1;text-align:center">
-                <div class="big" style="font-size:44px" data-count="6">6</div>
-                <p class="small">módulos del agente</p>
-              </div>
-            </div>
-            <p class="small a" style="--i:7">JUnit 5 y Testcontainers contra PostgreSQL; el agente se prueba con dobles
-              de WhatsApp, de la API y del modelo.</p>
+          <div class="col" style="flex:1;gap:10px">
+            <div class="card a row" style="--i:3;gap:12px;align-items:center;padding:12px 16px"><span class="badge"><svg class="ico"><use href="#i-check" /></svg></span>
+              <p class="p">Una tarea en curso a la vez; pasa a «Hecho» solo si <b>supera sus pruebas</b></p></div>
+            <div class="label a" style="--i:4">Pruebas automatizadas por repositorio</div>
+            <div class="card a test" style="--i:5"><span class="big">52</span><div><b>API · clases de prueba</b>
+                <span>Integración contra PostgreSQL real: anticruce de citas, atención, receta, cobros, auditoría y la API
+                  del agente. Unitarias de reglas: horas libres, estados de la cita, saldo.</span></div></div>
+            <div class="card a test" style="--i:6"><span class="big">18</span><div><b>Interfaz web · una por pantalla</b>
+                <span>Inicio de sesión, agenda de recepción, atención, Formulario 033, auditoría, catálogos…</span></div></div>
+            <div class="card a test" style="--i:7"><span class="big">6</span><div><b>Agente · módulos</b>
+                <span>Conversaciones completas con dobles de WhatsApp, de la API y del modelo: webhook, menú, agendar,
+                  citas, recordatorios e intérprete.</span></div></div>
+            <button class="more-btn a" style="--i:8" data-zoom="assets/old/img_08_5ae66338.jpg"><svg class="ico"><use href="#i-zoom" /></svg>Ver el tablero Kanban</button>
           </div>
         </div>
         <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
-        <div class="notes" data-time="0:40">
+        <div class="notes" data-time="0:50">
           <p>La tercera fase es la construcción. Los requerimientos se convirtieron en 16 tareas ordenadas por
-            dependencia: primero el sistema, luego el agente y al final los respaldos; durante la fase se añadieron
-            cuatro más, como la impresión del Formulario 033.</p>
-          <p>El tablero tenía una regla: una sola tarea en curso, y solo pasa a «Hecho» si supera sus pruebas. Al final
-            hay 52 clases de prueba en la API, 18 en la interfaz web y 6 módulos en el agente.</p>
+            dependencia, más cuatro añadidas. Las clave: la agenda, donde la base de datos rechaza los cruces; la
+            atención con el odontograma, que solo registra el odontólogo; el Formulario 033, que ahora se compone de lo
+            registrado; y el agente.</p>
+          <p>El tablero tenía una regla: una sola tarea en curso, y solo pasa a «Hecho» si supera sus pruebas. Hay 52
+            clases de prueba en la API, la mayoría de integración contra PostgreSQL; 18 en la interfaz web, una por
+            pantalla; y 6 módulos en el agente, que recorren conversaciones completas.</p>
           <ul>
-            <li>El tablero (Kanban) es una herramienta dentro de la fase de construcción de RAD, no una metodología
-              aparte.</li>
+            <li>Clic en cualquier tarea muestra qué se hizo. «Ver el tablero Kanban» abre la captura.</li>
+            <li>API: JUnit 5 y Testcontainers (PostgreSQL en contenedor). Ejemplos: AppointmentOverlapIT (anticruce),
+              EncounterFlowIT, OdontogramFlowIT, PrescriptionPdfIT, PaymentFlowIT, AuditLogIT, BotApiIT, BotReminderIT;
+              unitarias: SlotCalculatorTest, AppointmentTransitionsTest, AccountBalanceTest, EcuadorianIdValidatorTest.
+            </li>
+            <li>Web (Angular): un archivo .spec.ts por pantalla, 86 casos.</li>
+            <li>Agente (pytest): test_webhook (firma de Meta), test_menu, test_booking, test_appointments,
+              test_reminders, test_nlu.</li>
           </ul>
         </div>
       </section>
+

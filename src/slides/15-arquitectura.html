@@ -57,7 +57,7 @@
                   class="ico">
                   <use href="#i-cpu" />
                 </svg></span>
-              <div><b>Claude Haiku 5.5</b><span>solo interpreta el texto</span></div>
+              <div><b>Claude Haiku 5.5</b><span>servicio externo · solo interpreta el texto libre</span></div>
             </div>
             <div class="lbl" style="left:680px;top:128px" data-step="2">API interna: única vía de escritura</div>
           </div>
@@ -91,6 +91,9 @@
           <p>[CLIC] Esto da tres garantías: una arquitectura proporcional a la clínica, un agente aislado de los datos
             clínicos y una sola agenda con las mismas reglas.</p>
           <ul>
+            <li>¿Dónde está el LLM? Fuera del servidor: Claude Haiku es un servicio externo que el servicio del agente
+              consulta solo cuando llega texto libre. La diapositiva del modelo del agente muestra ese mismo flujo por
+              dentro.</li>
             <li>El agente sigue el estilo de puertos y adaptadores: se puede cambiar el canal o el modelo sin tocar el
               núcleo.</li>
             <li>WhatsApp Cloud API (2,80) frente a un intermediario como Twilio (2,15); librerías no oficiales

@@ -27,8 +27,15 @@ page = head + slides + tail
 titles = re.findall(r'<section class="slide[^"]*" data-title="([^"]*)"', slides)
 times = re.findall(r'class="notes" data-time="([^"]*)"', slides)
 assert len(titles) == len(times), (len(titles), len(times))
-for go in re.findall(r'data-go="(\d+)"', slides):
-    assert 1 <= int(go) <= len(titles), go
+def resolve(m: re.Match) -> str:
+    title = m.group(1)
+    assert title in titles, f"data-go a una diapositiva inexistente: {title}"
+    return f'data-go="{titles.index(title) + 1}"'
+
+
+slides = re.sub(r'data-go="@([^"]+)"', resolve, slides)
+assert 'data-go="@' not in slides
+page = head + slides + tail
 total = 0
 for t in times:
     m = re.match(r"(\d+):(\d\d)$", t)

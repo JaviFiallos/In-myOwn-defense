@@ -8,7 +8,6 @@ En la diapositiva 11 solo aparecen las cuatro normas y la brecha principal. El b
 |---|---|---|
 | **AM 00115-2021**: Reglamento para el Manejo de la Historia Clínica Única | La historia clínica en papel y en formato electrónico, con igual valor. El formulario de odontología es el **033**. | El 033 se llenaba después, transcribiendo la ficha rápida (PC1). Eso expone la historia a errores (PC2). |
 | **LOS, art. 7, lit. f**: Ley Orgánica de Salud | Derecho del paciente a una historia clínica precisa y completa. | La transcripción compromete ese derecho. |
-| **AM 0009-2017**: Reglamento de la Historia Clínica Electrónica | Firma electrónica del profesional (art. 3). Principios de integridad, confidencialidad, exactitud, no repudio y disponibilidad (art. 7). | Rige de forma complementaria porque no fue derogado. Mientras no haya firma electrónica, admite **credenciales únicas por usuario** (Disposición Transitoria 2.ª). El Excel no tenía ni firma ni credenciales. La clínica se amparaba en la Transitoria 1.ª, el registro manual para quien no tiene sistema. |
 | **AM 5216-A**: Reglamento de Información Confidencial en el Sistema Nacional de Salud | Qué documentos son confidenciales y quién puede manejarlos. | La ficha rápida, el 033 y el Excel son confidenciales (art. 7). |
 | **LOPDP**: Ley Orgánica de Protección de Datos Personales | Los datos de salud son categoría especial. «Tratamiento» incluye recolectar, registrar, consultar y comunicar. | Agendar o recordar una cita por WhatsApp ya es tratar datos personales (nombre, teléfono, fecha). |
 
@@ -19,7 +18,7 @@ En la diapositiva 11 solo aparecen las cuatro normas y la brecha principal. El b
 | BN1 | Registro único del Formulario 033 **durante la atención** | AM 00115-2021; LOS art. 7 lit. f | PC1, PC2 |
 | BN2 | Eliminar la **transcripción entre soportes** | AM 5216-A art. 3 (preservar la información al migrar de soporte) | PC1 |
 | **BN3** | **Datos clínicos editables solo por el odontólogo** *(brecha principal)* | AM 5216-A arts. 14 y 27 | PC3 |
-| BN4 | **Credenciales únicas y trazabilidad** de quién crea o modifica cada registro | AM 0009-2017 art. 7 y Trans. 2.ª; AM 5216-A arts. 8 y 15 | — |
+| BN4 | **Credenciales únicas y trazabilidad** de quién crea o modifica cada registro | AM 5216-A arts. 8 y 15 | — |
 | BN5 | Antecedentes registrados **en el consultorio**, no en recepción | AM 5216-A arts. 24 y 25 (entorno privado) | PC5 |
 | BN6 | **Aviso de privacidad** con aceptación explícita en el agente | LOPDP art. 31; derecho a la información | — |
 | BN7 | Agente limitado a **identificación y datos de la cita**, sin información clínica y con cifrado en tránsito | LOPDP art. 10 lit. j; AM 5216-A art. 27 | — |
@@ -51,8 +50,8 @@ En la diapositiva 11 solo aparecen las cuatro normas y la brecha principal. El b
 - **¿Por qué el agente no pide consentimiento expreso para datos de salud?** El art. 31 de la LOPDP exceptúa el tratamiento necesario para prestar servicios de salud bajo secreto profesional. Pero el agente opera sobre una plataforma de un tercero (Meta), así que muestra un **aviso de privacidad** y pide aceptarlo (BN6).
 - **¿El modelo de lenguaje ve datos clínicos?** No. Recibe solo el texto del mensaje, nunca nombre, cédula ni historial. Las secuencias largas de dígitos se enmascaran antes de enviarlas. Lo clínico se deriva a recepción (BN7).
 - **¿Por qué no se automatizan las consultas clínicas o de saldos?** Exceden los datos permitidos al agente (AM 5216-A art. 27). Además, la LOPDP limita las decisiones basadas solo en valoraciones automatizadas.
-- **¿Hay firma electrónica?** No. Se aplica la Disposición Transitoria 2.ª del AM 0009-2017: credenciales únicas por usuario mientras no exista firma electrónica. La firma queda como mejora futura.
-- **¿Por qué cuatro normas si la tesis habla de tres marcos?** Los tres marcos son: historia clínica (AM 00115-2021 y AM 0009-2017), información confidencial (AM 5216-A) y protección de datos (LOPDP). En la diapositiva, las dos normas de historia clínica aparecen por separado.
+- **¿Hay firma electrónica?** No. El sistema usa credenciales únicas por usuario y registra quién crea o modifica cada dato (AM 5216-A). La firma electrónica queda como mejora futura.
+- **¿Por qué tres normas?** Son los tres marcos de la tesis: historia clínica (AM 00115-2021), información confidencial (AM 5216-A) y protección de datos (LOPDP). En la diapositiva cada una enlaza a su publicación oficial.
 
 ## 6. Referencias rápidas a puntos críticos (PC) y necesidades (N)
 

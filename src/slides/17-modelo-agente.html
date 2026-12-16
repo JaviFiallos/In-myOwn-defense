@@ -1,78 +1,79 @@
-      <!-- 15 · FASE 2 · MODELO PROPUESTO -->
+      <!-- MODELO DEL AGENTE -->
       <section class="slide alt" data-title="Fase 2 · Modelo del agente">
         <p class="kicker">04 · Desarrollo · Fase 2 de RAD · Modelo propuesto</p>
         <h2>Agente híbrido: el modelo interpreta, el código decide</h2>
-        <div class="body col" style="gap:16px">
-          <div class="pipe a">
-            <div class="st"><span class="badge"><svg class="ico">
-                  <use href="#i-chat" />
-                </svg></span><b>Mensaje</b><span class="small">texto, botón o lista</span></div>
-            <div class="sep"><svg class="ico">
-                <use href="#i-arrow" />
-              </svg></div>
-            <div class="st"><span class="badge"><svg class="ico">
-                  <use href="#i-shield" />
-                </svg></span><b>Filtros fijos</b><span class="small">aviso de privacidad, derivación</span></div>
-            <div class="sep"><svg class="ico">
-                <use href="#i-arrow" />
-              </svg></div>
-            <div class="st llm"><span class="badge"><svg class="ico">
-                  <use href="#i-cpu" />
-                </svg></span><b>Modelo de lenguaje</b><span class="small">intención y datos</span></div>
-            <div class="sep"><svg class="ico">
-                <use href="#i-arrow" />
-              </svg></div>
-            <div class="st"><span class="badge"><svg class="ico">
-                  <use href="#i-check" />
-                </svg></span><b>Validación</b><span class="small">formato y valores permitidos</span></div>
-            <div class="sep"><svg class="ico">
-                <use href="#i-arrow" />
-              </svg></div>
-            <div class="st dec"><span class="badge" style="background:rgba(255,255,255,.14);color:#fff"><svg
-                  class="ico">
-                  <use href="#i-flow" />
-                </svg></span><b>Máquina de estados</b><span class="small">decide el paso y redacta</span></div>
+        <div class="body col" style="gap:14px;top:138px">
+          <div class="arch flow">
+            <div class="svc" data-step="1"><span>Servicio del agente · Python</span></div>
+            <svg viewBox="0 0 1110 340" aria-hidden="true">
+              <g data-step="1">
+                <path d="M206 152 H244" />
+                <path class="key" d="M436 152 H636" />
+                <path d="M856 135 H878 V72 H901" />
+              </g>
+              <g data-step="2">
+                <path d="M341 194 V278 H466" />
+                <path d="M655 236 V198" />
+                <path class="ext" d="M674 262 H901" />
+                <path class="ext" d="M905 300 H678" />
+              </g>
+            </svg>
+            <div class="bx" style="left:16px;top:110px;width:190px" data-step="1"><span class="badge"><svg class="ico"><use href="#i-chat" /></svg></span>
+              <div><b>Mensaje</b><span>webhook de WhatsApp</span></div></div>
+            <div class="bx" style="left:246px;top:110px;width:190px" data-step="1"><span class="badge"><svg class="ico"><use href="#i-shield" /></svg></span>
+              <div><b>Filtros fijos</b><span>aviso de privacidad, derivación</span></div></div>
+            <div class="bx core" style="left:640px;top:110px;width:216px" data-step="1"><span class="badge" style="background:rgba(255,255,255,.14);color:#fff"><svg class="ico"><use href="#i-flow" /></svg></span>
+              <div><b>Máquina de estados</b><span>decide el paso y responde</span></div></div>
+            <div class="bx" style="left:905px;top:30px;width:205px" data-step="1"><span class="badge"><svg class="ico"><use href="#i-server" /></svg></span>
+              <div><b>API del sistema</b><span>agenda, horarios, precios</span></div></div>
+            <div class="lbl" style="left:462px;top:124px" data-step="1">botón o lista: directo</div>
+            <div class="bx agent" style="left:470px;top:236px;width:204px" data-step="2"><span class="badge"><svg class="ico"><use href="#i-cpu" /></svg></span>
+              <div><b>Intérprete</b><span>valida lo que devuelve el modelo</span></div></div>
+            <div class="bx ext" style="left:905px;top:236px;width:205px" data-step="2"><span class="badge"><svg class="ico"><use href="#i-cpu" /></svg></span>
+              <div><b>Claude Haiku 5.5</b><span>servicio externo de IA</span></div></div>
+            <div class="lbl" style="left:258px;top:284px" data-step="2">texto libre</div>
+            <div class="lbl sm" style="left:690px;top:238px" data-step="2">texto, sin números largos →</div>
+            <div class="lbl sm" style="left:690px;top:306px" data-step="2">← intención en formato fijo</div>
           </div>
-          <div class="row" style="gap:18px">
-            <div class="col a" style="--i:2;flex:1;gap:8px">
+          <div class="row a" style="--i:2;gap:16px;align-items:stretch">
+            <div class="card col" style="flex:1;gap:8px">
               <div class="label">El paciente escribe</div>
               <div class="say">«quisiera una limpieza el jueves en la tarde»</div>
-              <div class="label" style="margin-top:8px">El modelo entiende</div>
+            </div>
+            <div class="card col" style="flex:1.15;gap:8px">
+              <div class="label">El modelo entiende</div>
               <div class="chips">
                 <span class="chip"><svg class="ico"><use href="#i-cal" /></svg>Agendar</span>
                 <span class="chip"><svg class="ico"><use href="#i-tooth" /></svg>Odontología general</span>
                 <span class="chip"><svg class="ico"><use href="#i-cal" /></svg>Jueves</span>
                 <span class="chip"><svg class="ico"><use href="#i-clock" /></svg>Tarde</span>
               </div>
-              <p class="small" style="margin-top:6px">El código busca las horas libres y responde; el modelo no escribe
-                precios, horarios ni fechas.</p>
             </div>
-            <div class="col a" style="--i:3;flex:1.25;gap:8px">
-              <div class="label">Estados de la conversación</div>
-              <img class="shot"
-                src="assets/old/img_07_6f43f3fc.png"
-                alt="Diagrama de estados de la conversación" style="max-height:236px;object-fit:contain">
-              <p class="small">Si el modelo falla, tarda o responde fuera del formato, el agente muestra el <b>menú</b>.
-              </p>
+            <div class="card col" style="flex:1;gap:8px">
+              <div class="label">El código responde</div>
+              <p class="p">Busca las horas libres en la API y las ofrece. Si el modelo falla o tarda, muestra el
+                <b>menú</b>.</p>
             </div>
           </div>
         </div>
         <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
-        <div class="notes" data-time="0:50">
-          <p>Este es el modelo propuesto para el agente. Es híbrido: un modelo de lenguaje y una máquina de estados.
-            Cada mensaje pasa primero por filtros fijos; si es texto libre, el modelo lo convierte en una intención con
-            sus datos, por ejemplo «quisiera una limpieza el jueves en la tarde» se convierte en agendar, odontología
-            general, jueves, tarde.</p>
-          <p>Esa salida se valida contra un esquema y recién entonces la máquina de estados decide el siguiente paso y
-            redacta la respuesta con datos de la API. Los botones y las listas no pasan por el modelo. Si el modelo
-            falla, el agente muestra el menú, así que nunca se queda sin responder.</p>
+        <div class="notes" data-time="0:55">
+          <p>Este es el modelo del agente. Es híbrido. [CLIC] Cada mensaje llega por el webhook de WhatsApp y pasa por
+            filtros fijos, como el aviso de privacidad. Si el paciente pulsa un botón o elige de una lista, va directo a
+            la máquina de estados, que decide el siguiente paso y consulta la API del sistema.</p>
+          <p>[CLIC] Solo cuando escribe texto libre interviene el modelo de lenguaje. El intérprete le envía el texto, el
+            modelo devuelve la intención en un formato fijo, el intérprete la valida y la máquina de estados decide. Por
+            ejemplo, «quisiera una limpieza el jueves en la tarde» se convierte en agendar, odontología general, jueves,
+            tarde.</p>
           <ul>
+            <li>¿Dónde está el LLM? Fuera del sistema: es un servicio externo (API de Anthropic) que solo consulta el
+              intérprete. No está en el camino de los botones, no accede a la base de datos ni a la API del sistema.</li>
+            <li>Recibe el mensaje actual, los dos anteriores y el paso de la conversación; las secuencias de 7 o más
+              dígitos (cédula, teléfono) se ocultan antes de enviarlas.</li>
+            <li>A mitad de un flujo también se consulta, pero solo para detectar urgencias, consultas clínicas, de saldo
+              o pedido de recepción; lo demás sigue el paso actual. En el paso de la cédula no se consulta.</li>
             <li>Precios, horarios y fechas los escribe el código, nunca el modelo.</li>
-            <li>El modelo no tiene herramientas que escriban ni ve datos de otros pacientes: limita el efecto de
-              instrucciones maliciosas en el mensaje.</li>
-            <li>9 componentes funcionales: aviso, intérprete, menú, identificación, información, agendamiento,
-              reprogramación, recordatorios y derivación.</li>
-            <li>El diagrama de estados se amplía con un clic.</li>
           </ul>
         </div>
       </section>
+
