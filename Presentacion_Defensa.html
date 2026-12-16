@@ -2084,7 +2084,7 @@
         <div class="body">
           <div class="toc">
             <button class="a" style="--i:0" data-go="3"><span class="n">01</span><span><span
-                  class="t">Introducción</span><span class="small">Contexto, proceso inicial y antecedentes</span></span></button>
+                  class="t">Introducción</span><span class="small">Problema, proceso inicial y antecedentes</span></span></button>
             <button class="a" style="--i:1" data-go="6"><span class="n">02</span><span><span
                   class="t">Objetivos</span><span class="small">General y específicos</span></span></button>
             <button class="a" style="--i:2" data-go="7"><span class="n">03</span><span><span
@@ -2106,22 +2106,23 @@
           </ul>
         </div>
       </section>
-      <!-- 3 · CONTEXTO -->
-      <section class="slide" data-title="Contexto">
-        <p class="kicker">01 · Introducción · contexto</p>
-        <h2>Información del paciente repartida entre herramientas</h2>
+      <!-- 3 · PLANTEAMIENTO DEL PROBLEMA -->
+      <section class="slide" data-title="Planteamiento del problema">
+        <p class="kicker">01 · Introducción · planteamiento del problema</p>
+        <h2>Registros dispersos: más tiempo de gestión por paciente</h2>
         <div class="body ctx">
           <div class="lv card a" style="--i:0">
-            <div class="tg">Odontología</div>
-            <p class="p">Con registros en papel, registrar y reportar 100 pacientes tomó <b>más de 300 min</b>, frente a
-              40 min con software, y se pasaron por alto condiciones médicas críticas.</p>
+            <div class="tg">Registros en papel</div>
+            <p class="p">Hallar antecedentes en un expediente físico tomaba <b>≈ 2 min</b>; registrar y reportar 100
+              pacientes, <b>más de 300 min</b> frente a 40 min con software. Además, se pasaron por alto
+              <b>condiciones médicas críticas</b>.</p>
             <span class="src">Scarano et al., 2025</span>
           </div>
           <div class="lv card a" style="--i:1">
-            <div class="tg">Ecuador</div>
-            <p class="p">En una encuesta a más de 300 odontólogos, el principal temor ante las herramientas digitales fue
-              la <b>seguridad de los datos</b> de sus pacientes.</p>
-            <span class="src">Cherrez-Ojeda et al., 2020</span>
+            <div class="tg">Sistema no adaptado</div>
+            <p class="p">En clínicas dentales públicas, un registro electrónico sin adaptar a la odontología dejó
+              <b>procesos excesivamente lentos</b> y una <b>carga de trabajo adicional</b> para los usuarios.</p>
+            <span class="src">Haji Sidek y Martins, 2017</span>
           </div>
           <div class="lv card burg a micro" style="--i:2">
             <div class="tg">Bellidental</div>
@@ -2135,19 +2136,28 @@
                 <div class="tool"><svg class="ico"><use href="#i-pen" /></svg>Recetas escritas a mano</div>
                 <div class="tool"><svg class="ico"><use href="#i-chat" /></svg>Recordatorios uno a uno por WhatsApp</div>
               </div>
+              <p class="p" style="color:#fff;margin-top:10px">El personal interrumpe la atención para <b>buscar,
+                  transcribir y coordinar</b> cada gestión: tiempo que no va al paciente.</p>
             </div>
           </div>
         </div>
         <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
-        <div class="notes" data-time="0:35">
-          <p>En odontología, los registros en papel tienen un costo medible: en un estudio, registrar y reportar cien
-            pacientes tomó más de trescientos minutos en papel, frente a cuarenta con software. En Ecuador, el principal
-            temor de los odontólogos ante lo digital es la seguridad de los datos.</p>
+        <div class="notes" data-time="0:45">
+          <p>El problema es conocido en odontología. En un estudio comparativo, hallar los antecedentes en un expediente
+            de papel tomaba unos dos minutos, y registrar y reportar cien pacientes, más de trescientos minutos frente a
+            cuarenta con software; además, en papel se pasaron por alto condiciones médicas críticas.</p>
+          <p>Pero digitalizar no basta: en clínicas dentales públicas, un registro electrónico que no se adaptó a la
+            odontología dejó procesos lentos y más carga de trabajo.</p>
           <p>Bellidental, en Baños, refleja esa situación: más de mil expedientes y cada gestión en una herramienta
-            distinta, sin un punto donde la información se junte.</p>
+            distinta. El personal interrumpe la atención para buscar, transcribir y coordinar, y ese tiempo no va al
+            paciente.</p>
           <ul>
-            <li>Nivel macro, si preguntan: el BID analizó 26 países de la región, incluido Ecuador, y encontró silos de
-              información por falta de sistemas interoperables (Bagolle et al., 2020).</li>
+            <li>El segundo estudio justifica construir el sistema con el personal (prototipos de RAD) y no adoptar uno
+              genérico.</li>
+            <li>Ecuador, si preguntan: en una encuesta a más de 300 odontólogos, el principal temor ante lo digital fue
+              la seguridad de los datos, seguido de la falta de tiempo para aprender (Cherrez-Ojeda et al., 2020).</li>
+            <li>Nivel macro: el BID analizó 26 países de la región, incluido Ecuador, y encontró silos de información
+              por falta de sistemas interoperables (Bagolle et al., 2020).</li>
           </ul>
         </div>
       </section>

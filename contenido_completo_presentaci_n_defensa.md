@@ -25,7 +25,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ## Diapositiva 2: Contenido
 **Contenido · Índice**
-* **01 Introducción:** Contexto, proceso inicial y antecedentes
+* **01 Introducción:** Problema, proceso inicial y antecedentes
 * **02 Objetivos:** General y específicos
 * **03 Metodología:** Diseño, población, muestra y variable
 * **04 Desarrollo:** Las cuatro fases de RAD
@@ -38,23 +38,27 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 3: Contexto
-**01 · Introducción · contexto**  
-### Información del paciente repartida entre herramientas
+## Diapositiva 3: Planteamiento del problema
+**01 · Introducción · planteamiento del problema**  
+### Registros dispersos: más tiempo de gestión por paciente
 
-* **Odontología:** Con registros en papel, registrar y reportar 100 pacientes tomó **más de 300 min**, frente a 40 min con software, y se pasaron por alto condiciones médicas críticas. *(Scarano et al., 2025)*
-* **Ecuador:** En una encuesta a más de 300 odontólogos, el principal temor ante las herramientas digitales fue la **seguridad de los datos** de sus pacientes. *(Cherrez-Ojeda et al., 2020)*
+* **Registros en papel:** Hallar antecedentes en un expediente físico tomaba **≈ 2 min**; registrar y reportar 100 pacientes, **más de 300 min** frente a 40 min con software. Además, se pasaron por alto **condiciones médicas críticas**. *(Scarano et al., 2025)*
+* **Sistema no adaptado:** En clínicas dentales públicas, un registro electrónico sin adaptar a la odontología dejó **procesos excesivamente lentos** y una **carga de trabajo adicional** para los usuarios. *(Haji Sidek y Martins, 2017)*
 * **Bellidental:** Baños de Agua Santa, Tungurahua · **más de mil expedientes** · cada gestión en una herramienta distinta:
   * Historia clínica en papel y hoja de cálculo
   * Citas en un calendario en línea
   * Pagos en hojas firmadas a mano
   * Recetas escritas a mano
   * Recordatorios uno a uno por WhatsApp
+  * El personal interrumpe la atención para **buscar, transcribir y coordinar** cada gestión: tiempo que no va al paciente.
 
-**Notas del presentador (0:35):**
-> En odontología, los registros en papel tienen un costo medible: en un estudio, registrar y reportar cien pacientes tomó más de trescientos minutos en papel, frente a cuarenta con software. En Ecuador, el principal temor de los odontólogos ante lo digital es la seguridad de los datos.
-> Bellidental, en Baños, refleja esa situación: más de mil expedientes y cada gestión en una herramienta distinta, sin un punto donde la información se junte.
-> * Nivel macro, si preguntan: el BID analizó 26 países de la región, incluido Ecuador, y encontró silos de información por falta de sistemas interoperables (Bagolle et al., 2020).
+**Notas del presentador (0:45):**
+> El problema es conocido en odontología. En un estudio comparativo, hallar los antecedentes en un expediente de papel tomaba unos dos minutos, y registrar y reportar cien pacientes, más de trescientos minutos frente a cuarenta con software; además, en papel se pasaron por alto condiciones médicas críticas.
+> Pero digitalizar no basta: en clínicas dentales públicas, un registro electrónico que no se adaptó a la odontología dejó procesos lentos y más carga de trabajo.
+> Bellidental, en Baños, refleja esa situación: más de mil expedientes y cada gestión en una herramienta distinta. El personal interrumpe la atención para buscar, transcribir y coordinar, y ese tiempo no va al paciente.
+> * El segundo estudio justifica construir el sistema con el personal (prototipos de RAD) y no adoptar uno genérico.
+> * Ecuador, si preguntan: en una encuesta a más de 300 odontólogos, el principal temor ante lo digital fue la seguridad de los datos, seguido de la falta de tiempo para aprender (Cherrez-Ojeda et al., 2020).
+> * Nivel macro: el BID analizó 26 países de la región, incluido Ecuador, y encontró silos de información por falta de sistemas interoperables (Bagolle et al., 2020).
 
 ---
 
