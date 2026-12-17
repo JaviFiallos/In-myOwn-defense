@@ -28,7 +28,7 @@ Defensa del trabajo de titulación · Carrera de Software
 * **01 Introducción:** Problema y proceso inicial
 * **02 Objetivos:** General y específicos
 * **03 Metodología:** Diseño, población, muestra y variable
-* **04 Desarrollo:** RAD + Kanban, en cuatro fases
+* **04 Desarrollo:** RAD, con Kanban en la construcción
 * **05 Resultados:** El proceso y el tiempo por paciente
 * **06 Conclusiones:** Y recomendaciones
 
@@ -167,16 +167,16 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 8: Metodología de desarrollo: RAD + Kanban
+## Diapositiva 8: Metodología de desarrollo: RAD con Kanban
 **04 · Desarrollo de la propuesta**  
-### Metodología de desarrollo: enfoque híbrido RAD + Kanban
+### Metodología RAD, con Kanban en la construcción
 
 * **Fase 1:** Planificación de requerimientos *(Diagnóstico y requerimientos con MoSCoW)*
 * **Fase 2:** Diseño con el usuario *(Prototipos, arquitectura y modelo de IA)*
 * **Fase 3:** Construcción *(Tablero Kanban: 16 + 4 tareas, cada una con pruebas)*
 * **Fase 4:** Transición *(Despliegue y puesta en marcha)*
 * **Ciclo:** Diseño $\rightleftarrows$ construcción: los prototipos se ajustan con el personal antes de construir
-* **Por qué híbrido · RAD estructura el proyecto, Kanban organiza la construcción:**
+* **Por qué RAD con Kanban · RAD da las fases y los prototipos, Kanban organiza la construcción:**
   * **RAD** · 3 / 3 en validación temprana con prototipos: las cuatro fases del proyecto
   * **Kanban** · 3 / 3 para un único desarrollador, con poco esfuerzo de gestión
 
@@ -191,14 +191,15 @@ Defensa del trabajo de titulación · Carrera de Software
 | Visibilidad del avance para el tutor y la clínica | 15 % | 3 | 2 | 2 | 2 |
 | **Total ponderado** | **100 %** | **1,70** | **1,95** | **2,45** | **2,20** |
 
-*Las cuatro superan el primer filtro, de eliminación. Kanban y RAD se complementan: RAD valida la interfaz con prototipos y estructura el proyecto en cuatro fases; Kanban ordena y limita el trabajo en curso dentro de la construcción. Por eso se adopta un enfoque híbrido.*
+*Las cuatro superan el primer filtro, de eliminación. Kanban y RAD se complementan: RAD valida la interfaz con prototipos y estructura el proyecto en cuatro fases; Kanban ordena y limita el trabajo en curso dentro de la construcción. Por eso **RAD es la metodología** del proyecto y **Kanban, el método** que organiza la construcción (en la tesis, enfoque híbrido).*
 
 **Notas del presentador (0:40):**
-> Para el desarrollo usé un enfoque híbrido. RAD, desarrollo rápido de aplicaciones, estructura el proyecto en cuatro fases y valida la interfaz con prototipos antes de construir. Kanban organiza el trabajo dentro de la construcción: se adapta a un único desarrollador con poco esfuerzo de gestión.
+> Como metodología de desarrollo usé RAD, desarrollo rápido de aplicaciones: estructura el proyecto en cuatro fases y valida la interfaz con prototipos antes de construir. Dentro de la construcción, el trabajo se organizó con Kanban, que se adapta a un único desarrollador con poco esfuerzo de gestión.
 > Así está organizado el resto del desarrollo: planificación de requerimientos, diseño con el usuario, construcción y transición. Entre diseño y construcción hay un ciclo: las pantallas se ajustan con el personal antes de construirlas.
-> * «Ver la matriz de selección» abre la evaluación de las cuatro metodologías (tabla de la tesis). Kanban obtuvo el mayor total (2,45) y RAD 2,20: Kanban no define cómo validar la interfaz con el usuario y RAD planifica poco el trabajo, por eso el híbrido. Scrum y XP suponen un equipo con roles; el cliente en sitio de XP no era viable, la clínica está a una hora.
-> * Matriz de dos filtros: Scrum 1,70; XP 1,95; RAD 2,20; Kanban 2,45. Scrum y XP suponen un equipo con roles, y XP además al cliente en sitio (la clínica está a una hora en bus).
-> * ¿Por qué no solo Kanban? Obtuvo 1 / 3 en validación con prototipos. Por eso el enfoque es híbrido: RAD estructura las cuatro fases y Kanban organiza el trabajo dentro de la construcción.
+> * «Ver la matriz de selección» abre la evaluación (tabla de la tesis): Scrum 1,70; XP 1,95; RAD 2,20; Kanban 2,45. Scrum y XP suponen un equipo con roles, y el cliente en sitio de XP no era viable: la clínica está a una hora en bus.
+> * «Si Kanban ganó, ¿por qué no lo usó?»: Sí lo usé, en lo que es fuerte: gestionar la construcción. Pero sacó 1 de 3 en validación con prototipos y no define fases, así que no podía estructurar el proyecto solo. Se complementan con RAD.
+> * «¿Por qué compara Kanban si no es una metodología?»: La matriz no busca la mejor metodología en abstracto; evalúa qué enfoque cubre las necesidades de este proyecto: un único desarrollador, tiempo acotado y validar con el personal. Compararlo mostró que cubre justo lo que a RAD le falta, la gestión del trabajo.
+> * Kanban es un método de gestión del flujo de trabajo (Anderson, 2010): no define fases, roles ni ciclo de vida. RAD sí (Martin, 1991). En la tesis la combinación se llama «enfoque híbrido»: es lo mismo.
 > * Cada fase es un enlace a su diapositiva.
 
 ---

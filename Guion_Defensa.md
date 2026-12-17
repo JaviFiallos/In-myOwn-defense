@@ -1,7 +1,7 @@
 # Guion de la defensa
 
 Generado desde las notas del orador (`python3 guion.py`). Lo que se dice va en párrafos; las viñetas son apoyo para preguntas y no se leen.
-**Tiempo planificado: 16:30** · 1905 palabras habladas (≈ 115 palabras por minuto). Límite de la rúbrica: 20:00.
+**Tiempo planificado: 16:30** · 1906 palabras habladas (≈ 116 palabras por minuto). Límite de la rúbrica: 20:00.
 
 
 ## 1. Portada · ⏱ 0:20 · acumulado 0:20
@@ -70,15 +70,16 @@ La variable que mide todo el trabajo es el TGA: la suma de la gestión durante l
 > - Alfa sobre las preguntas 1 a 7 (Likert); la 8 es nominal y se excluyó; la 1 se recodificó en sentido inverso. k = 7; suma de varianzas 7,4756; varianza total 33,5288.
 > - Observación: muestreo por conveniencia, todos los ciclos de tres jornadas en condiciones comparables. La Etapa 2 se cronometró por lote diario y se asignó a cada ciclo de esa jornada.
 
-## 8. Metodología de desarrollo: RAD + Kanban · ⏱ 0:40 · acumulado 4:55
+## 8. Metodología de desarrollo: RAD con Kanban · ⏱ 0:40 · acumulado 4:55
 
-Para el desarrollo usé un enfoque híbrido. RAD, desarrollo rápido de aplicaciones, estructura el proyecto en cuatro fases y valida la interfaz con prototipos antes de construir. Kanban organiza el trabajo dentro de la construcción: se adapta a un único desarrollador con poco esfuerzo de gestión.
+Como metodología de desarrollo usé RAD, desarrollo rápido de aplicaciones: estructura el proyecto en cuatro fases y valida la interfaz con prototipos antes de construir. Dentro de la construcción, el trabajo se organizó con Kanban, que se adapta a un único desarrollador con poco esfuerzo de gestión.
 
 Así está organizado el resto del desarrollo: planificación de requerimientos, diseño con el usuario, construcción y transición. Entre diseño y construcción hay un ciclo: las pantallas se ajustan con el personal antes de construirlas.
 
-> - «Ver la matriz de selección» abre la evaluación de las cuatro metodologías (tabla de la tesis). Kanban obtuvo el mayor total (2,45) y RAD 2,20: Kanban no define cómo validar la interfaz con el usuario y RAD planifica poco el trabajo, por eso el híbrido. Scrum y XP suponen un equipo con roles; el cliente en sitio de XP no era viable, la clínica está a una hora.
-> - Matriz de dos filtros: Scrum 1,70; XP 1,95; RAD 2,20; Kanban 2,45. Scrum y XP suponen un equipo con roles, y XP además al cliente en sitio (la clínica está a una hora en bus).
-> - ¿Por qué no solo Kanban? Obtuvo 1 / 3 en validación con prototipos. Por eso el enfoque es híbrido: RAD estructura las cuatro fases y Kanban organiza el trabajo dentro de la construcción.
+> - «Ver la matriz de selección» abre la evaluación (tabla de la tesis): Scrum 1,70; XP 1,95; RAD 2,20; Kanban 2,45. Scrum y XP suponen un equipo con roles, y el cliente en sitio de XP no era viable: la clínica está a una hora en bus.
+> - «Si Kanban ganó, ¿por qué no lo usó?»: Sí lo usé, en lo que es fuerte: gestionar la construcción. Pero sacó 1 de 3 en validación con prototipos y no define fases, así que no podía estructurar el proyecto solo. Se complementan con RAD.
+> - «¿Por qué compara Kanban si no es una metodología?»: La matriz no busca la mejor metodología en abstracto; evalúa qué enfoque cubre las necesidades de este proyecto: un único desarrollador, tiempo acotado y validar con el personal. Compararlo mostró que cubre justo lo que a RAD le falta, la gestión del trabajo.
+> - Kanban es un método de gestión del flujo de trabajo (Anderson, 2010): no define fases, roles ni ciclo de vida. RAD sí (Martin, 1991). En la tesis la combinación se llama «enfoque híbrido»: es lo mismo.
 > - Cada fase es un enlace a su diapositiva.
 
 ## 9. Fase 1 · Requerimientos normativos · ⏱ 0:30 · acumulado 5:25
