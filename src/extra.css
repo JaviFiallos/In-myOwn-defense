@@ -214,3 +214,6 @@
 
     /* foto ampliada: siempre completa en pantalla */
     #lightbox img { width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); object-fit: contain; }
+    #mtxLlm .mtx td { padding: 8px 12px; }
+    #mtxLlm .mtx th { font-size: 12.5px; }
+    .mtx td:nth-child(2), .mtx th:nth-child(2) { white-space: nowrap; }

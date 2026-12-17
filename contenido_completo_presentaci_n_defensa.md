@@ -25,10 +25,10 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ## Diapositiva 2: Contenido
 **Contenido · Índice**
-* **01 Introducción:** Problema, proceso inicial y antecedentes
+* **01 Introducción:** Problema y proceso inicial
 * **02 Objetivos:** General y específicos
 * **03 Metodología:** Diseño, población, muestra y variable
-* **04 Desarrollo:** Las cuatro fases de RAD
+* **04 Desarrollo:** RAD + Kanban, en cuatro fases
 * **05 Resultados:** El proceso y el tiempo por paciente
 * **06 Conclusiones:** Y recomendaciones
 
@@ -58,6 +58,7 @@ Defensa del trabajo de titulación · Carrera de Software
 > Bellidental, en Baños, refleja esa situación: más de mil expedientes y cada gestión en una herramienta distinta. El personal interrumpe la atención para buscar, transcribir y coordinar, y ese tiempo no va al paciente.
 > * El segundo estudio justifica construir el sistema con el personal (prototipos de RAD) y no adoptar uno genérico.
 > * Ecuador, si preguntan: en una encuesta a más de 300 odontólogos, el principal temor ante lo digital fue la seguridad de los datos, seguido de la falta de tiempo para aprender (Cherrez-Ojeda et al., 2020).
+> * Antecedentes, si preguntan: de 122 artículos se seleccionaron 11. Tudor Car et al. (2020): 47 reportes de agentes en salud, menos abandono en mensajería masiva. Alejandrino y Pajota (2023): sistema con chatbot en una clínica dental, −68,75 % de tiempo proyectado, no medido. Shaikh et al. (2026): citas con IA, sin medición antes y después. Aporte de este trabajo: medir en operación el tiempo administrativo antes y después.
 > * Nivel macro: el BID analizó 26 países de la región, incluido Ecuador, y encontró silos de información por falta de sistemas interoperables (Bagolle et al., 2020).
 
 ---
@@ -92,24 +93,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 5: Antecedentes investigativos
-**01 · Introducción · 11 estudios seleccionados de 122 revisados**  
-### Antecedentes investigativos
-
-* **Tudor Car et al. · 2020:** Revisión de **47 reportes** de agentes en salud: en mensajería masiva hay menos abandono. *Brecha: no mide la carga del personal.*
-* **Alejandrino y Pajota · 2023:** Sistema + chatbot para clínica dental: **−68,75 %** de tiempo proyectado. *Brecha: proyección, no medición.*
-* **Shaikh et al. · 2026:** Citas con IA y chatbot en FastAPI: **5 de 5** pruebas superadas. *Brecha: sin medición antes y después.*
-* **Aporte de este trabajo:** medir en operación el tiempo administrativo **antes y después** de implementar el sistema.
-* *Ejes de la revisión: diagnóstico del flujo (BPMN), arquitecturas y agentes conversacionales, medición de tiempos.*
-
-**Notas del presentador (0:45):**
-> Revisé 122 artículos y seleccioné 11. Destaco tres. Tudor Car muestra que en salud los agentes por mensajería tienen menos abandono. Alejandrino y Pajota proponen un sistema con chatbot para una clínica dental y proyectan una reducción del 68,75 %, pero no la miden. Y Shaikh implementa citas con IA, pero tampoco mide el antes y el después.
-> Esa es la brecha común: ningún estudio mide en operación la reducción del trabajo del personal. Ese es el aporte de este trabajo.
-> * Si preguntan por Ecuador: Martínez-Jara (2022) sobre la LOPDP en historias clínicas, y el estudio de la UCE (2016) sobre la calidad del Formulario 033.
-
----
-
-## Diapositiva 6: Objetivos
+## Diapositiva 5: Objetivos
 **02 · Objetivos**  
 ### Objetivos de la investigación
 
@@ -128,7 +112,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 7: Metodología de investigación
+## Diapositiva 6: Metodología de investigación
 **03 · Metodología de investigación**  
 ### Enfoque, diseño e instrumentos
 
@@ -150,7 +134,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 8: Población, muestra y variable
+## Diapositiva 7: Población, muestra y variable
 **03 · Metodología · población, muestra y variable**  
 ### Población, muestra y variable medida
 
@@ -161,7 +145,6 @@ Defensa del trabajo de titulación · Carrera de Software
 
 * **Variable medida:**
   $$\text{TGA} = \text{Etapa 1} + \text{Etapa 2} \quad (\text{minutos por paciente})$$
-  * **TGA:** tiempo de gestión administrativa por ciclo completo de atención. La espera, el retraso y la consulta se registran aparte, como variables de control.
 
 * **Línea de tiempo:**
   * *Con el paciente presente:* Espera | Consulta clínica (no se cuenta) | **Etapa 1 · gestión en la atención** ($T_1$: Registro clínico y receta, $T_2$: Cobro, $T_3$: Próxima cita)
@@ -182,18 +165,18 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 9: Metodología de desarrollo: RAD
+## Diapositiva 8: Metodología de desarrollo: RAD + Kanban
 **04 · Desarrollo de la propuesta**  
-### Metodología de desarrollo: RAD
+### Metodología de desarrollo: enfoque híbrido RAD + Kanban
 
 * **Fase 1:** Planificación de requerimientos *(Diagnóstico y requerimientos con MoSCoW)*
 * **Fase 2:** Diseño con el usuario *(Prototipos, arquitectura y modelo de IA)*
-* **Fase 3:** Construcción *(16 + 4 tareas, cada una con pruebas)*
+* **Fase 3:** Construcción *(Tablero Kanban: 16 + 4 tareas, cada una con pruebas)*
 * **Fase 4:** Transición *(Despliegue y puesta en marcha)*
 * **Ciclo:** Diseño $\rightleftarrows$ construcción: los prototipos se ajustan con el personal antes de construir
-* **Por qué RAD:**
-  * **3 / 3** en validación temprana con prototipos, el puntaje más alto
-  * Adaptable a **un único desarrollador**, sin roles de equipo
+* **Por qué híbrido · RAD estructura el proyecto, Kanban organiza la construcción:**
+  * **RAD** · 3 / 3 en validación temprana con prototipos: las cuatro fases del proyecto
+  * **Kanban** · 3 / 3 para un único desarrollador, con poco esfuerzo de gestión
 
 **Matriz de selección (panel desplegable «Ver la matriz de selección»):**
 
@@ -209,8 +192,8 @@ Defensa del trabajo de titulación · Carrera de Software
 *Las cuatro superan el primer filtro, de eliminación. Kanban y RAD se complementan: RAD valida la interfaz con prototipos y estructura el proyecto en cuatro fases; Kanban ordena y limita el trabajo en curso dentro de la construcción. Por eso se adopta un enfoque híbrido.*
 
 **Notas del presentador (0:40):**
-> Para el desarrollo usé la metodología RAD, desarrollo rápido de aplicaciones. La elegí por dos razones: valida la interfaz con prototipos antes de construir y se adapta a un único desarrollador.
-> RAD tiene cuatro fases, y así está organizado el resto del desarrollo: planificación de requerimientos, diseño con el usuario, construcción y transición. Entre diseño y construcción hay un ciclo: las pantallas se ajustan con el personal antes de construirlas.
+> Para el desarrollo usé un enfoque híbrido. RAD, desarrollo rápido de aplicaciones, estructura el proyecto en cuatro fases y valida la interfaz con prototipos antes de construir. Kanban organiza el trabajo dentro de la construcción: se adapta a un único desarrollador con poco esfuerzo de gestión.
+> Así está organizado el resto del desarrollo: planificación de requerimientos, diseño con el usuario, construcción y transición. Entre diseño y construcción hay un ciclo: las pantallas se ajustan con el personal antes de construirlas.
 > * «Ver la matriz de selección» abre la evaluación de las cuatro metodologías (tabla de la tesis). Kanban obtuvo el mayor total (2,45) y RAD 2,20: Kanban no define cómo validar la interfaz con el usuario y RAD planifica poco el trabajo, por eso el híbrido. Scrum y XP suponen un equipo con roles; el cliente en sitio de XP no era viable, la clínica está a una hora.
 > * Matriz de dos filtros: Scrum 1,70; XP 1,95; RAD 2,20; Kanban 2,45. Scrum y XP suponen un equipo con roles, y XP además al cliente en sitio (la clínica está a una hora en bus).
 > * ¿Por qué no solo Kanban? Obtuvo 1 / 3 en validación con prototipos. Por eso el enfoque es híbrido: RAD estructura las cuatro fases y Kanban organiza el trabajo dentro de la construcción.
@@ -218,7 +201,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 10: Fase 1 · Requerimientos normativos
+## Diapositiva 9: Fase 1 · Requerimientos normativos
 **04 · Desarrollo · Fase 1 de RAD · Planificación de requerimientos**  
 ### Requerimientos normativos
 
@@ -250,13 +233,13 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 11: Fase 1 · Necesidades de comunicación
+## Diapositiva 10: Fase 1 · Necesidades de comunicación
 **04 · Desarrollo · Fase 1 de RAD · Comunicación con el paciente**  
 ### Necesidades de comunicación con el paciente
 
 * **Lo que se automatiza** *(Instrumento de fricción · Encuesta)*:
   * **Información inmediata: horarios y precios** *(26 a 50 mensajes diarios; 60,0 % percibe demora)*
-  * **Agendar sobre una sola disponibilidad** *(2 cruces de citas al mes; 50,5 % no halló horario con facilidad)*
+  * **Agendar sobre una sola disponibilidad** *(2 cruces de citas al mes)*
   * **Recordatorio para confirmar o cambiar** *(3 a 5 inasistencias semanales; 46,7 % olvidó su cita)*
   * *Lo clínico y los saldos se derivan a recepción*
 * **¿Usaría un asistente por WhatsApp para…?** *(Encuesta, $n = 105$ · de acuerdo o totalmente de acuerdo)*:
@@ -279,7 +262,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 12: Fase 1 · Planificación de requerimientos
+## Diapositiva 11: Fase 1 · Planificación de requerimientos
 **04 · Desarrollo · Fase 1 de RAD · Planificación de requerimientos**  
 ### Del diagnóstico a los requerimientos
 
@@ -319,7 +302,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 13: Fase 2 · Diseño con el usuario
+## Diapositiva 12: Fase 2 · Diseño con el usuario
 **04 · Desarrollo · Fase 2 de RAD**  
 ### Diseño con el usuario: del prototipo al sistema
 
@@ -337,7 +320,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 14: Fase 2 · Arquitectura
+## Diapositiva 13: Fase 2 · Arquitectura
 **04 · Desarrollo · Fase 2 de RAD**  
 ### Arquitectura del sistema y del agente
 
@@ -347,7 +330,7 @@ Defensa del trabajo de titulación · Carrera de Software
   * **Paciente** *(desde su teléfono)* $\rightarrow$ **WhatsApp Cloud API** *(webhook verificado)* $\rightarrow$ **Servicio del agente** *(Python · máquina de estados)* $\rightarrow$ **Claude Haiku 5.5** *(servicio externo · solo interpreta el texto libre)*
   * *Conexión:* **API interna: única vía de escritura** (del Servicio del agente hacia la API del sistema).
 * **Garantías arquitectónicas:**
-  * **Monolito modular:** 1 desarrollador, 1 servidor; microservicios no se justifican
+  * **Monolito modular:** proporcional a 1 desarrollador y 1 servidor
   * **Agente aislado:** no accede a la base de datos ni a datos clínicos
   * **Una sola agenda:** recepción y agente con las mismas reglas
 
@@ -362,7 +345,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 15: Fase 2 · Selección del modelo de IA
+## Diapositiva 14: Fase 2 · Selección del modelo de IA
 **04 · Desarrollo · Fase 2 de RAD · Evaluación de modelos de IA**  
 ### Selección del modelo de lenguaje
 
@@ -381,9 +364,24 @@ Defensa del trabajo de titulación · Carrera de Software
   * Experiencia del desarrollador: **10 %**
 * **Privacidad:** Solo recibe el texto de los últimos mensajes, sin números largos: **nunca** nombre, cédula ni historial clínico.
 
+**Matriz de selección (panel desplegable «Ver la matriz de selección»):**
+
+| Criterio de ponderación | Peso | **Claude Haiku 5.5** | GPT-6 Luna | GPT-OSS 120B | Qwen 3.8 Flash |
+|---|---|---|---|---|---|
+| Comprensión del español informal: especialidad, día y hora | 30 % | 3 | 3 | 2 | 2 |
+| Validación nativa contra un esquema de respuesta | 20 % | 3 | 3 | 2 | 2 |
+| Datos fuera de jurisdicciones sin garantías equivalentes | 20 % | 3 | 3 | 3 | 1 |
+| Costo mensual estimado | 10 % | 3 | 3 | 2 | 3 |
+| Latencia de respuesta | 10 % | 2 | 2 | 3 | 2 |
+| Experiencia previa del desarrollador | 10 % | 3 | 2 | 1 | 1 |
+| **Total ponderado** | **100 %** | **2,90** | **2,80** | **2,20** | **1,80** |
+
+*Los cuatro superan el primer filtro: respuesta en formato estructurado y pago por uso. Costo estimado: ≈ 15 USD al mes Claude Haiku y GPT-6 Luna, 16 Qwen y 22 GPT-OSS. Con calidad y datos empatados, decidió la experiencia del desarrollador.*
+
 **Notas del presentador (0:45):**
 > Para entender el texto libre del paciente evalué cuatro modelos de lenguaje de bajo costo con el mismo método de dos filtros. El primer filtro exige respuesta en formato JSON y pago por uso; los cuatro cumplen.
 > En el segundo filtro el mayor peso lo tiene la comprensión del español informal. Claude Haiku 5.5 obtuvo 2,90 y fue el seleccionado. Cuesta unos 15 dólares al mes y solo recibe el texto de los mensajes, nunca datos que identifiquen al paciente.
+> * «Ver la matriz de selección» abre la tabla completa de la tesis, criterio por criterio.
 > * Empate con GPT-6 Luna en calidad y tratamiento de datos; lo decidió la experiencia del desarrollador.
 > * GPT-OSS gana en latencia; Qwen procesa los mensajes en servidores en China.
 > * ¿Por qué no un modelo local? Uno de ~7 000 millones de parámetros ocupa ~4 GB de memoria, la mayor parte del servidor.
@@ -391,7 +389,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 16: Fase 2 · Modelo del agente
+## Diapositiva 15: Fase 2 · Modelo del agente
 **04 · Desarrollo · Fase 2 de RAD · Modelo propuesto**  
 ### Agente híbrido: el modelo interpreta, el código decide
 
@@ -417,7 +415,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 17: Fase 3 · Construcción
+## Diapositiva 16: Fase 3 · Construcción
 **04 · Desarrollo · Fase 3 de RAD**  
 ### Construcción
 
@@ -446,9 +444,9 @@ Defensa del trabajo de titulación · Carrera de Software
   * **11–14 · Agente:** aviso, menú, agendar, texto libre y recordatorios
 * **Regla del tablero:** una tarea en curso a la vez; pasa a «Hecho» solo si **supera sus pruebas**
 * **Pruebas automatizadas por repositorio:**
-  * **52 · API (clases de prueba):** integración contra PostgreSQL real: anticruce de citas, atención, receta, cobros, auditoría y la API del agente. Unitarias de reglas: horas libres, estados de la cita, saldo.
-  * **18 · Interfaz web (una por pantalla):** inicio de sesión, agenda de recepción, atención, Formulario 033, auditoría, catálogos…
-  * **6 · Agente (módulos):** conversaciones completas con dobles de WhatsApp, de la API y del modelo: webhook, menú, agendar, citas, recordatorios e intérprete.
+  * **52 · API (clases de prueba):** integración con PostgreSQL real y reglas del negocio
+  * **18 · Interfaz web (una por pantalla):** cada pantalla del personal
+  * **6 · Agente (módulos):** conversaciones completas, sin WhatsApp ni modelo reales
 * *Botón «Ver el tablero Kanban»: abre la captura del tablero.*
 
 **Notas del presentador (0:50):**
@@ -461,7 +459,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 18: Fase 3 · Interfaces principales
+## Diapositiva 17: Fase 3 · Interfaces principales
 **04 · Desarrollo · Fase 3 de RAD · Aplicación web**  
 ### Interfaces principales
 
@@ -480,7 +478,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 19: Fase 3 · El agente en acción
+## Diapositiva 18: Fase 3 · El agente en acción
 **04 · Desarrollo · Fase 3 de RAD · Agente conversacional**  
 ### El agente conversacional en acción
 
@@ -507,7 +505,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 20: Fase 4 · Transición
+## Diapositiva 19: Fase 4 · Transición
 **04 · Desarrollo · Fase 4 de RAD**  
 ### Transición: despliegue y puesta en marcha
 
@@ -527,7 +525,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 21: Así fluye ahora
+## Diapositiva 20: Así fluye ahora
 **05 · Resultados · el proceso implementado**  
 ### Ahora el dato se registra una vez, en la consulta
 
@@ -555,7 +553,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 22: Resultado del objetivo 3
+## Diapositiva 21: Resultado del objetivo 3
 **05 · Resultados · Objetivo específico 3 · evaluación**  
 ### Tiempo de gestión administrativa (TGA) por paciente
 
@@ -571,7 +569,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 23: Carga diaria y variables de control
+## Diapositiva 22: Carga diaria y variables de control
 **05 · Resultados · Objetivo específico 3 · evaluación**  
 ### Carga diaria y condiciones comparables
 
@@ -599,7 +597,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 24: Conclusiones
+## Diapositiva 23: Conclusiones
 **06 · Conclusiones**  
 ### Conclusiones
 
@@ -613,7 +611,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 25: Recomendaciones y trabajo futuro
+## Diapositiva 24: Recomendaciones y trabajo futuro
 **06 · Conclusiones**  
 ### Recomendaciones y trabajo futuro
 
@@ -627,7 +625,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ---
 
-## Diapositiva 26: Gracias
+## Diapositiva 25: Gracias
 ### Gracias
 **Preguntas del tribunal**  
 Edison Javier Fiallos Barros · Carrera de Software  

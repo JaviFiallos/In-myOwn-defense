@@ -1,6 +1,6 @@
 # Normativa y brechas: guía de estudio para la defensa
 
-En la diapositiva 10 (Requerimientos normativos) solo aparecen tres normas, AM 00115-2021, AM 5216-A y LOPDP, y la brecha principal. Cada norma es un enlace a su publicación oficial. El botón «Ver las 7 brechas» abre la lista completa, por si el tribunal la pide. La Ley Orgánica de Salud (LOS) no está en la diapositiva: es apoyo para la brecha BN1. Este documento reúne lo necesario para responder. Fuente: tesis, apartado «Análisis normativo» del objetivo 1 (`results-ob1.tex`).
+En la diapositiva 9 (Requerimientos normativos) solo aparecen tres normas, AM 00115-2021, AM 5216-A y LOPDP, y la brecha principal. Cada norma es un enlace a su publicación oficial. El botón «Ver las 7 brechas» abre la lista completa, por si el tribunal la pide. La Ley Orgánica de Salud (LOS) no está en la diapositiva: es apoyo para la brecha BN1. Este documento reúne lo necesario para responder. Fuente: tesis, apartado «Análisis normativo» del objetivo 1 (`results-ob1.tex`).
 
 ## 1. Las normas, en una línea cada una
 
