@@ -29,7 +29,7 @@ Defensa del trabajo de titulación · Carrera de Software
 * **02 Objetivos:** General y específicos
 * **03 Metodología:** Diseño, población, muestra y variable
 * **04 Desarrollo:** RAD + Kanban, en cuatro fases
-* **05 Resultados:** El proceso y el tiempo por ciclo
+* **05 Resultados:** El proceso y el tiempo por paciente
 * **06 Conclusiones:** Y recomendaciones
 
 **Notas del presentador (0:10):**
@@ -40,7 +40,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ## Diapositiva 3: Planteamiento del problema
 **01 · Introducción · planteamiento del problema**  
-### Registros dispersos: más tiempo de gestión administrativa
+### Registros dispersos: más tiempo de gestión por paciente
 
 * **Registros en papel:** Hallar antecedentes en un expediente físico tomaba **≈ 2 min**; registrar y reportar 100 pacientes, **más de 300 min** frente a 40 min con software. Además, se pasaron por alto **condiciones médicas críticas**. *(Scarano et al., 2025)*
 * **Sistema no adaptado:** En clínicas dentales públicas, un registro electrónico sin adaptar a la odontología dejó **procesos excesivamente lentos** y una **carga de trabajo adicional** para los usuarios. *(Haji Sidek y Martins, 2017)*
@@ -81,7 +81,7 @@ Defensa del trabajo de titulación · Carrera de Software
 **Notas del presentador (0:55):**
 > Así fluía la información. El odontólogo anotaba la atención en una ficha de papel. Después, la secretaria la pasaba al Formulario 033, que es la historia clínica odontológica oficial del Ministerio de Salud, y otra vez a una hoja de cálculo.
 > La receta se escribía a mano, el pago se anotaba en una hoja firmada y la próxima cita se coordinaba por WhatsApp y se copiaba al calendario. Cada salto es una copia manual del mismo dato.
-> Ese es el problema: un flujo sin centralizar, con el mismo dato copiado a mano, que eleva el tiempo de gestión administrativa de cada ciclo de atención, satura al personal y produce errores de transcripción.
+> Ese es el problema: un flujo sin centralizar, con el mismo dato copiado a mano, que eleva el tiempo de gestión administrativa por paciente, satura al personal y produce errores de transcripción.
 > * La animación arranca sola; el botón «Repetir» la reinicia.
 > * «Ver» en la ficha rápida y en el Formulario 033 abre la foto real (la ficha está anonimizada; el 033 es la primera cara del formato oficial). Clic en la foto o Esc para cerrar.
 > * Árbol de problemas (Anexo A), si lo piden: causas — sin sistema que centralice, registros dispersos enlazados por transcripción, citas gestionadas una a una; efectos — saturación del personal, errores de transcripción, interrupción de la atención.
@@ -98,7 +98,7 @@ Defensa del trabajo de titulación · Carrera de Software
     * **1 paciente atendido = 1 ciclo completo de atención = Etapa 1 + Etapa 2**
     * **Qué es un ciclo:** toda la gestión administrativa que genera la atención de un paciente, desde su **llegada al centro** hasta el **registro en el Formulario 033 y en el historial digital**.
     * **Por qué equivalen:** cada ciclo corresponde a la atención de **un paciente**: medir por ciclo es medir por paciente atendido. Si el paciente vuelve otro día, esa nueva atención es otro ciclo.
-    * **Por qué «ciclo» y «promedio»:** «ciclo» precisa qué se cuenta: las dos etapas de gestión, **sin el tiempo clínico**. «Promedio» porque el TGA es la media de los **78 ciclos** de cada medición.
+    * **Por qué «ciclo» y «promedio»:** «ciclo» precisa qué se cuenta: las dos etapas de gestión, **sin el tiempo clínico**. «Promedio» porque el TGA es la media de los **78 ciclos** observados antes y después.
     * La tesis lo fija en el análisis del flujo: «las expresiones *por paciente* y *por ciclo completo de atención* se refieren a la misma unidad». El título usa la forma breve; el objetivo general, la forma precisa.
 
 * **Objetivos específicos:**
@@ -109,7 +109,7 @@ Defensa del trabajo de titulación · Carrera de Software
 **Notas del presentador (0:40):**
 > El objetivo general es desarrollar un sistema de información centralizado, con un agente conversacional integrado a WhatsApp, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención.
 > Para lograrlo planteé tres objetivos específicos: analizar el flujo actual, diseñar la arquitectura del agente e implementar el sistema evaluando la reducción del tiempo.
-> * Si preguntan por «por paciente» frente a «por ciclo»: botón «Por paciente = por ciclo». Un ciclo es toda la gestión que genera la atención de un paciente, de su llegada al registro en el Formulario 033 y el historial; por eso son la misma unidad. «Ciclo» precisa que se cuentan las dos etapas sin el tiempo clínico, y «promedio» porque el TGA es la media de los 78 ciclos de cada medición.
+> * Si preguntan por «por paciente» frente a «por ciclo»: botón «Por paciente = por ciclo». Un ciclo es toda la gestión que genera la atención de un paciente, de su llegada al registro en el Formulario 033 y el historial; por eso son la misma unidad. «Ciclo» precisa que se cuentan las dos etapas sin el tiempo clínico, y «promedio» porque el TGA es la media de los 78 ciclos observados antes y después.
 > * Versión resumida de los objetivos de la tesis, con la aprobación del tutor. El texto completo está en la sección de objetivos del documento.
 
 ---
@@ -142,11 +142,11 @@ Defensa del trabajo de titulación · Carrera de Software
 
 * **3 Personal:** Censo: director, odontóloga y secretaria
 * **105 Pacientes:** $N = 340$ al mes · $95\ \%$ de confianza · $e = 8\ \%$
-* **78 Ciclos por medición:** 3 jornadas de alta afluencia, en pretest y en postest
+* **78 Ciclos por fase:** 3 jornadas de alta afluencia, pretest y postest
 * **0,91 Alfa de Cronbach:** $\alpha = 0,9065$ · excelente
 
 * **Variable medida:**
-  $$\text{TGA} = \text{Etapa 1} + \text{Etapa 2} \quad (\text{minutos por ciclo completo de atención})$$
+  $$\text{TGA} = \text{Etapa 1} + \text{Etapa 2} \quad (\text{minutos por paciente})$$
 
 * **Línea de tiempo:**
   * *Con el paciente presente:* Espera | Consulta clínica (no se cuenta) | **Etapa 1 · gestión en la atención** ($T_1$: Registro clínico y receta, $T_2$: Cobro, $T_3$: Próxima cita)
@@ -158,8 +158,8 @@ Defensa del trabajo de titulación · Carrera de Software
 * **Observación:** Todos los ciclos de tres jornadas de alta afluencia en cada fase, con la misma ficha y en condiciones comparables.
 
 **Notas del presentador (0:45):**
-> Con el personal no hay muestreo: son tres personas y se trabajó con todas. Para los pacientes, con una media de 340 al mes, la fórmula de poblaciones finitas, con 95 % de confianza y 8 % de error, da 105 encuestas. El alfa de Cronbach fue 0,91, una consistencia excelente. Para la observación registré 78 ciclos completos en cada medición, antes y después, en jornadas de alta afluencia.
-> La variable que mide todo el trabajo es el TGA: la suma de la gestión durante la atención y de la gestión documental que se hacía después, sin contar el tiempo clínico. Se reporta como promedio por ciclo.
+> Con el personal no hay muestreo: son tres personas y se trabajó con todas. Para los pacientes, con una media de 340 al mes, la fórmula de poblaciones finitas, con 95 % de confianza y 8 % de error, da 105 encuestas. El alfa de Cronbach fue 0,91, una consistencia excelente. Para la observación registré 78 ciclos completos por fase, en jornadas de alta afluencia.
+> La variable que mide todo el trabajo es el TGA: la suma de la gestión durante la atención y de la gestión documental que se hacía después, sin contar el tiempo clínico.
 > * n = N·Z²·p·q / [e²(N−1) + Z²·p·q] ≈ 105 · N = 340 · Z = 1,96 · p = q = 0,5 · e = 0,08.
 > * ¿Por qué e = 8 %? Población pequeña y acceso limitado; se mantuvo el 95 % de confianza.
 > * Alfa sobre las preguntas 1 a 7 (Likert); la 8 es nominal y se excluyó; la 1 se recodificó en sentido inverso. k = 7; suma de varianzas 7,4756; varianza total 33,5288.
@@ -561,16 +561,16 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ## Diapositiva 21: Resultado del objetivo 3
 **05 · Resultados · Objetivo específico 3 · evaluación**  
-### TGA promedio por ciclo completo de atención
+### Tiempo de gestión administrativa (TGA) por paciente
 
-* **Pretest:** **13,63** min promedio por ciclo *(Papel, Excel y Google Calendar)*
-* **Postest:** **9,75** min promedio por ciclo *(Con el sistema centralizado)*
-* **Variación:** **−28,5 %** | **−3,88 min por ciclo** *($n = 78$ ciclos en cada medición)*
+* **Pretest:** **13,63** min por ciclo de atención *(Papel, Excel y Google Calendar)*
+* **Postest:** **9,75** min por ciclo de atención *(Con el sistema centralizado)*
+* **Variación:** **−28,5 %** | **−3,88 min por paciente** *($n = 78$ ciclos por fase)*
 
 **Notas del presentador (0:45):**
-> El tercer objetivo era implementar y evaluar. Antes del sistema, la gestión administrativa tomaba en promedio 13,63 minutos por ciclo de atención. Con el sistema, 9,75. Es una reducción de 3,88 minutos, un 28,5 %.
+> El tercer objetivo era implementar y evaluar. Antes del sistema, la gestión administrativa tomaba 13,63 minutos por paciente. Con el sistema, 9,75. Es una reducción de 3,88 minutos, un 28,5 %.
 > La reducción viene de eliminar la gestión documental diferida: la Etapa 2 pasó de 7,33 minutos a cero. El registro en consulta toma algo más, porque ahora se hace completo y una sola vez.
-> * 78 ciclos en cada medición, pacientes distintos, en jornadas de alta afluencia (postest: 27, 29 y 31 de octubre de 2026).
+> * 78 ciclos por fase, pacientes distintos, en jornadas de alta afluencia (postest: 27, 29 y 31 de octubre de 2026).
 > * El análisis es descriptivo: comparación de promedios con variables de control.
 
 ---
@@ -593,11 +593,11 @@ Defensa del trabajo de titulación · Carrera de Software
 | Retraso de la cita | 8 | 7 |
 | Duración clínica | 40 | 36,5 |
 
-* *Valores similares en ambas mediciones: las mediciones se hicieron en condiciones comparables, y registrar durante la consulta no alargó la atención clínica.*
+* *Valores similares en ambas fases: las mediciones se hicieron en condiciones comparables, y registrar durante la consulta no alargó la atención clínica.*
 
 **Notas del presentador (0:35):**
 > Llevado a una jornada de 26 atenciones, la gestión administrativa pasa de unos 354 a 253 minutos diarios, y desaparecen los 190 minutos que la secretaria dedicaba a transcribir.
-> A la derecha, las variables de control: la espera previa, el retraso y la duración clínica fueron similares antes y después. Eso indica que las dos mediciones se hicieron en condiciones comparables y que registrar durante la consulta no alargó la atención.
+> A la derecha, las variables de control: la espera previa, el retraso y la duración clínica fueron similares en ambas fases. Eso indica que las dos mediciones se hicieron en condiciones comparables y que registrar durante la consulta no alargó la atención.
 > * Aun si la Etapa 2 fuera la mitad de lo medido, el pretest (9,97 min) seguiría siendo mayor que el postest.
 > * Rangos intercuartílicos, pre y post: espera [5–7,75] y [5–7]; retraso [6–9] y [6–9]; duración clínica [24,25–54] y [30,25–42,5].
 
@@ -609,10 +609,10 @@ Defensa del trabajo de titulación · Carrera de Software
 
 * **01** El problema era el **registro**, no la velocidad: cada atención se escribía tres veces.
 * **02** El agente **híbrido** y la regla anticruce dieron **una sola agenda**, sin exponer datos clínicos al modelo.
-* **03** Centralizar el flujo redujo el TGA promedio por ciclo de 13,63 a 9,75 min: **−28,5 %**.
+* **03** Centralizar el flujo redujo el tiempo por paciente de 13,63 a 9,75 min: **−28,5 %**.
 
 **Notas del presentador (0:45):**
-> Cierro con tres conclusiones, una por objetivo. [CLIC] Primera: el problema era el registro, no la velocidad. [CLIC] Segunda: la arquitectura híbrida permitió una sola agenda para recepción y agente sin exponer datos clínicos al modelo. [CLIC] Tercera: centralizar el flujo redujo el tiempo promedio de gestión administrativa por ciclo completo de atención en un 28,5 %, con las variables de control estables.
+> Cierro con tres conclusiones, una por objetivo. [CLIC] Primera: el problema era el registro, no la velocidad. [CLIC] Segunda: la arquitectura híbrida permitió una sola agenda para recepción y agente sin exponer datos clínicos al modelo. [CLIC] Tercera: centralizar el flujo redujo el tiempo de gestión administrativa por paciente en un 28,5 %, con las variables de control estables.
 > * Responde la pregunta de investigación: la centralización redujo el TGA, al eliminar el registro duplicado, y aportó trazabilidad (usuario, fecha y hora de cada cambio).
 
 ---
