@@ -49,7 +49,42 @@
                 <span>Cada pantalla del personal</span></div></div>
             <div class="card a test" style="--i:7"><span class="big">6</span><div><b>Agente · módulos</b>
                 <span>Conversaciones completas, sin WhatsApp ni modelo reales</span></div></div>
-            <button class="more-btn a" style="--i:8" data-zoom="assets/old/img_08_5ae66338.jpg"><svg class="ico"><use href="#i-zoom" /></svg>Ver el tablero Kanban</button>
+            <button class="more-btn a" style="--i:8" data-more="prb"><svg class="ico"><use href="#i-list" /></svg>Ver pruebas realizadas</button>
+          </div>
+          <div class="more" id="prb" hidden>
+            <div class="more-h"><b>Pruebas automatizadas realizadas en cada repositorio</b><button data-more="prb" aria-label="Cerrar">✕</button></div>
+            <div class="prb">
+              <div class="pc"><div class="ph"><span>52</span><div><b>API</b><i>clases de prueba · base de datos PostgreSQL real en un contenedor</i></div></div>
+                <ul>
+                  <li><b>Agenda</b> · rechazo de cruces, horas libres, horarios por profesional, pacientes sin cita y estados de la cita</li>
+                  <li><b>Atención clínica</b> · solo el odontólogo la abre, búsqueda CIE-10, historia y antecedentes</li>
+                  <li><b>Odontograma</b> · estado por pieza y cara, hallazgo realizado e índices dentales</li>
+                  <li><b>Recetas y cobros</b> · catálogo de fármacos, PDF inmodificable, saldo y anulación con motivo</li>
+                  <li><b>Seguridad</b> · inicio de sesión, permisos por rol, contraseñas y auditoría de cambios</li>
+                  <li><b>Pacientes</b> · cédula ecuatoriana, teléfono y ficha</li>
+                  <li><b>Servicio para el agente</b> · disponibilidad, citas, límites y recordatorios</li>
+                  <li><b>Base de datos</b> · migraciones y exportación de los datos</li>
+                </ul></div>
+              <div class="pc"><div class="ph"><span>18</span><div><b>Interfaz web</b><i>una por pantalla · 86 casos</i></div></div>
+                <ul>
+                  <li><b>Acceso</b> · inicio de sesión y cambio de contraseña</li>
+                  <li><b>Recepción</b> · agenda, horarios, listado, registro y llegada del paciente</li>
+                  <li><b>Consultorio</b> · tablero del odontólogo, atención, mis atenciones y Formulario 033</li>
+                  <li><b>Catálogos</b> · fármacos, tratamientos y profesionales</li>
+                  <li><b>Director</b> · usuarios, estadísticas e historial de cambios</li>
+                  <li><b>Menú</b> · opciones visibles según el rol</li>
+                </ul></div>
+              <div class="pc"><div class="ph"><span>6</span><div><b>Agente</b><i>módulos · WhatsApp y modelo simulados</i></div></div>
+                <ul>
+                  <li><b>Mensajes de Meta</b> · se aceptan solo los que llegan firmados</li>
+                  <li><b>Menú</b> · aviso de privacidad, aceptación y derivación a recepción</li>
+                  <li><b>Agendar</b> · conversación completa sobre la agenda única</li>
+                  <li><b>Mis citas</b> · consultar, reprogramar y cancelar</li>
+                  <li><b>Recordatorios</b> · confirmar, cancelar o reprogramar desde el mensaje</li>
+                  <li><b>Texto libre</b> · intención interpretada y urgencias derivadas</li>
+                </ul></div>
+            </div>
+            <p class="small" style="margin:2px 0 0">Todas se ejecutan en la integración continua antes de cada despliegue.</p>
           </div>
         </div>
         <footer><span>Universidad Técnica de Ambato · FISEI</span><span class="pn"></span></footer>
@@ -62,7 +97,7 @@
             clases de prueba en la API, la mayoría de integración contra PostgreSQL; 18 en la interfaz web, una por
             pantalla; y 6 módulos en el agente, que recorren conversaciones completas.</p>
           <ul>
-            <li>Clic en cualquier tarea muestra qué se hizo. «Ver el tablero Kanban» abre la captura.</li>
+            <li>Clic en cualquier tarea muestra qué se hizo. «Ver pruebas realizadas» abre el detalle por repositorio.</li>
             <li>API: JUnit 5 y Testcontainers (PostgreSQL en contenedor). Ejemplos: AppointmentOverlapIT (anticruce),
               EncounterFlowIT, OdontogramFlowIT, PrescriptionPdfIT, PaymentFlowIT, AuditLogIT, BotApiIT, BotReminderIT;
               unitarias: SlotCalculatorTest, AppointmentTransitionsTest, AccountBalanceTest, EcuadorianIdValidatorTest.

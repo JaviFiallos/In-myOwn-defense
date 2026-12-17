@@ -178,7 +178,7 @@
         ag: [["RF09", "Aviso de privacidad y aceptación explícita en la primera interacción.", 1], ["RF10", "Respuesta automática sobre horarios, precios referenciales y formas de pago.", 1], ["RF11", "Agendamiento por WhatsApp sobre la agenda centralizada.", 1], ["RF12", "Reprogramación por WhatsApp sobre la agenda centralizada.", 1], ["RF13", "Derivación a recepción de consultas clínicas, de saldo o no reconocidas.", 0], ["RF14", "Recordatorio el día anterior con Confirmar, Cancelar o Reprogramar, sin información clínica.", 0]],
         nf: [["RNF01", "Credenciales únicas y roles: el odontólogo registra lo clínico.", 1], ["RNF02", "Trazabilidad: usuario, fecha y hora de cada cambio.", 1], ["RNF03", "Minimización de datos en el agente, sin información clínica y cifrado en tránsito.", 1], ["RNF04", "Datos bajo control de la clínica, con respaldos automáticos.", 1], ["RNF05", "Disponibilidad del sistema en horario y del agente fuera de él.", 0], ["RNF06", "Usabilidad: registrar la atención durante la consulta, sin transcripción posterior.", 1]],
       };
-      const KEY = ["RF01", "RF07", "RF10", "RF11", "RNF01", "RNF03"];
+      const KEY = ["RF01", "RF07", "RF10", "RNF01", "RNF03"];
       const tip = document.getElementById("reqtip");
       document.querySelectorAll("[data-reqs]").forEach((g) => {
         REQ[g.dataset.reqs].forEach(([id, txt, must]) => {

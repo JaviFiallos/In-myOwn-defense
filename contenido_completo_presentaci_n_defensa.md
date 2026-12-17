@@ -29,7 +29,7 @@ Defensa del trabajo de titulación · Carrera de Software
 * **02 Objetivos:** General y específicos
 * **03 Metodología:** Diseño, población, muestra y variable
 * **04 Desarrollo:** RAD + Kanban, en cuatro fases
-* **05 Resultados:** El proceso y el tiempo por paciente
+* **05 Resultados:** El proceso y el tiempo por ciclo
 * **06 Conclusiones:** Y recomendaciones
 
 **Notas del presentador (0:10):**
@@ -40,22 +40,17 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ## Diapositiva 3: Planteamiento del problema
 **01 · Introducción · planteamiento del problema**  
-### Registros dispersos: más tiempo de gestión por paciente
+### Registros dispersos: más tiempo de gestión administrativa
 
 * **Registros en papel:** Hallar antecedentes en un expediente físico tomaba **≈ 2 min**; registrar y reportar 100 pacientes, **más de 300 min** frente a 40 min con software. Además, se pasaron por alto **condiciones médicas críticas**. *(Scarano et al., 2025)*
 * **Sistema no adaptado:** En clínicas dentales públicas, un registro electrónico sin adaptar a la odontología dejó **procesos excesivamente lentos** y una **carga de trabajo adicional** para los usuarios. *(Haji Sidek y Martins, 2017)*
-* **Bellidental:** Baños de Agua Santa, Tungurahua · **más de mil expedientes** · cada gestión en una herramienta distinta:
-  * Historia clínica en papel y hoja de cálculo
-  * Citas en un calendario en línea
-  * Pagos en hojas firmadas a mano
-  * Recetas escritas a mano
-  * Recordatorios uno a uno por WhatsApp
+* **Bellidental:** Baños de Agua Santa, Tungurahua · **más de mil expedientes** · modelo **manual y desconectado**: cada herramienta funciona aparte, sin un punto donde la información converja.
   * El personal interrumpe la atención para **buscar, transcribir y coordinar** cada gestión: tiempo que no va al paciente.
 
 **Notas del presentador (0:45):**
 > El problema es conocido en odontología. En un estudio comparativo, hallar los antecedentes en un expediente de papel tomaba unos dos minutos, y registrar y reportar cien pacientes, más de trescientos minutos frente a cuarenta con software; además, en papel se pasaron por alto condiciones médicas críticas.
 > Pero digitalizar no basta: en clínicas dentales públicas, un registro electrónico que no se adaptó a la odontología dejó procesos lentos y más carga de trabajo.
-> Bellidental, en Baños, refleja esa situación: más de mil expedientes y cada gestión en una herramienta distinta. El personal interrumpe la atención para buscar, transcribir y coordinar, y ese tiempo no va al paciente.
+> Bellidental, en Baños, refleja esa situación: más de mil expedientes y un modelo manual y desconectado, sin un punto donde la información converja. El personal interrumpe la atención para buscar, transcribir y coordinar, y ese tiempo no va al paciente.
 > * El segundo estudio justifica construir el sistema con el personal (prototipos de RAD) y no adoptar uno genérico.
 > * Ecuador, si preguntan: en una encuesta a más de 300 odontólogos, el principal temor ante lo digital fue la seguridad de los datos, seguido de la falta de tiempo para aprender (Cherrez-Ojeda et al., 2020).
 > * Antecedentes, si preguntan: de 122 artículos se seleccionaron 11. Tudor Car et al. (2020): 47 reportes de agentes en salud, menos abandono en mensajería masiva. Alejandrino y Pajota (2023): sistema con chatbot en una clínica dental, −68,75 % de tiempo proyectado, no medido. Shaikh et al. (2026): citas con IA, sin medición antes y después. Aporte de este trabajo: medir en operación el tiempo administrativo antes y después.
@@ -86,7 +81,7 @@ Defensa del trabajo de titulación · Carrera de Software
 **Notas del presentador (0:55):**
 > Así fluía la información. El odontólogo anotaba la atención en una ficha de papel. Después, la secretaria la pasaba al Formulario 033, que es la historia clínica odontológica oficial del Ministerio de Salud, y otra vez a una hoja de cálculo.
 > La receta se escribía a mano, el pago se anotaba en una hoja firmada y la próxima cita se coordinaba por WhatsApp y se copiaba al calendario. Cada salto es una copia manual del mismo dato.
-> Ese es el problema: un flujo sin centralizar, con el mismo dato copiado a mano, que eleva el tiempo de gestión administrativa por paciente, satura al personal y produce errores de transcripción.
+> Ese es el problema: un flujo sin centralizar, con el mismo dato copiado a mano, que eleva el tiempo de gestión administrativa de cada ciclo de atención, satura al personal y produce errores de transcripción.
 > * La animación arranca sola; el botón «Repetir» la reinicia.
 > * «Ver» en la ficha rápida y en el Formulario 033 abre la foto real (la ficha está anonimizada; el 033 es la primera cara del formato oficial). Clic en la foto o Esc para cerrar.
 > * Árbol de problemas (Anexo A), si lo piden: causas — sin sistema que centralice, registros dispersos enlazados por transcripción, citas gestionadas una a una; efectos — saturación del personal, errores de transcripción, interrupción de la atención.
@@ -99,14 +94,16 @@ Defensa del trabajo de titulación · Carrera de Software
 
 * **Objetivo general:**
   Desarrollar un sistema de información centralizado, con un agente conversacional integrado a WhatsApp, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención en Bellidental (julio–diciembre 2026).
+  * *Recuadro:* **Ciclo completo de atención** · toda la gestión administrativa que genera un paciente, desde su llegada hasta el registro en el Formulario 033 y el historial. **Por paciente** y **por ciclo** son la misma unidad.
 
 * **Objetivos específicos:**
   * **01 Analizar** el flujo clínico-administrativo, sus requerimientos funcionales y normativos y las necesidades de comunicación con el paciente.
   * **02 Diseñar** la arquitectura del agente: estructura lógica, componentes, integración con la mensajería y despliegue.
-  * **03 Implementar** el sistema con el agente y **evaluar** la reducción del tiempo por paciente.
+  * **03 Implementar** el sistema con el agente y **evaluar** la reducción del tiempo promedio por ciclo.
 
-**Notas del presentador (0:40):**
+**Notas del presentador (0:45):**
 > El objetivo general es desarrollar un sistema de información centralizado, con un agente conversacional integrado a WhatsApp, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención.
+> Un ciclo completo de atención es toda la gestión administrativa que genera un paciente, desde que llega hasta que su atención queda registrada. Por eso, «por paciente», como dice el título, y «por ciclo» son la misma unidad; desde aquí hablaré de ciclos.
 > Para lograrlo planteé tres objetivos específicos: analizar el flujo actual, diseñar la arquitectura del agente e implementar el sistema evaluando la reducción del tiempo.
 > * Versión resumida de los objetivos de la tesis, con la aprobación del tutor. El texto completo está en la sección de objetivos del documento.
 
@@ -140,11 +137,11 @@ Defensa del trabajo de titulación · Carrera de Software
 
 * **3 Personal:** Censo: director, odontóloga y secretaria
 * **105 Pacientes:** $N = 340$ al mes · $95\ \%$ de confianza · $e = 8\ \%$
-* **78 Ciclos por fase:** 3 jornadas de alta afluencia, pretest y postest
+* **78 Ciclos por medición:** 3 jornadas de alta afluencia, en pretest y en postest
 * **0,91 Alfa de Cronbach:** $\alpha = 0,9065$ · excelente
 
 * **Variable medida:**
-  $$\text{TGA} = \text{Etapa 1} + \text{Etapa 2} \quad (\text{minutos por paciente})$$
+  $$\text{TGA} = \text{Etapa 1} + \text{Etapa 2} \quad (\text{minutos por ciclo completo de atención})$$
 
 * **Línea de tiempo:**
   * *Con el paciente presente:* Espera | Consulta clínica (no se cuenta) | **Etapa 1 · gestión en la atención** ($T_1$: Registro clínico y receta, $T_2$: Cobro, $T_3$: Próxima cita)
@@ -156,8 +153,8 @@ Defensa del trabajo de titulación · Carrera de Software
 * **Observación:** Todos los ciclos de tres jornadas de alta afluencia en cada fase, con la misma ficha y en condiciones comparables.
 
 **Notas del presentador (0:45):**
-> Con el personal no hay muestreo: son tres personas y se trabajó con todas. Para los pacientes, con una media de 340 al mes, la fórmula de poblaciones finitas, con 95 % de confianza y 8 % de error, da 105 encuestas. El alfa de Cronbach fue 0,91, una consistencia excelente. Para la observación registré 78 ciclos completos por fase, en jornadas de alta afluencia.
-> La variable que mide todo el trabajo es el TGA: la suma de la gestión durante la atención y de la gestión documental que se hacía después, sin contar el tiempo clínico.
+> Con el personal no hay muestreo: son tres personas y se trabajó con todas. Para los pacientes, con una media de 340 al mes, la fórmula de poblaciones finitas, con 95 % de confianza y 8 % de error, da 105 encuestas. El alfa de Cronbach fue 0,91, una consistencia excelente. Para la observación registré 78 ciclos completos en cada medición, antes y después, en jornadas de alta afluencia.
+> La variable que mide todo el trabajo es el TGA: la suma de la gestión durante la atención y de la gestión documental que se hacía después, sin contar el tiempo clínico. Se reporta como promedio por ciclo.
 > * n = N·Z²·p·q / [e²(N−1) + Z²·p·q] ≈ 105 · N = 340 · Z = 1,96 · p = q = 0,5 · e = 0,08.
 > * ¿Por qué e = 8 %? Población pequeña y acceso limitado; se mantuvo el 95 % de confianza.
 > * Alfa sobre las preguntas 1 a 7 (Likert); la 8 es nominal y se excluyó; la 1 se recodificó en sentido inverso. k = 7; suma de varianzas 7,4756; varianza total 33,5288.
@@ -246,7 +243,7 @@ Defensa del trabajo de titulación · Carrera de Software
   * Precios y pagos: **62,9 %**
   * Horarios: **61,9 %**
   * Agendar o reprogramar: **58,1 %**
-  * *(Línea de referencia: 50 %)* — Se automatizó lo que superó la mitad. El agente **complementa** a la recepción: un 35,2 % no agendaría con un asistente.
+  * *(Línea de referencia: 50 %)* — Se automatizó lo que superó la mitad. El agente **complementa** a la recepción, no la reemplaza.
 
 **Las 5 necesidades de comunicación identificadas (detalle desplegable):**
 1. Información inmediata: horarios y precios *(Automatizar)*
@@ -281,7 +278,7 @@ Defensa del trabajo de titulación · Carrera de Software
 * **Requerimientos del Agente conversacional:**
   * **RF09:** Aviso de privacidad y aceptación explícita en la primera interacción. *(Debe)*
   * **RF10:** Respuesta automática sobre horarios, precios referenciales y formas de pago. *(Debe · principal)*
-  * **RF11:** Agendamiento por WhatsApp sobre la agenda centralizada. *(Debe · principal)*
+  * **RF11:** Agendamiento por WhatsApp sobre la agenda centralizada. *(Debe)*
   * **RF12:** Reprogramación por WhatsApp sobre la agenda centralizada. *(Debe)*
   * **RF13:** Derivación a recepción de consultas clínicas, de saldo o no reconocidas. *(Debería)*
   * **RF14:** Recordatorio el día anterior con Confirmar, Cancelar o Reprogramar, sin información clínica. *(Debería)*
@@ -296,7 +293,7 @@ Defensa del trabajo de titulación · Carrera de Software
 
 **Notas del presentador (0:45):**
 > Todo el diagnóstico dejó 8 puntos críticos del proceso, 7 brechas normativas y 5 necesidades de comunicación. Eso se tradujo en 14 requerimientos funcionales y 6 no funcionales, priorizados con MoSCoW.
-> Los principales, en azul: la historia clínica digital con el Formulario 033 en un único registro, la agenda centralizada sin cruces de citas, la información y el agendamiento por WhatsApp, y en lo no funcional, los roles con credenciales y un agente que no maneja datos clínicos.
+> Los principales, en azul: la historia clínica digital con el Formulario 033 en un único registro, la agenda centralizada sin cruces de citas, la información inmediata por WhatsApp, y en lo no funcional, los roles con credenciales y un agente que no maneja datos clínicos.
 > * Los demás se leen pasando el cursor; solo si los piden.
 > * MoSCoW: 17 «Debe» y 3 «Debería» (RF13 derivación, RF14 recordatorio, RNF05 disponibilidad).
 
@@ -447,12 +444,16 @@ Defensa del trabajo de titulación · Carrera de Software
   * **52 · API (clases de prueba):** integración con PostgreSQL real y reglas del negocio
   * **18 · Interfaz web (una por pantalla):** cada pantalla del personal
   * **6 · Agente (módulos):** conversaciones completas, sin WhatsApp ni modelo reales
-* *Botón «Ver el tablero Kanban»: abre la captura del tablero.*
+* *Botón «Ver pruebas realizadas» (panel oculto, detalle por repositorio):*
+  * **52 · API** (clases de prueba, PostgreSQL real en un contenedor): **Agenda** (rechazo de cruces, horas libres, horarios por profesional, pacientes sin cita y estados de la cita) · **Atención clínica** (solo el odontólogo la abre, búsqueda CIE-10, historia y antecedentes) · **Odontograma** (estado por pieza y cara, hallazgo realizado e índices dentales) · **Recetas y cobros** (catálogo de fármacos, PDF inmodificable, saldo y anulación con motivo) · **Seguridad** (inicio de sesión, permisos por rol, contraseñas y auditoría de cambios) · **Pacientes** (cédula ecuatoriana, teléfono y ficha) · **Servicio para el agente** (disponibilidad, citas, límites y recordatorios) · **Base de datos** (migraciones y exportación de los datos)
+  * **18 · Interfaz web** (una por pantalla, 86 casos): **Acceso** (inicio de sesión y cambio de contraseña) · **Recepción** (agenda, horarios, listado, registro y llegada del paciente) · **Consultorio** (tablero del odontólogo, atención, mis atenciones y Formulario 033) · **Catálogos** (fármacos, tratamientos y profesionales) · **Director** (usuarios, estadísticas e historial de cambios) · **Menú** (opciones visibles según el rol)
+  * **6 · Agente** (módulos, WhatsApp y modelo simulados): **Mensajes de Meta** (se aceptan solo los que llegan firmados) · **Menú** (aviso de privacidad, aceptación y derivación a recepción) · **Agendar** (conversación completa sobre la agenda única) · **Mis citas** (consultar, reprogramar y cancelar) · **Recordatorios** (confirmar, cancelar o reprogramar desde el mensaje) · **Texto libre** (intención interpretada y urgencias derivadas)
+  * Todas se ejecutan en la integración continua antes de cada despliegue.
 
 **Notas del presentador (0:50):**
 > La tercera fase es la construcción. Los requerimientos se convirtieron en 16 tareas ordenadas por dependencia, más cuatro añadidas. Las clave: la agenda, donde la base de datos rechaza los cruces; la atención con el odontograma, que solo registra el odontólogo; el Formulario 033, que ahora se compone de lo registrado; y el agente.
 > El tablero tenía una regla: una sola tarea en curso, y solo pasa a «Hecho» si supera sus pruebas. Hay 52 clases de prueba en la API, la mayoría de integración contra PostgreSQL; 18 en la interfaz web, una por pantalla; y 6 módulos en el agente, que recorren conversaciones completas.
-> * Clic en cualquier tarea muestra qué se hizo. «Ver el tablero Kanban» abre la captura.
+> * Clic en cualquier tarea muestra qué se hizo. «Ver pruebas realizadas» abre el detalle por repositorio.
 > * API: JUnit 5 y Testcontainers (PostgreSQL en contenedor). Ejemplos: AppointmentOverlapIT (anticruce), EncounterFlowIT, OdontogramFlowIT, PrescriptionPdfIT, PaymentFlowIT, AuditLogIT, BotApiIT, BotReminderIT; unitarias: SlotCalculatorTest, AppointmentTransitionsTest, AccountBalanceTest, EcuadorianIdValidatorTest.
 > * Web (Angular): un archivo .spec.ts por pantalla, 86 casos.
 > * Agente (pytest): test_webhook (firma de Meta), test_menu, test_booking, test_appointments, test_reminders, test_nlu.
@@ -555,16 +556,16 @@ Defensa del trabajo de titulación · Carrera de Software
 
 ## Diapositiva 21: Resultado del objetivo 3
 **05 · Resultados · Objetivo específico 3 · evaluación**  
-### Tiempo de gestión administrativa (TGA) por paciente
+### TGA promedio por ciclo completo de atención
 
-* **Pretest:** **13,63** min por ciclo de atención *(Papel, Excel y Google Calendar)*
-* **Postest:** **9,75** min por ciclo de atención *(Con el sistema centralizado)*
-* **Variación:** **−28,5 %** | **−3,88 min por paciente** *($n = 78$ ciclos por fase)*
+* **Pretest:** **13,63** min promedio por ciclo *(Papel, Excel y Google Calendar)*
+* **Postest:** **9,75** min promedio por ciclo *(Con el sistema centralizado)*
+* **Variación:** **−28,5 %** | **−3,88 min por ciclo** *($n = 78$ ciclos en cada medición)*
 
 **Notas del presentador (0:45):**
-> El tercer objetivo era implementar y evaluar. Antes del sistema, la gestión administrativa tomaba 13,63 minutos por paciente. Con el sistema, 9,75. Es una reducción de 3,88 minutos, un 28,5 %.
+> El tercer objetivo era implementar y evaluar. Antes del sistema, la gestión administrativa tomaba en promedio 13,63 minutos por ciclo de atención. Con el sistema, 9,75. Es una reducción de 3,88 minutos, un 28,5 %.
 > La reducción viene de eliminar la gestión documental diferida: la Etapa 2 pasó de 7,33 minutos a cero. El registro en consulta toma algo más, porque ahora se hace completo y una sola vez.
-> * 78 ciclos por fase, pacientes distintos, en jornadas de alta afluencia (postest: 27, 29 y 31 de octubre de 2026).
+> * 78 ciclos en cada medición, pacientes distintos, en jornadas de alta afluencia (postest: 27, 29 y 31 de octubre de 2026).
 > * El análisis es descriptivo: comparación de promedios con variables de control.
 
 ---
@@ -587,11 +588,11 @@ Defensa del trabajo de titulación · Carrera de Software
 | Retraso de la cita | 8 | 7 |
 | Duración clínica | 40 | 36,5 |
 
-* *Valores similares en ambas fases: las mediciones se hicieron en condiciones comparables, y registrar durante la consulta no alargó la atención clínica.*
+* *Valores similares en ambas mediciones: las mediciones se hicieron en condiciones comparables, y registrar durante la consulta no alargó la atención clínica.*
 
 **Notas del presentador (0:35):**
 > Llevado a una jornada de 26 atenciones, la gestión administrativa pasa de unos 354 a 253 minutos diarios, y desaparecen los 190 minutos que la secretaria dedicaba a transcribir.
-> A la derecha, las variables de control: la espera previa, el retraso y la duración clínica fueron similares en ambas fases. Eso indica que las dos mediciones se hicieron en condiciones comparables y que registrar durante la consulta no alargó la atención.
+> A la derecha, las variables de control: la espera previa, el retraso y la duración clínica fueron similares antes y después. Eso indica que las dos mediciones se hicieron en condiciones comparables y que registrar durante la consulta no alargó la atención.
 > * Aun si la Etapa 2 fuera la mitad de lo medido, el pretest (9,97 min) seguiría siendo mayor que el postest.
 > * Rangos intercuartílicos, pre y post: espera [5–7,75] y [5–7]; retraso [6–9] y [6–9]; duración clínica [24,25–54] y [30,25–42,5].
 
@@ -603,10 +604,10 @@ Defensa del trabajo de titulación · Carrera de Software
 
 * **01** El problema era el **registro**, no la velocidad: cada atención se escribía tres veces.
 * **02** El agente **híbrido** y la regla anticruce dieron **una sola agenda**, sin exponer datos clínicos al modelo.
-* **03** Centralizar el flujo redujo el tiempo por paciente de 13,63 a 9,75 min: **−28,5 %**.
+* **03** Centralizar el flujo redujo el TGA promedio por ciclo de 13,63 a 9,75 min: **−28,5 %**.
 
 **Notas del presentador (0:45):**
-> Cierro con tres conclusiones, una por objetivo. [CLIC] Primera: el problema era el registro, no la velocidad. [CLIC] Segunda: la arquitectura híbrida permitió una sola agenda para recepción y agente sin exponer datos clínicos al modelo. [CLIC] Tercera: centralizar el flujo redujo el tiempo de gestión administrativa por paciente en un 28,5 %, con las variables de control estables.
+> Cierro con tres conclusiones, una por objetivo. [CLIC] Primera: el problema era el registro, no la velocidad. [CLIC] Segunda: la arquitectura híbrida permitió una sola agenda para recepción y agente sin exponer datos clínicos al modelo. [CLIC] Tercera: centralizar el flujo redujo el tiempo promedio de gestión administrativa por ciclo completo de atención en un 28,5 %, con las variables de control estables.
 > * Responde la pregunta de investigación: la centralización redujo el TGA, al eliminar el registro duplicado, y aportó trazabilidad (usuario, fecha y hora de cada cambio).
 
 ---
