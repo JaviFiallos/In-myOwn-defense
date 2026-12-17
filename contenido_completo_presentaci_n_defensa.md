@@ -94,17 +94,22 @@ Defensa del trabajo de titulación · Carrera de Software
 
 * **Objetivo general:**
   Desarrollar un sistema de información centralizado, con un agente conversacional integrado a WhatsApp, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención en Bellidental (julio–diciembre 2026).
-  * *Recuadro:* **Ciclo completo de atención** · toda la gestión administrativa que genera un paciente, desde su llegada hasta el registro en el Formulario 033 y el historial. **Por paciente** y **por ciclo** son la misma unidad.
+  * *Botón «Por paciente = por ciclo» (panel oculto):*
+    * **1 paciente atendido = 1 ciclo completo de atención = Etapa 1 + Etapa 2**
+    * **Qué es un ciclo:** toda la gestión administrativa que genera la atención de un paciente, desde su **llegada al centro** hasta el **registro en el Formulario 033 y en el historial digital**.
+    * **Por qué equivalen:** cada ciclo corresponde a la atención de **un paciente**: medir por ciclo es medir por paciente atendido. Si el paciente vuelve otro día, esa nueva atención es otro ciclo.
+    * **Por qué «ciclo» y «promedio»:** «ciclo» precisa qué se cuenta: las dos etapas de gestión, **sin el tiempo clínico**. «Promedio» porque el TGA es la media de los **78 ciclos** de cada medición.
+    * La tesis lo fija en el análisis del flujo: «las expresiones *por paciente* y *por ciclo completo de atención* se refieren a la misma unidad». El título usa la forma breve; el objetivo general, la forma precisa.
 
 * **Objetivos específicos:**
   * **01 Analizar** el flujo clínico-administrativo, sus requerimientos funcionales y normativos y las necesidades de comunicación con el paciente.
   * **02 Diseñar** la arquitectura del agente: estructura lógica, componentes, integración con la mensajería y despliegue.
-  * **03 Implementar** el sistema con el agente y **evaluar** la reducción del tiempo promedio por ciclo.
+  * **03 Implementar** el sistema con el agente y **evaluar** la reducción del tiempo por paciente.
 
-**Notas del presentador (0:45):**
+**Notas del presentador (0:40):**
 > El objetivo general es desarrollar un sistema de información centralizado, con un agente conversacional integrado a WhatsApp, para reducir el tiempo promedio de gestión administrativa por ciclo completo de atención.
-> Un ciclo completo de atención es toda la gestión administrativa que genera un paciente, desde que llega hasta que su atención queda registrada. Por eso, «por paciente», como dice el título, y «por ciclo» son la misma unidad; desde aquí hablaré de ciclos.
 > Para lograrlo planteé tres objetivos específicos: analizar el flujo actual, diseñar la arquitectura del agente e implementar el sistema evaluando la reducción del tiempo.
+> * Si preguntan por «por paciente» frente a «por ciclo»: botón «Por paciente = por ciclo». Un ciclo es toda la gestión que genera la atención de un paciente, de su llegada al registro en el Formulario 033 y el historial; por eso son la misma unidad. «Ciclo» precisa que se cuentan las dos etapas sin el tiempo clínico, y «promedio» porque el TGA es la media de los 78 ciclos de cada medición.
 > * Versión resumida de los objetivos de la tesis, con la aprobación del tutor. El texto completo está en la sección de objetivos del documento.
 
 ---
